@@ -1,5 +1,3 @@
-"use client";
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, Info, Activity } from 'lucide-react';
@@ -107,7 +105,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-xl font-bold">Sunset at Mida Creek is peaking...</h3>
               </div>
-            </motion.div>
+            </GlassCard>
           </Link>
         </motion.div>
       </main>
