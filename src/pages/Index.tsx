@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
-  ArrowRight, Sparkles, Megaphone, Users, MapPin
+  ArrowRight, Sparkles, Megaphone, Users, MapPin, Activity, Map as MapIcon, ExternalLink
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
@@ -12,7 +12,7 @@ import JournalSidebar from '@/components/JournalSidebar';
 import RafikiAI from '@/components/RafikiAI';
 import Logo from '@/components/Logo';
 import { Link } from 'react-router-dom';
-import { blogPosts } from '@/data/watamuData';
+import { blogPosts, pulseEvents } from '@/data/watamuData';
 
 const categories = [
   { id: 'accommodation', icon: Hotel, label: 'Stay', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
@@ -20,14 +20,14 @@ const categories = [
   { id: 'bars', icon: Beer, label: 'Vibe', img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
   { id: 'restaurants', icon: Utensils, label: 'Eat', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
   { id: 'shops', icon: ShoppingBag, label: 'Souk', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
-  { id: 'local', icon: Heart, label: 'Heart', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800' },
+  { id: 'local', icon: Heart, label: 'Heart', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800' },
 ];
 
 const Index = () => {
   return (
-    <div className="min-h-screen pb-40 relative overflow-hidden bg-[#F8F5F0]">
+    <div className="min-h-screen pb-40 relative overflow-hidden bg-[#FDFBF7]">
       {/* Summer Background Elements */}
-      <div className="fixed inset-0 z-0 opacity-20 pointer-events-none">
+      <div className="fixed inset-0 z-0 opacity-10 pointer-events-none">
         <div className="absolute top-[-10%] right-[-10%] w-[70%] h-[70%] bg-[#FFD700] rounded-full blur-[150px]" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[70%] h-[70%] bg-[#00FBFF] rounded-full blur-[150px]" />
       </div>
@@ -89,31 +89,69 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Blog Section: What's Trending */}
+        {/* Pulse Section: Trending Events */}
         <section className="mb-24">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-3xl font-black uppercase tracking-tighter">What's Trending</h2>
-              <p className="text-gray-500 text-sm">Latest updates from our partners</p>
+              <div className="flex items-center gap-2 mb-1">
+                <Activity className="text-[#FF7F50] animate-pulse" size={20} />
+                <h2 className="text-3xl font-black uppercase tracking-tighter">The Pulse</h2>
+              </div>
+              <p className="text-gray-500 text-sm">What's happening right now</p>
             </div>
-            <Link to="/blog" className="text-[#FF7F50] font-bold text-sm flex items-center gap-1">
+            <Link to="/pulse" className="text-[#FF7F50] font-bold text-sm flex items-center gap-1">
               VIEW ALL <ArrowRight size={16} />
             </Link>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
-            {blogPosts.map((post) => (
-              <GlassCard key={post.id} className="p-0 overflow-hidden flex flex-col md:flex-row h-full">
-                <div className="md:w-2/5 h-48 md:h-auto">
-                  <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+            {pulseEvents.map((event) => (
+              <GlassCard key={event.id} className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white">
+                <div className="md:w-2/5 h-48 md:h-auto relative">
+                  <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black border border-white/20">
+                    {event.type}
+                  </div>
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="text-[10px] font-bold text-[#FF7F50] uppercase tracking-widest">{post.author}</span>
-                    <h3 className="text-xl font-bold mt-1 mb-2">{post.title}</h3>
-                    <p className="text-gray-500 text-sm line-clamp-2">{post.excerpt}</p>
+                    <h3 className="text-xl font-bold mb-2">{event.title}</h3>
+                    <p className="text-gray-500 text-sm line-clamp-2">{event.description}</p>
                   </div>
-                  <button className="mt-4 text-xs font-black uppercase tracking-widest flex items-center gap-2 text-[#00FBFF]">
-                    Read More <ArrowRight size={14} />
+                  <div className="mt-4 flex items-center justify-between">
+                    <span className="text-[10px] font-black text-[#00FBFF] uppercase tracking-widest">{event.time}</span>
+                    <button className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-gray-900">
+                      Details <ArrowRight size={14} />
+                    </button>
+                  </div>
+                </div>
+              </GlassCard>
+            ))}
+          </div>
+        </section>
+
+        {/* Blog Section: News */}
+        <section className="mb-24">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h2 className="text-3xl font-black uppercase tracking-tighter">Trending News</h2>
+              <p className="text-gray-500 text-sm">Latest stories from the coast</p>
+            </div>
+            <Link to="/blog" className="text-[#FF7F50] font-bold text-sm flex items-center gap-1">
+              READ MORE <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {blogPosts.map((post) => (
+              <GlassCard key={post.id} className="p-0 overflow-hidden flex flex-col border-white">
+                <div className="h-48">
+                  <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+                </div>
+                <div className="p-6">
+                  <span className="text-[10px] font-bold text-[#FF7F50] uppercase tracking-widest">{post.author}</span>
+                  <h3 className="text-lg font-bold mt-1 mb-2 line-clamp-1">{post.title}</h3>
+                  <p className="text-gray-500 text-xs line-clamp-2 mb-4">{post.excerpt}</p>
+                  <button className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 text-[#00FBFF]">
+                    Read Story <ArrowRight size={12} />
                   </button>
                 </div>
               </GlassCard>
@@ -121,31 +159,33 @@ const Index = () => {
           </div>
         </section>
 
-        {/* About Section */}
+        {/* Map Section */}
         <section className="mb-24">
-          <GlassCard className="p-12 bg-gradient-to-br from-white/80 to-[#E0F7FA]/50 border-white">
-            <div className="max-w-3xl mx-auto text-center">
-              <div className="w-16 h-16 bg-[#FFD700]/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Users className="text-[#FFD700]" size={32} />
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <MapIcon className="text-[#00FBFF]" size={20} />
+                <h2 className="text-3xl font-black uppercase tracking-tighter">Local Map</h2>
               </div>
-              <h2 className="text-4xl font-black uppercase tracking-tighter mb-6">About Tembea Watamu</h2>
-              <p className="text-gray-600 leading-relaxed text-lg mb-8">
-                We are more than just a directory; we are your local connection to the soul of Watamu. 
-                Our mission is to showcase the premium, the authentic, and the hidden gems of the Kenyan coast.
-              </p>
-              <div className="flex flex-wrap justify-center gap-8">
-                <div className="text-center">
-                  <p className="text-3xl font-black text-[#FF7F50]">50+</p>
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Verified Partners</p>
+              <p className="text-gray-500 text-sm">Find your way around paradise</p>
+            </div>
+          </div>
+          <GlassCard className="p-0 overflow-hidden border-white h-[400px] relative">
+            <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
+              <img 
+                src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200" 
+                className="w-full h-full object-cover opacity-50 grayscale"
+                alt="Map Placeholder"
+              />
+              <div className="absolute inset-0 bg-black/20" />
+              <div className="relative z-10 text-center">
+                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
+                  <MapPin size={32} className="text-[#FF7F50]" />
                 </div>
-                <div className="text-center">
-                  <p className="text-3xl font-black text-[#00FBFF]">10k+</p>
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Monthly Visitors</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-3xl font-black text-[#FFD700]">100%</p>
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Local Love</p>
-                </div>
+                <h3 className="text-white text-2xl font-black uppercase tracking-tighter mb-4">Interactive Map</h3>
+                <button className="bg-white text-black font-black px-8 py-4 rounded-full flex items-center gap-2 hover:scale-105 transition-transform shadow-2xl">
+                  OPEN GOOGLE MAPS <ExternalLink size={18} />
+                </button>
               </div>
             </div>
           </GlassCard>
