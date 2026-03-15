@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
-  Info, Activity, Star, ArrowRight, Sparkles, Megaphone, Users 
+  Info, Activity, Star, ArrowRight, Sparkles, Megaphone, Users, Sun
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
@@ -14,10 +14,10 @@ import { Link } from 'react-router-dom';
 import { blogPosts } from '@/data/watamuData';
 
 const categories = [
-  { id: 'accommodation', icon: Hotel, label: 'Stay', color: '#FF7F50', img: 'pasted-image-2026-03-15T17-50-40-197Z-4.jpeg' },
-  { id: 'sports', icon: Waves, label: 'Blue', color: '#00FBFF', img: 'pasted-image-2026-03-15T17-50-40-197Z-7.jpeg' },
-  { id: 'bars', icon: Beer, label: 'Vibe', color: '#FFD700', img: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg' },
-  { id: 'restaurants', icon: Utensils, label: 'Eat', color: '#FF7F50', img: 'pasted-image-2026-03-15T17-50-40-197Z-9.jpeg' },
+  { id: 'accommodation', icon: Hotel, label: 'Stay', color: '#FF7F50', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
+  { id: 'sports', icon: Waves, label: 'Blue', color: '#00FBFF', img: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
+  { id: 'bars', icon: Beer, label: 'Vibe', color: '#FFD700', img: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&q=80&w=800' },
+  { id: 'restaurants', icon: Utensils, label: 'Eat', color: '#FF7F50', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
 ];
 
 const Index = () => {
@@ -39,11 +39,13 @@ const Index = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-20"
         >
-          <img 
-            src="pasted-image-2026-03-15T17-50-40-197Z-3.png" 
-            alt="Tembea Watamu Logo" 
-            className="h-32 mx-auto mb-8 drop-shadow-xl"
-          />
+          <div className="flex flex-col items-center mb-8">
+            <div className="w-24 h-24 bg-gradient-to-br from-[#FFD700] to-[#FF7F50] rounded-[2rem] flex items-center justify-center shadow-2xl mb-4 rotate-12">
+              <Sun size={48} className="text-white" />
+            </div>
+            <span className="text-[10px] font-black tracking-[0.3em] uppercase text-gray-400">Premium Coastal Xperience</span>
+          </div>
+          
           <h1 className="text-6xl md:text-9xl font-black tracking-tighter leading-[0.8] mb-6">
             KARIBU <br />
             <span className="summer-gradient">WATAMU</span>
@@ -150,7 +152,7 @@ const Index = () => {
         <section className="mb-24">
           <div className="relative rounded-[3rem] overflow-hidden p-12 text-center">
             <img 
-              src="pasted-image-2026-03-15T17-50-40-197Z-2.jpeg" 
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1200" 
               className="absolute inset-0 w-full h-full object-cover" 
               alt="Advertise"
             />
