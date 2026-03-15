@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 40 30% 98%; /* Soft Coastal Cream */
+    --background: 35 20% 92%; /* Muted Warm Sand */
     --foreground: 200 50% 10%;
     --primary: 195 100% 45%; /* Deep Ocean Blue */
     --secondary: 15 90% 60%; /* Muted Coral */
@@ -15,11 +15,11 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white/70 backdrop-blur-2xl border border-white/40 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)];
+    @apply bg-white/40 backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)];
   }
   
   .summer-gradient {
-    background: linear-gradient(135deg, #F59E0B 0%, #EF4444 50%, #06B6D4 100%);
+    background: linear-gradient(135deg, #D97706 0%, #EA580C 50%, #0891B2 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -27,10 +27,10 @@
   .liquid-bg-summer {
     background: linear-gradient(
       45deg,
-      #FFFDF5,
-      #F0FDFA,
-      #FEFCE8,
-      #F0F9FF
+      #F2EEE8,
+      #E5E7EB,
+      #EAE7E2,
+      #E0E7FF
     );
     background-size: 400% 400%;
     animation: liquid 20s ease infinite;
@@ -44,6 +44,6 @@
 }
 
 body {
-  @apply bg-[#FDFBF7] text-[#1A1A1A] overflow-x-hidden;
+  @apply bg-[#EAE7E2] text-[#2D2D2D] overflow-x-hidden;
   font-family: 'Inter', sans-serif;
 }
