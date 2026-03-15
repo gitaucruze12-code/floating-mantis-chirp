@@ -4,12 +4,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
-  Info, Activity, Star, ArrowRight, Sparkles, Megaphone, Users, Sun
+  Info, Activity, Star, ArrowRight, Sparkles, Megaphone, Users, Sun, MapPin
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
 import JournalSidebar from '@/components/JournalSidebar';
 import RafikiAI from '@/components/RafikiAI';
+import Logo from '@/components/Logo';
 import { Link } from 'react-router-dom';
 import { blogPosts } from '@/data/watamuData';
 
@@ -22,13 +23,21 @@ const categories = [
 
 const Index = () => {
   return (
-    <div className="min-h-screen pb-40 relative overflow-hidden bg-[#FFFDF5]">
+    <div className="min-h-screen pb-40 relative overflow-hidden bg-[#F8F5F0]">
       {/* Summer Background Elements */}
-      <div className="fixed inset-0 z-0 opacity-30 pointer-events-none">
+      <div className="fixed inset-0 z-0 opacity-20 pointer-events-none">
         <div className="absolute top-[-10%] right-[-10%] w-[70%] h-[70%] bg-[#FFD700] rounded-full blur-[150px]" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[70%] h-[70%] bg-[#00FBFF] rounded-full blur-[150px]" />
       </div>
       
+      <header className="container mx-auto px-6 pt-8 flex justify-between items-center relative z-20">
+        <Logo />
+        <div className="flex items-center gap-2 glass px-4 py-2 rounded-full text-[10px] font-black tracking-widest">
+          <MapPin size={12} className="text-[#FF7F50]" />
+          WATAMU, KENYA
+        </div>
+      </header>
+
       <JournalSidebar />
       <RafikiAI />
 
@@ -39,12 +48,7 @@ const Index = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-20"
         >
-          <div className="flex items-center justify-center mb-8">
-            <div className="w-24 h-24 bg-gradient-to-br from-[#FFD700] to-[#FF7F50] rounded-full flex items-center justify-center shadow-2xl border-4 border-white">
-              <Sun size={48} className="text-white animate-spin-slow" />
-            </div>
-          </div>
-          <h1 className="text-6xl md:text-9xl font-black tracking-tighter leading-[0.8] mb-6">
+          <h1 className="text-6xl md:text-9xl font-black tracking-tighter leading-[0.8] mb-6 text-gray-900">
             KARIBU <br />
             <span className="summer-gradient">WATAMU</span>
           </h1>
