@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
-  ArrowRight, Sparkles, Megaphone, Users, MapPin, Activity, Map as MapIcon, ExternalLink
+  ArrowRight, Sparkles, Megaphone, MapPin, Activity, Map as MapIcon, ExternalLink
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
@@ -25,13 +25,7 @@ const categories = [
 
 const Index = () => {
   return (
-    <div className="min-h-screen pb-40 relative overflow-hidden bg-[#FDFBF7]">
-      {/* Summer Background Elements */}
-      <div className="fixed inset-0 z-0 opacity-10 pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[70%] h-[70%] bg-[#FFD700] rounded-full blur-[150px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[70%] h-[70%] bg-[#00FBFF] rounded-full blur-[150px]" />
-      </div>
-      
+    <div className="min-h-screen pb-40 relative">
       <header className="container mx-auto px-6 pt-8 flex justify-between items-center relative z-50">
         <Logo />
         <div className="flex items-center gap-2 glass px-4 py-2 rounded-full text-[10px] font-black tracking-widest">
@@ -50,12 +44,12 @@ const Index = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-20"
         >
-          <h1 className="text-6xl md:text-9xl font-black tracking-tighter leading-[0.8] mb-6 text-gray-900">
+          <h1 className="text-6xl md:text-9xl font-black tracking-tighter leading-[0.8] mb-6 text-gray-900 drop-shadow-sm">
             KARIBU <br />
             <span className="summer-gradient">WATAMU</span>
           </h1>
-          <p className="text-gray-500 text-lg max-w-md mx-auto font-medium">
-            Your sun-drenched guide to the most exclusive spots on the Kenyan coast.
+          <p className="text-gray-700 text-lg max-w-md mx-auto font-medium bg-white/10 backdrop-blur-sm rounded-full py-2 px-4 inline-block">
+            Your sun-drenched guide to the Kenyan coast.
           </p>
         </motion.div>
 
@@ -89,7 +83,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Pulse Section: Trending Events */}
+        {/* Pulse Section */}
         <section className="mb-24">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -97,7 +91,7 @@ const Index = () => {
                 <Activity className="text-[#FF7F50] animate-pulse" size={20} />
                 <h2 className="text-3xl font-black uppercase tracking-tighter">The Pulse</h2>
               </div>
-              <p className="text-gray-500 text-sm">What's happening right now</p>
+              <p className="text-gray-600 text-sm font-medium">What's happening right now</p>
             </div>
             <Link to="/pulse" className="text-[#FF7F50] font-bold text-sm flex items-center gap-1">
               VIEW ALL <ArrowRight size={16} />
@@ -115,7 +109,7 @@ const Index = () => {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="text-xl font-bold mb-2">{event.title}</h3>
-                    <p className="text-gray-500 text-sm line-clamp-2">{event.description}</p>
+                    <p className="text-gray-600 text-sm line-clamp-2">{event.description}</p>
                   </div>
                   <div className="mt-4 flex items-center justify-between">
                     <span className="text-[10px] font-black text-[#00FBFF] uppercase tracking-widest">{event.time}</span>
@@ -123,36 +117,6 @@ const Index = () => {
                       Details <ArrowRight size={14} />
                     </button>
                   </div>
-                </div>
-              </GlassCard>
-            ))}
-          </div>
-        </section>
-
-        {/* Blog Section: News */}
-        <section className="mb-24">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-3xl font-black uppercase tracking-tighter">Trending News</h2>
-              <p className="text-gray-500 text-sm">Latest stories from the coast</p>
-            </div>
-            <Link to="/blog" className="text-[#FF7F50] font-bold text-sm flex items-center gap-1">
-              READ MORE <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {blogPosts.map((post) => (
-              <GlassCard key={post.id} className="p-0 overflow-hidden flex flex-col border-white">
-                <div className="h-48">
-                  <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
-                </div>
-                <div className="p-6">
-                  <span className="text-[10px] font-bold text-[#FF7F50] uppercase tracking-widest">{post.author}</span>
-                  <h3 className="text-lg font-bold mt-1 mb-2 line-clamp-1">{post.title}</h3>
-                  <p className="text-gray-500 text-xs line-clamp-2 mb-4">{post.excerpt}</p>
-                  <button className="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 text-[#00FBFF]">
-                    Read Story <ArrowRight size={12} />
-                  </button>
                 </div>
               </GlassCard>
             ))}
@@ -167,7 +131,7 @@ const Index = () => {
                 <MapIcon className="text-[#00FBFF]" size={20} />
                 <h2 className="text-3xl font-black uppercase tracking-tighter">Local Map</h2>
               </div>
-              <p className="text-gray-500 text-sm">Find your way around paradise</p>
+              <p className="text-gray-600 text-sm font-medium">Find your way around paradise</p>
             </div>
           </div>
           <GlassCard className="p-0 overflow-hidden border-white h-[400px] relative">

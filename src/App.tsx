@@ -11,6 +11,7 @@ import DirectoryPage from "./pages/DirectoryPage";
 import AdvertisePage from "./pages/AdvertisePage";
 import BlogPage from "./pages/BlogPage";
 import NotFound from "./pages/NotFound";
+import DynamicBackground from "./components/DynamicBackground";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <DynamicBackground />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/category/:id" element={<CategoryPage />} />
