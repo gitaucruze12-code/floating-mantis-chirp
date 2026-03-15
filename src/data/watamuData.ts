@@ -8,13 +8,11 @@ export interface Venue {
   description: string;
   priceRange: 'Budget' | 'Mid' | 'Premium';
   whatsapp: string;
-  vibe?: 'Chill' | 'Party' | 'Sunset';
+  vibe?: 'Chill' | 'Party' | 'Sunset' | 'Family';
   special?: string;
   status: 'Verified' | 'Standard';
   isOpen: boolean;
   image?: string;
-  location?: string;
-  phone?: string;
 }
 
 export const venues: Venue[] = [
@@ -45,42 +43,6 @@ export const venues: Venue[] = [
     image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
   },
   {
-    id: '2',
-    name: 'Papa Remo Beach',
-    category: 'bars',
-    vibe: 'Party',
-    description: 'The ultimate beach club experience with weekly beach parties.',
-    priceRange: 'Premium',
-    whatsapp: '254711111111',
-    status: 'Verified',
-    isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
-  },
-  {
-    id: '4',
-    name: 'Deep Sea Fishing Watamu',
-    category: 'sports',
-    subCategory: 'Fishing',
-    description: 'World-class big game fishing excursions with experienced crews.',
-    priceRange: 'Premium',
-    whatsapp: '254733333333',
-    status: 'Verified',
-    isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-6.jpeg'
-  },
-  {
-    id: 's2',
-    name: 'Watamu Marine Park Snorkeling',
-    category: 'sports',
-    subCategory: 'Excursion',
-    description: 'Glass bottom boat tours to the coral gardens and turtle reef.',
-    priceRange: 'Mid',
-    whatsapp: '254755555555',
-    status: 'Verified',
-    isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-7.jpeg'
-  },
-  {
     id: 'a1',
     name: 'Medina Palms',
     category: 'accommodation',
@@ -93,46 +55,71 @@ export const venues: Venue[] = [
     image: 'pasted-image-2026-03-15T17-50-40-197Z-4.jpeg'
   },
   {
+    id: 's1',
+    name: 'Tribe Watersports',
+    category: 'sports',
+    subCategory: 'Kitesurfing',
+    description: 'Premier kitesurfing and wing-foiling school on Garoda Beach.',
+    priceRange: 'Premium',
+    whatsapp: '254712345678',
+    vibe: 'Chill',
+    status: 'Verified',
+    isOpen: true,
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-7.jpeg'
+  },
+  {
+    id: 'b1',
+    name: 'Papa Remo Beach',
+    category: 'bars',
+    vibe: 'Party',
+    description: 'Iconic beach club known for its white sand and legendary parties.',
+    priceRange: 'Premium',
+    whatsapp: '254711111111',
+    status: 'Verified',
+    isOpen: true,
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
+  },
+  {
     id: 'sh1',
     name: 'Watamu Art Souk',
     category: 'shops',
     subCategory: 'Crafts',
-    description: 'Handmade jewelry, wood carvings, and local Swahili fashion.',
+    description: 'Curated collection of local Kenyan art and handmade jewelry.',
     priceRange: 'Mid',
-    whatsapp: '254712345678',
+    whatsapp: '254722222222',
     status: 'Verified',
     isOpen: true,
     image: 'pasted-image-2026-03-15T17-50-40-197Z-10.jpeg'
   },
   {
     id: 'l1',
-    name: 'Watamu Wellness Center',
+    name: 'Local Fish Market',
     category: 'local',
-    subCategory: 'Wellness',
-    description: 'Yoga, meditation, and holistic healing overlooking the ocean.',
-    priceRange: 'Mid',
-    whatsapp: '254766666666',
-    status: 'Verified',
+    subCategory: 'Market',
+    description: 'Fresh catch of the day directly from the local fishermen.',
+    priceRange: 'Budget',
+    whatsapp: '254733333333',
+    status: 'Standard',
     isOpen: true,
     image: 'pasted-image-2026-03-15T17-50-40-197Z-1.jpeg'
   }
 ];
 
-export const pulseEvents = [
+export const blogPosts = [
   {
-    id: 'p1',
-    title: 'Sunset Session at Lichthaus',
-    time: 'Starting at 4:30 PM',
-    description: 'DJ set and 2-for-1 cocktails as the sun dips over Mida Creek.',
-    type: 'Vibe',
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
+    id: 'b1',
+    title: 'Kitesurfing Season is Here!',
+    author: 'Tribe Watersports',
+    date: 'Oct 12, 2023',
+    excerpt: 'The Kaskazi wind has arrived. Here is what you need to know for the best sessions.',
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-7.jpeg'
   },
   {
-    id: 'p2',
-    title: 'Turtle Hatching Alert',
-    time: 'Happening Now',
-    description: 'Local conservationists are monitoring a nest at Watamu Beach.',
-    type: 'Nature',
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-2.jpeg'
+    id: 'b2',
+    title: 'New Flavor Alert at Non Solo',
+    author: 'Non Solo Gelato',
+    date: 'Oct 10, 2023',
+    excerpt: 'Introducing our new Mango-Chili sorbet, inspired by the coastal sun.',
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-9.jpeg'
   }
 ];

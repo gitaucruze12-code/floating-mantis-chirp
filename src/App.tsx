@@ -5,6 +5,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import CategoryPage from "./pages/CategoryPage";
+import VenueDetail from "./pages/VenueDetail";
+import PulsePage from "./pages/PulsePage";
+import DirectoryPage from "./pages/DirectoryPage";
+import AdvertisePage from "./pages/AdvertisePage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -18,6 +22,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/category/:id" element={<CategoryPage />} />
+          <Route path="/venue/:id" element={<VenueDetail />} />
+          <Route path="/pulse" element={<PulsePage />} />
+          <Route path="/directory" element={<DirectoryPage />} />
+          <Route path="/advertise" element={<AdvertisePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
