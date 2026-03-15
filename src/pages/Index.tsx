@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
-  Info, Activity, Star, ArrowRight, Sparkles, Megaphone, Users, Sun, MapPin
+  ArrowRight, Sparkles, Megaphone, Users, MapPin
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
@@ -15,10 +15,12 @@ import { Link } from 'react-router-dom';
 import { blogPosts } from '@/data/watamuData';
 
 const categories = [
-  { id: 'accommodation', icon: Hotel, label: 'Stay', color: '#FF7F50', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
-  { id: 'sports', icon: Waves, label: 'Blue', color: '#00FBFF', img: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
-  { id: 'bars', icon: Beer, label: 'Vibe', color: '#FFD700', img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
-  { id: 'restaurants', icon: Utensils, label: 'Eat', color: '#FF7F50', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
+  { id: 'accommodation', icon: Hotel, label: 'Stay', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
+  { id: 'sports', icon: Waves, label: 'Blue', img: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
+  { id: 'bars', icon: Beer, label: 'Vibe', img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
+  { id: 'restaurants', icon: Utensils, label: 'Eat', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
+  { id: 'shops', icon: ShoppingBag, label: 'Souk', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
+  { id: 'local', icon: Heart, label: 'Heart', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800' },
 ];
 
 const Index = () => {
@@ -30,7 +32,7 @@ const Index = () => {
         <div className="absolute bottom-[-10%] left-[-10%] w-[70%] h-[70%] bg-[#00FBFF] rounded-full blur-[150px]" />
       </div>
       
-      <header className="container mx-auto px-6 pt-8 flex justify-between items-center relative z-20">
+      <header className="container mx-auto px-6 pt-8 flex justify-between items-center relative z-50">
         <Logo />
         <div className="flex items-center gap-2 glass px-4 py-2 rounded-full text-[10px] font-black tracking-widest">
           <MapPin size={12} className="text-[#FF7F50]" />
@@ -59,26 +61,26 @@ const Index = () => {
 
         {/* Category Grid */}
         <section className="mb-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {categories.map((cat, index) => (
               <Link key={cat.id} to={`/category/${cat.id}`}>
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ delay: index * 0.05 }}
                 >
-                  <GlassCard className="aspect-[4/5] flex flex-col items-center justify-end p-6 group relative overflow-hidden border-white/60">
+                  <GlassCard className="aspect-[4/5] flex flex-col items-center justify-end p-4 group relative overflow-hidden border-white/60">
                     <img 
                       src={cat.img} 
                       alt={cat.label} 
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                     <div className="relative z-10 text-center">
-                      <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3 border border-white/30">
-                        <cat.icon size={24} className="text-white" />
+                      <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
+                        <cat.icon size={20} className="text-white" />
                       </div>
-                      <span className="font-black tracking-widest uppercase text-xs text-white">{cat.label}</span>
+                      <span className="font-black tracking-widest uppercase text-[10px] text-white">{cat.label}</span>
                     </div>
                   </GlassCard>
                 </motion.div>
@@ -129,8 +131,7 @@ const Index = () => {
               <h2 className="text-4xl font-black uppercase tracking-tighter mb-6">About Tembea Watamu</h2>
               <p className="text-gray-600 leading-relaxed text-lg mb-8">
                 We are more than just a directory; we are your local connection to the soul of Watamu. 
-                Our mission is to showcase the premium, the authentic, and the hidden gems of the Kenyan coast, 
-                ensuring every visitor experiences the true magic of our sun-drenched paradise.
+                Our mission is to showcase the premium, the authentic, and the hidden gems of the Kenyan coast.
               </p>
               <div className="flex flex-wrap justify-center gap-8">
                 <div className="text-center">
