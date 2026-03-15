@@ -9,6 +9,7 @@ import VenueDetail from "./pages/VenueDetail";
 import PulsePage from "./pages/PulsePage";
 import DirectoryPage from "./pages/DirectoryPage";
 import AdvertisePage from "./pages/AdvertisePage";
+import BlogPage from "./pages/BlogPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/pulse" element={<PulsePage />} />
           <Route path="/directory" element={<DirectoryPage />} />
           <Route path="/advertise" element={<AdvertisePage />} />
+          <Route path="/blog" element={<BlogPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

@@ -43,6 +43,19 @@ export const venues: Venue[] = [
     image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
   },
   {
+    id: 'r3',
+    name: 'Crab Shack Dabaso',
+    category: 'restaurants',
+    vibe: 'Chill',
+    description: 'Community-run restaurant on stilts in the mangroves. Famous for crab samosas.',
+    priceRange: 'Mid',
+    whatsapp: '254711223344',
+    special: 'Crab Samosas',
+    status: 'Verified',
+    isOpen: true,
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-1.jpeg'
+  },
+  {
     id: 'a1',
     name: 'Medina Palms',
     category: 'accommodation',
@@ -53,6 +66,19 @@ export const venues: Venue[] = [
     status: 'Verified',
     isOpen: true,
     image: 'pasted-image-2026-03-15T17-50-40-197Z-4.jpeg'
+  },
+  {
+    id: 'a2',
+    name: 'Ocean Sports Resort',
+    category: 'accommodation',
+    subCategory: 'Hotel',
+    description: 'A Watamu classic. Great bar, deck, and friendly atmosphere.',
+    priceRange: 'Mid',
+    whatsapp: '254722334455',
+    vibe: 'Family',
+    status: 'Verified',
+    isOpen: true,
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-2.jpeg'
   },
   {
     id: 's1',
@@ -68,6 +94,18 @@ export const venues: Venue[] = [
     image: 'pasted-image-2026-03-15T17-50-40-197Z-7.jpeg'
   },
   {
+    id: 's2',
+    name: 'Watamu Marine Park',
+    category: 'sports',
+    subCategory: 'Snorkeling',
+    description: 'Explore the coral gardens and see dolphins in their natural habitat.',
+    priceRange: 'Budget',
+    whatsapp: '254700112233',
+    status: 'Standard',
+    isOpen: true,
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-6.jpeg'
+  },
+  {
     id: 'b1',
     name: 'Papa Remo Beach',
     category: 'bars',
@@ -78,30 +116,6 @@ export const venues: Venue[] = [
     status: 'Verified',
     isOpen: true,
     image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
-  },
-  {
-    id: 'sh1',
-    name: 'Watamu Art Souk',
-    category: 'shops',
-    subCategory: 'Crafts',
-    description: 'Curated collection of local Kenyan art and handmade jewelry.',
-    priceRange: 'Mid',
-    whatsapp: '254722222222',
-    status: 'Verified',
-    isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-10.jpeg'
-  },
-  {
-    id: 'l1',
-    name: 'Local Fish Market',
-    category: 'local',
-    subCategory: 'Market',
-    description: 'Fresh catch of the day directly from the local fishermen.',
-    priceRange: 'Budget',
-    whatsapp: '254733333333',
-    status: 'Standard',
-    isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-1.jpeg'
   }
 ];
 
@@ -121,5 +135,32 @@ export const blogPosts = [
     date: 'Oct 10, 2023',
     excerpt: 'Introducing our new Mango-Chili sorbet, inspired by the coastal sun.',
     image: 'pasted-image-2026-03-15T17-50-40-197Z-9.jpeg'
+  },
+  {
+    id: 'b3',
+    title: 'Dolphin Spotting Tips',
+    author: 'Marine Rescue',
+    date: 'Oct 08, 2023',
+    excerpt: 'The best times and spots to see our resident dolphins this month.',
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-6.jpeg'
+  }
+];
+
+export const pulseEvents = [
+  {
+    id: 'p1',
+    title: 'Sunset Sessions',
+    type: 'LIVE MUSIC',
+    time: 'Starts at 5:00 PM',
+    description: 'Live acoustic set at Lichthaus. Perfect vibes for the golden hour.',
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
+  },
+  {
+    id: 'p2',
+    title: 'Beach Cleanup',
+    type: 'COMMUNITY',
+    time: 'Tomorrow 8:00 AM',
+    description: 'Join the Watamu Marine Association for our weekly beach cleanup at Garoda.',
+    image: 'pasted-image-2026-03-15T17-50-40-197Z-1.jpeg'
   }
 ];
