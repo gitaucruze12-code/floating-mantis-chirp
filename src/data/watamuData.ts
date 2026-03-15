@@ -27,7 +27,7 @@ export const venues: Venue[] = [
     special: 'Pistachio & Sea Salt Gelato',
     status: 'Verified',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-9.jpeg'
+    image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'r2',
@@ -40,7 +40,7 @@ export const venues: Venue[] = [
     special: 'Signature Gin Cocktails',
     status: 'Verified',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
+    image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'r3',
@@ -53,7 +53,7 @@ export const venues: Venue[] = [
     special: 'Crab Samosas',
     status: 'Verified',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-1.jpeg'
+    image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'a1',
@@ -65,7 +65,7 @@ export const venues: Venue[] = [
     whatsapp: '254799999999',
     status: 'Verified',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-4.jpeg'
+    image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'a2',
@@ -78,7 +78,7 @@ export const venues: Venue[] = [
     vibe: 'Family',
     status: 'Verified',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-2.jpeg'
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 's1',
@@ -91,7 +91,7 @@ export const venues: Venue[] = [
     vibe: 'Chill',
     status: 'Verified',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-7.jpeg'
+    image: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 's2',
@@ -103,7 +103,7 @@ export const venues: Venue[] = [
     whatsapp: '254700112233',
     status: 'Standard',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-6.jpeg'
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'b1',
@@ -115,7 +115,7 @@ export const venues: Venue[] = [
     whatsapp: '254711111111',
     status: 'Verified',
     isOpen: true,
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
+    image: 'https://images.unsplash.com/photo-1571900670723-a317a66e3fb7?auto=format&fit=crop&q=80&w=800'
   }
 ];
 
@@ -126,7 +126,7 @@ export const blogPosts = [
     author: 'Tribe Watersports',
     date: 'Oct 12, 2023',
     excerpt: 'The Kaskazi wind has arrived. Here is what you need to know for the best sessions.',
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-7.jpeg'
+    image: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'b2',
@@ -134,7 +134,7 @@ export const blogPosts = [
     author: 'Non Solo Gelato',
     date: 'Oct 10, 2023',
     excerpt: 'Introducing our new Mango-Chili sorbet, inspired by the coastal sun.',
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-9.jpeg'
+    image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'b3',
@@ -142,7 +142,7 @@ export const blogPosts = [
     author: 'Marine Rescue',
     date: 'Oct 08, 2023',
     excerpt: 'The best times and spots to see our resident dolphins this month.',
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-6.jpeg'
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800'
   }
 ];
 
@@ -153,7 +153,7 @@ export const pulseEvents = [
     type: 'LIVE MUSIC',
     time: 'Starts at 5:00 PM',
     description: 'Live acoustic set at Lichthaus. Perfect vibes for the golden hour.',
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-5.jpeg'
+    image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800'
   },
   {
     id: 'p2',
@@ -161,6 +161,6 @@ export const pulseEvents = [
     type: 'COMMUNITY',
     time: 'Tomorrow 8:00 AM',
     description: 'Join the Watamu Marine Association for our weekly beach cleanup at Garoda.',
-    image: 'pasted-image-2026-03-15T17-50-40-197Z-1.jpeg'
+    image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800'
   }
 ];
