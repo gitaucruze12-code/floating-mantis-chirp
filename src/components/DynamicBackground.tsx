@@ -28,7 +28,7 @@ const DynamicBackground = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % backgrounds.length);
-    }, 8000);
+    }, 4000); // Faster transitions
     return () => clearInterval(timer);
   }, []);
 
@@ -40,7 +40,7 @@ const DynamicBackground = () => {
           initial={{ opacity: 0, scale: 1.1 }}
           animate={{ opacity: 0.4, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          transition={{ duration: 2, ease: "easeInOut" }}
+          transition={{ duration: 1.5, ease: "easeInOut" }}
           className="absolute inset-0"
         >
           <img 
@@ -49,13 +49,12 @@ const DynamicBackground = () => {
             className="w-full h-full object-cover"
           />
           <div 
-            className="absolute inset-0 transition-colors duration-[2000ms]" 
+            className="absolute inset-0 transition-colors duration-[1500ms]" 
             style={{ backgroundColor: backgrounds[index].color }}
           />
         </motion.div>
       </AnimatePresence>
       
-      {/* Overlays for depth and readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#EAE7E2]" />
       <div className="absolute inset-0 backdrop-blur-[2px]" />
     </div>

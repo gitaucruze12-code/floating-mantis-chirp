@@ -10,7 +10,7 @@ import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
 import JournalSidebar from '@/components/JournalSidebar';
 import RafikiAI from '@/components/RafikiAI';
-import Logo from '@/components/Logo';
+import TopNav from '@/components/TopNav';
 import { Link } from 'react-router-dom';
 import { blogPosts, pulseEvents } from '@/data/watamuData';
 
@@ -26,18 +26,11 @@ const categories = [
 const Index = () => {
   return (
     <div className="min-h-screen pb-40 relative">
-      <header className="container mx-auto px-6 pt-8 flex justify-between items-center relative z-50">
-        <Logo />
-        <div className="flex items-center gap-2 glass px-4 py-2 rounded-full text-[10px] font-black tracking-widest">
-          <MapPin size={12} className="text-[#FF7F50]" />
-          WATAMU, KENYA
-        </div>
-      </header>
-
+      <TopNav />
       <JournalSidebar />
       <RafikiAI />
 
-      <main className="container mx-auto px-6 pt-16 relative z-10">
+      <main className="container mx-auto px-6 pt-32 md:pt-40 relative z-10">
         {/* Hero Section */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -153,11 +146,9 @@ const Index = () => {
               </div>
             </div>
           </GlassCard>
-        </section>
 
-        {/* Advertise Section */}
-        <section className="mb-24">
-          <div className="relative rounded-[3rem] overflow-hidden p-12 text-center">
+          {/* Advertise Section */}
+          <div className="mt-24 relative rounded-[3rem] overflow-hidden p-12 text-center">
             <img 
               src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200" 
               className="absolute inset-0 w-full h-full object-cover" 
