@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, MessageCircle, ShieldCheck, Clock } from 'lucide-react';
+import { ArrowLeft, MessageCircle, ShieldCheck, Clock, MapPin } from 'lucide-react';
 import { venues, Category } from '@/data/watamuData';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
@@ -62,57 +62,67 @@ const CategoryPage = () => {
           )}
         </div>
 
-        <div className="grid gap-6">
+        <div className="grid gap-8">
           {filteredVenues.map((venue) => (
             <GlassCard 
               key={venue.id} 
-              className="p-8"
+              className="p-0 overflow-hidden group"
               onClick={() => addToJournal(venue.name)}
             >
-              <div className="flex flex-col md:flex-row justify-between gap-6">
-                <div className="flex-1">
+              <div className="flex flex-col md:flex-row">
+                {venue.image && (
+                  <div className="md:w-1/3 h-48 md:h-auto relative overflow-hidden">
+                    <img 
+                      src={venue.image} 
+                      alt={venue.name} 
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent md:hidden" />
+                  </div>
+                )}
+                <div className="flex-1 p-8">
                   <div className="flex items-center gap-3 mb-2">
                     <h3 className="text-2xl font-bold">{venue.name}</h3>
                     {venue.status === 'Verified' && (
                       <ShieldCheck size={18} className="text-[#00FBFF]" />
                     )}
                   </div>
-                  <p className="text-white/60 mb-4">{venue.description}</p>
+                  <p className="text-white/60 mb-6 text-sm leading-relaxed">{venue.description}</p>
                   
-                  <div className="flex flex-wrap gap-3">
-                    <div className="flex items-center gap-1 text-xs font-bold bg-white/5 px-3 py-1 rounded-full">
+                  <div className="flex flex-wrap gap-3 mb-8">
+                    <div className="flex items-center gap-1 text-[10px] font-bold bg-white/5 px-3 py-1 rounded-full border border-white/10">
                       <Clock size={12} />
                       {venue.isOpen ? 'OPEN NOW' : 'CLOSED'}
                     </div>
                     {venue.vibe && (
-                      <div className="text-xs font-bold bg-[#FF0080]/20 text-[#FF0080] px-3 py-1 rounded-full">
+                      <div className="text-[10px] font-bold bg-[#FF0080]/20 text-[#FF0080] px-3 py-1 rounded-full border border-[#FF0080]/20">
                         {venue.vibe} VIBE
                       </div>
                     )}
                     {venue.special && (
-                      <div className="text-xs font-bold bg-[#00FBFF]/20 text-[#00FBFF] px-3 py-1 rounded-full">
+                      <div className="text-[10px] font-bold bg-[#00FBFF]/20 text-[#00FBFF] px-3 py-1 rounded-full border border-[#00FBFF]/20">
                         SPECIAL: {venue.special}
                       </div>
                     )}
                   </div>
-                </div>
 
-                <div className="flex flex-col justify-between items-end gap-4">
-                  <div className="text-right">
-                    <span className="text-xs text-white/40 uppercase tracking-widest">Starting from</span>
-                    <p className="text-xl font-bold">
-                      {isResident ? 'KES 500' : '$25'}
-                    </p>
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pt-6 border-t border-white/10">
+                    <div>
+                      <span className="text-[10px] text-white/40 uppercase tracking-widest block mb-1">Starting from</span>
+                      <p className="text-2xl font-black text-[#00FBFF]">
+                        {isResident ? 'KES 500' : '$25'}
+                      </p>
+                    </div>
+                    <a 
+                      href={`https://wa.me/${venue.whatsapp}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full md:w-auto bg-[#25D366] text-black font-black px-8 py-4 rounded-full flex items-center justify-center gap-2 hover:scale-105 transition-transform shadow-[0_0_20px_rgba(37,211,102,0.3)]"
+                    >
+                      <MessageCircle size={20} />
+                      BOOK VIA WHATSAPP
+                    </a>
                   </div>
-                  <a 
-                    href={`https://wa.me/${venue.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-[#25D366] text-black font-bold px-6 py-3 rounded-full flex items-center gap-2 hover:scale-105 transition-transform"
-                  >
-                    <MessageCircle size={18} />
-                    BOOK VIA WHATSAPP
-                  </a>
                 </div>
               </div>
             </GlassCard>
