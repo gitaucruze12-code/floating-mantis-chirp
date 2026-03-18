@@ -11,6 +11,7 @@ import PulsePage from "./pages/PulsePage";
 import DirectoryPage from "./pages/DirectoryPage";
 import AdvertisePage from "./pages/AdvertisePage";
 import BlogPage from "./pages/BlogPage";
+import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 import DynamicBackground from "./components/DynamicBackground";
 
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/directory" element={<DirectoryPage />} />
           <Route path="/advertise" element={<AdvertisePage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
