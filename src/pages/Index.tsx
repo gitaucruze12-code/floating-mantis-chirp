@@ -61,38 +61,15 @@ const Index = () => {
           </p>
         </motion.div>
 
-        {/* Category Grid - Reduced Size */}
+        {/* Category Grid */}
         <section className="mb-24">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl mx-auto">
-            {leftCategories.map((cat, index) => (
+            {[...leftCategories, ...rightCategories].map((cat, index) => (
               <Link key={cat.id} to={`/category/${cat.id}`}>
                 <GlassCard 
                   animate={{ x: 0, opacity: 1 }}
-                  initial={{ x: -150, opacity: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
-                  className="aspect-[4/5] flex flex-col items-center justify-end p-3 group relative overflow-hidden border-white/60 scale-90"
-                >
-                  <img 
-                    src={cat.img} 
-                    alt={cat.label} 
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <div className="relative z-10 text-center">
-                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
-                      <cat.icon size={16} className="text-white" />
-                    </div>
-                    <span className="font-black tracking-widest uppercase text-[9px] text-white">{cat.label}</span>
-                  </div>
-                </GlassCard>
-              </Link>
-            ))}
-            {rightCategories.map((cat, index) => (
-              <Link key={cat.id} to={`/category/${cat.id}`}>
-                <GlassCard 
-                  animate={{ x: 0, opacity: 1 }}
-                  initial={{ x: 150, opacity: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
+                  initial={{ x: index % 2 === 0 ? -100 : 100, opacity: 0 }}
+                  transition={{ delay: index * 0.05, duration: 0.8, ease: "easeOut" }}
                   className="aspect-[4/5] flex flex-col items-center justify-end p-3 group relative overflow-hidden border-white/60 scale-90"
                 >
                   <img 
@@ -113,9 +90,9 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Hidden Gems Section - Smooth Sliding & Disappearing */}
-        <section className="mb-24 relative">
-          <div className="flex items-center justify-between mb-8">
+        {/* Hidden Gems Section - Seamless Loop */}
+        <section className="mb-24 relative overflow-hidden">
+          <div className="flex items-center justify-between mb-8 px-6">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <Gem className="text-[#00FBFF]" size={20} />
@@ -125,22 +102,21 @@ const Index = () => {
             </div>
           </div>
           
-          <div className="relative overflow-hidden -mx-6 px-6">
-            {/* Fade Masks */}
-            <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
             
             <motion.div 
-              className="flex gap-6 pb-8"
-              animate={{ x: [0, -1000] }}
+              className="flex gap-6 py-4"
+              animate={{ x: [0, -1920] }}
               transition={{ 
-                duration: 40, 
+                duration: 30, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
             >
-              {[...hiddenGems, ...hiddenGems].map((gem, index) => (
-                <Link key={`${gem.id}-${index}`} to={`/venue/${gem.id}`} className="min-w-[280px] md:min-w-[320px]">
+              {[...hiddenGems, ...hiddenGems, ...hiddenGems].map((gem, index) => (
+                <Link key={`${gem.id}-${index}`} to={`/venue/${gem.id}`} className="min-w-[300px]">
                   <GlassCard className="p-0 overflow-hidden border-white h-full group">
                     <div className="h-48 relative">
                       <img src={gem.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="" />
@@ -163,9 +139,9 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Pulse Section - Smooth Sliding & Disappearing */}
-        <section className="mb-24 relative">
-          <div className="flex items-center justify-between mb-8">
+        {/* Pulse Section - Seamless Loop */}
+        <section className="mb-24 relative overflow-hidden">
+          <div className="flex items-center justify-between mb-8 px-6">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <Activity className="text-[#FF7F50] animate-pulse" size={20} />
@@ -173,26 +149,23 @@ const Index = () => {
               </div>
               <p className="text-gray-600 text-sm font-medium">What's happening right now</p>
             </div>
-            <Link to="/pulse" className="text-[#FF7F50] font-bold text-sm flex items-center gap-1">
-              VIEW ALL <ArrowRight size={16} />
-            </Link>
           </div>
 
-          <div className="relative overflow-hidden -mx-6 px-6">
-            <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
 
             <motion.div 
-              className="flex gap-8 pb-8"
-              animate={{ x: [-1000, 0] }}
+              className="flex gap-8 py-4"
+              animate={{ x: [-1920, 0] }}
               transition={{ 
-                duration: 40, 
+                duration: 35, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
             >
-              {[...pulseEvents, ...pulseEvents].map((event, index) => (
-                <div key={`${event.id}-${index}`} className="min-w-[400px]">
+              {[...pulseEvents, ...pulseEvents, ...pulseEvents].map((event, index) => (
+                <div key={`${event.id}-${index}`} className="min-w-[450px]">
                   <GlassCard className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white">
                     <div className="md:w-2/5 h-48 md:h-auto relative">
                       <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
@@ -221,16 +194,6 @@ const Index = () => {
 
         {/* Map & Weather Section */}
         <section className="mb-24">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <MapIcon className="text-[#00FBFF]" size={20} />
-                <h2 className="text-3xl font-black uppercase tracking-tighter">Explore & Conditions</h2>
-              </div>
-              <p className="text-gray-600 text-sm font-medium">Find your way and check the wind</p>
-            </div>
-          </div>
-          
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               <InteractiveMap />
@@ -239,6 +202,23 @@ const Index = () => {
               <WeatherWidget />
             </div>
           </div>
+        </section>
+
+        {/* Advertise Section */}
+        <section className="mb-24">
+          <Link to="/advertise">
+            <GlassCard className="p-12 border-white bg-gradient-to-br from-[#00FBFF]/10 to-[#FF7F50]/10 text-center relative overflow-hidden group">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00FBFF] via-[#FF7F50] to-[#00FBFF] animate-marquee" />
+              <Megaphone className="mx-auto mb-6 text-[#FF7F50] group-hover:scale-125 transition-transform duration-500" size={48} />
+              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">Advertise Your Business</h2>
+              <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
+                Join the most premium digital directory on the coast. Get verified, reach high-end travelers, and grow your brand with Tembea Watamu.
+              </p>
+              <div className="inline-flex items-center gap-3 bg-black text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl">
+                GET STARTED NOW <ArrowRight size={20} />
+              </div>
+            </GlassCard>
+          </Link>
         </section>
       </main>
 
