@@ -61,16 +61,16 @@ const Index = () => {
           </p>
         </motion.div>
 
-        {/* Category Grid with Sliding Animations */}
+        {/* Category Grid - Reduced Size */}
         <section className="mb-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl mx-auto">
             {leftCategories.map((cat, index) => (
               <Link key={cat.id} to={`/category/${cat.id}`}>
                 <GlassCard 
                   animate={{ x: 0, opacity: 1 }}
-                  initial={{ x: -100, opacity: 0 }}
-                  transition={{ delay: index * 0.1, type: 'spring', damping: 20 }}
-                  className="aspect-[4/5] flex flex-col items-center justify-end p-4 group relative overflow-hidden border-white/60 scale-95"
+                  initial={{ x: -150, opacity: 0 }}
+                  transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
+                  className="aspect-[4/5] flex flex-col items-center justify-end p-3 group relative overflow-hidden border-white/60 scale-90"
                 >
                   <img 
                     src={cat.img} 
@@ -79,10 +79,10 @@ const Index = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="relative z-10 text-center">
-                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
-                      <cat.icon size={20} className="text-white" />
+                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
+                      <cat.icon size={16} className="text-white" />
                     </div>
-                    <span className="font-black tracking-widest uppercase text-[10px] text-white">{cat.label}</span>
+                    <span className="font-black tracking-widest uppercase text-[9px] text-white">{cat.label}</span>
                   </div>
                 </GlassCard>
               </Link>
@@ -91,9 +91,9 @@ const Index = () => {
               <Link key={cat.id} to={`/category/${cat.id}`}>
                 <GlassCard 
                   animate={{ x: 0, opacity: 1 }}
-                  initial={{ x: 100, opacity: 0 }}
-                  transition={{ delay: index * 0.1, type: 'spring', damping: 20 }}
-                  className="aspect-[4/5] flex flex-col items-center justify-end p-4 group relative overflow-hidden border-white/60 scale-95"
+                  initial={{ x: 150, opacity: 0 }}
+                  transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
+                  className="aspect-[4/5] flex flex-col items-center justify-end p-3 group relative overflow-hidden border-white/60 scale-90"
                 >
                   <img 
                     src={cat.img} 
@@ -102,10 +102,10 @@ const Index = () => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="relative z-10 text-center">
-                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
-                      <cat.icon size={20} className="text-white" />
+                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
+                      <cat.icon size={16} className="text-white" />
                     </div>
-                    <span className="font-black tracking-widest uppercase text-[10px] text-white">{cat.label}</span>
+                    <span className="font-black tracking-widest uppercase text-[9px] text-white">{cat.label}</span>
                   </div>
                 </GlassCard>
               </Link>
@@ -113,7 +113,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Hidden Gems Section */}
+        {/* Hidden Gems Section - Slow Sliding */}
         <section className="mb-24">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -129,8 +129,8 @@ const Index = () => {
               <Link key={gem.id} to={`/venue/${gem.id}`} className="min-w-[280px] md:min-w-[320px]">
                 <GlassCard 
                   animate={{ x: 0, opacity: 1 }}
-                  initial={{ x: index % 2 === 0 ? -50 : 50, opacity: 0 }}
-                  transition={{ delay: index * 0.1 }}
+                  initial={{ x: index % 2 === 0 ? -200 : 200, opacity: 0 }}
+                  transition={{ duration: 1.2, ease: "easeInOut" }}
                   className="p-0 overflow-hidden border-white h-full group"
                 >
                   <div className="h-48 relative">
@@ -153,7 +153,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Pulse Section */}
+        {/* Pulse Section - Slow Sliding */}
         <section className="mb-24">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -168,8 +168,14 @@ const Index = () => {
             </Link>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
-            {pulseEvents.map((event) => (
-              <GlassCard key={event.id} className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white">
+            {pulseEvents.map((event, index) => (
+              <GlassCard 
+                key={event.id} 
+                animate={{ x: 0, opacity: 1 }}
+                initial={{ x: index % 2 === 0 ? -200 : 200, opacity: 0 }}
+                transition={{ duration: 1.2, ease: "easeInOut" }}
+                className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white"
+              >
                 <div className="md:w-2/5 h-48 md:h-auto relative">
                   <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
                   <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black border border-white/20">
@@ -211,29 +217,6 @@ const Index = () => {
             </div>
             <div>
               <WeatherWidget />
-            </div>
-          </div>
-
-          {/* Advertise Section */}
-          <div className="mt-24 relative rounded-[3rem] overflow-hidden p-12 text-center">
-            <img 
-              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200" 
-              className="absolute inset-0 w-full h-full object-cover" 
-              alt="Advertise"
-            />
-            <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
-            <div className="relative z-10 max-w-2xl mx-auto">
-              <Megaphone className="text-[#FFD700] mx-auto mb-6" size={48} />
-              <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-4">Grow Your Business With Us</h2>
-              <p className="text-white/80 mb-8 text-lg">
-                Join the most exclusive network of businesses in Watamu. Reach premium travelers and locals alike.
-              </p>
-              <Link 
-                to="/advertise" 
-                className="inline-flex items-center gap-2 bg-[#FFD700] text-black font-black px-10 py-5 rounded-full hover:scale-105 transition-transform shadow-2xl"
-              >
-                APPLY TO JOIN <Sparkles size={20} />
-              </Link>
             </div>
           </div>
         </section>

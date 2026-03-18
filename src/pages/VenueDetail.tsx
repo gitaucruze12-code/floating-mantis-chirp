@@ -4,16 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
-  ArrowLeft, 
-  MessageCircle, 
-  ShieldCheck, 
-  Clock, 
-  MapPin, 
-  Share2, 
-  Heart,
-  Info,
-  Star,
-  FileText
+  ArrowLeft, MessageCircle, ShieldCheck, Clock, MapPin, 
+  Share2, Heart, Info, Star, FileText
 } from 'lucide-react';
 import { venues } from '@/data/watamuData';
 import GlassCard from '@/components/GlassCard';
@@ -79,53 +71,25 @@ const VenueDetail = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#FFFDF5] via-transparent to-black/30" />
         
         <div className="absolute top-8 left-6 right-6 flex justify-between items-center z-20">
-          <button 
-            onClick={() => navigate(-1)}
-            className="glass p-3 rounded-full"
-          >
-            <ArrowLeft size={20} />
-          </button>
+          <button onClick={() => navigate(-1)} className="glass p-3 rounded-full"><ArrowLeft size={20} /></button>
           <div className="flex gap-3">
-            <button className="glass p-3 rounded-full">
-              <Share2 size={20} />
-            </button>
-            <button 
-              onClick={toggleFavorite}
-              className={`glass p-3 rounded-full transition-colors ${isFavorite ? 'bg-[#FF7F50]/20' : ''}`}
-            >
+            <button className="glass p-3 rounded-full"><Share2 size={20} /></button>
+            <button onClick={toggleFavorite} className={`glass p-3 rounded-full transition-colors ${isFavorite ? 'bg-[#FF7F50]/20' : ''}`}>
               <Heart size={20} className={isFavorite ? "text-[#FF7F50] fill-[#FF7F50]" : "text-white"} />
             </button>
           </div>
         </div>
 
         <div className="absolute bottom-12 left-6 right-6 z-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="flex items-center gap-2 mb-3">
-              <span className="bg-[#00FBFF] text-black text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
-                {venue.category}
-              </span>
-              {venue.status === 'Verified' && (
-                <div className="flex items-center gap-1 text-[#FF7F50] text-[10px] font-black bg-white/90 px-3 py-1 rounded-full">
-                  <ShieldCheck size={12} />
-                  VERIFIED
-                </div>
-              )}
+              <span className="bg-[#00FBFF] text-black text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">{venue.category}</span>
+              {venue.status === 'Verified' && <div className="flex items-center gap-1 text-[#FF7F50] text-[10px] font-black bg-white/90 px-3 py-1 rounded-full"><ShieldCheck size={12} />VERIFIED</div>}
             </div>
-            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-3 text-black drop-shadow-sm">
-              {venue.name}
-            </h1>
+            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-3 text-black drop-shadow-sm">{venue.name}</h1>
             <div className="flex items-center gap-4 text-gray-800 text-sm font-medium">
-              <div className="flex items-center gap-1">
-                <MapPin size={14} className="text-[#FF7F50]" />
-                <span>Watamu, Kenya</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Star size={14} className="text-yellow-500 fill-yellow-500" />
-                <span>4.9 (120+ reviews)</span>
-              </div>
+              <div className="flex items-center gap-1"><MapPin size={14} className="text-[#FF7F50]" /><span>Watamu, Kenya</span></div>
+              <div className="flex items-center gap-1"><Star size={14} className="text-yellow-500 fill-yellow-500" /><span>4.9 (120+ reviews)</span></div>
             </div>
           </motion.div>
         </div>
@@ -135,34 +99,16 @@ const VenueDetail = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <GlassCard className="p-8 border-white">
-              <h2 className="text-2xl font-black mb-6 flex items-center gap-2 uppercase tracking-tight">
-                <Info size={24} className="text-[#00FBFF]" />
-                The Experience
-              </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                {venue.description} Experience the authentic vibe of Watamu at {venue.name}. 
-                Known for its exceptional service and unique coastal atmosphere.
-              </p>
-              
+              <h2 className="text-2xl font-black mb-6 flex items-center gap-2 uppercase tracking-tight"><Info size={24} className="text-[#00FBFF]" />The Experience</h2>
+              <p className="text-gray-600 text-lg leading-relaxed mb-8">{venue.description}</p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div className="bg-white/60 p-5 rounded-[2rem] border border-white/40">
-                  <span className="text-[10px] text-gray-400 uppercase font-black tracking-widest block mb-1">Price Range</span>
-                  <span className="font-black text-xl text-[#00FBFF]">{venue.priceRange}</span>
-                </div>
-                <div className="bg-white/60 p-5 rounded-[2rem] border border-white/40">
-                  <span className="text-[10px] text-gray-400 uppercase font-black tracking-widest block mb-1">Vibe</span>
-                  <span className="font-black text-xl text-[#FF7F50]">{venue.vibe || 'Chill'}</span>
-                </div>
-                <div className="bg-white/60 p-5 rounded-[2rem] border border-white/40">
-                  <span className="text-[10px] text-gray-400 uppercase font-black tracking-widest block mb-1">Status</span>
-                  <span className={`font-black text-xl ${venue.isOpen ? 'text-green-500' : 'text-red-400'}`}>
-                    {venue.isOpen ? 'Open Now' : 'Closed'}
-                  </span>
-                </div>
+                <div className="bg-white/60 p-5 rounded-[2rem] border border-white/40"><span className="text-[10px] text-gray-400 uppercase font-black tracking-widest block mb-1">Price Range</span><span className="font-black text-xl text-[#00FBFF]">{venue.priceRange}</span></div>
+                <div className="bg-white/60 p-5 rounded-[2rem] border border-white/40"><span className="text-[10px] text-gray-400 uppercase font-black tracking-widest block mb-1">Vibe</span><span className="font-black text-xl text-[#FF7F50]">{venue.vibe || 'Chill'}</span></div>
+                <div className="bg-white/60 p-5 rounded-[2rem] border border-white/40"><span className="text-[10px] text-gray-400 uppercase font-black tracking-widest block mb-1">Status</span><span className={`font-black text-xl ${venue.isOpen ? 'text-green-500' : 'text-red-400'}`}>{venue.isOpen ? 'Open Now' : 'Closed'}</span></div>
               </div>
             </GlassCard>
 
-            {/* Related Spots with Sliding Animation */}
+            {/* Similar Spots - Slow Sliding Animation */}
             {relatedVenues.length > 0 && (
               <div className="space-y-4">
                 <h2 className="text-2xl font-black uppercase tracking-tight px-2">Similar Spots</h2>
@@ -171,8 +117,8 @@ const VenueDetail = () => {
                     <Link key={v.id} to={`/venue/${v.id}`}>
                       <GlassCard 
                         animate={{ x: 0, opacity: 1 }}
-                        initial={{ x: index % 2 === 0 ? -50 : 50, opacity: 0 }}
-                        transition={{ delay: index * 0.1 }}
+                        initial={{ x: index % 2 === 0 ? -200 : 200, opacity: 0 }}
+                        transition={{ duration: 1.2, ease: "easeInOut" }}
                         className="p-4 border-white h-full"
                       >
                         <img src={v.image} className="w-full h-32 object-cover rounded-2xl mb-3" alt="" />
@@ -190,16 +136,12 @@ const VenueDetail = () => {
             <GlassCard className="p-8 sticky top-8 border-white">
               <div className="mb-8">
                 <span className="text-[10px] text-gray-400 uppercase font-black tracking-widest block mb-2">Starting from</span>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-black text-[#00FBFF]">KES 1,500</span>
-                  <span className="text-gray-400 font-bold">/ person</span>
-                </div>
+                <div className="flex items-baseline gap-2"><span className="text-5xl font-black text-[#00FBFF]">KES 1,500</span><span className="text-gray-400 font-bold">/ person</span></div>
               </div>
-
               <div className="space-y-4">
                 <motion.a 
                   whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(37, 211, 102, 0.4)" }}
-                  href={`https://wa.me/${venue.whatsapp}?text=Jambo! I found ${venue.name} on Tembea Watamu and would like to make an inquiry.`}
+                  href={`https://wa.me/${venue.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-[#25D366] text-white font-black py-5 rounded-full flex items-center justify-center gap-3 shadow-xl relative overflow-hidden group"
@@ -208,24 +150,7 @@ const VenueDetail = () => {
                   <MessageCircle size={24} className="group-hover:scale-125 transition-transform" />
                   BOOK ON WHATSAPP
                 </motion.a>
-                
-                <Link 
-                  to={`/brochure/${venue.id}`}
-                  className="w-full glass py-5 rounded-full font-black text-sm hover:bg-white/60 transition-colors uppercase tracking-widest flex items-center justify-center gap-2"
-                >
-                  <FileText size={18} />
-                  VIEW MENU / BROCHURE
-                </Link>
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-gray-100">
-                <div className="flex items-center gap-3 text-gray-400">
-                  <Clock size={18} />
-                  <div className="text-xs">
-                    <p className="font-bold text-gray-600">Opening Hours</p>
-                    <p>Mon - Sun: 09:00 AM - 11:00 PM</p>
-                  </div>
-                </div>
+                <Link to={`/brochure/${venue.id}`} className="w-full glass py-5 rounded-full font-black text-sm hover:bg-white/60 transition-colors uppercase tracking-widest flex items-center justify-center gap-2"><FileText size={18} />VIEW MENU / BROCHURE</Link>
               </div>
             </GlassCard>
           </div>
