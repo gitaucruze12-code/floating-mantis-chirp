@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
-  ArrowRight, Sparkles, Megaphone, MapPin, Activity, Map as MapIcon, ExternalLink,
+  ArrowRight, Sparkles, Megaphone, Activity, Map as MapIcon,
   Compass, Home, Gem
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
@@ -16,13 +16,16 @@ import NewsTicker from '@/components/NewsTicker';
 import WeatherWidget from '@/components/WeatherWidget';
 import InteractiveMap from '@/components/InteractiveMap';
 import { Link } from 'react-router-dom';
-import { blogPosts, pulseEvents, venues } from '@/data/watamuData';
+import { pulseEvents, venues } from '@/data/watamuData';
 
-const categories = [
+const leftCategories = [
   { id: 'accommodation', icon: Hotel, label: 'Stay', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
   { id: 'sports', icon: Waves, label: 'Blue', img: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
   { id: 'safari', icon: Compass, label: 'Safari', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&q=80&w=800' },
-  { id: 'realestate', icon: Home, label: 'Wagenihost', img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800' },
+  { id: 'realestate', icon: Home, label: 'Wageni', img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800' },
+];
+
+const rightCategories = [
   { id: 'bars', icon: Beer, label: 'Vibe', img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
   { id: 'restaurants', icon: Utensils, label: 'Eat', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
   { id: 'shops', icon: ShoppingBag, label: 'Souk', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
@@ -58,31 +61,53 @@ const Index = () => {
           </p>
         </motion.div>
 
-        {/* Category Grid */}
+        {/* Category Grid with Sliding Animations */}
         <section className="mb-24">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {categories.map((cat, index) => (
+            {leftCategories.map((cat, index) => (
               <Link key={cat.id} to={`/category/${cat.id}`}>
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: index * 0.05 }}
+                <GlassCard 
+                  animate={{ x: 0, opacity: 1 }}
+                  initial={{ x: -100, opacity: 0 }}
+                  transition={{ delay: index * 0.1, type: 'spring', damping: 20 }}
+                  className="aspect-[4/5] flex flex-col items-center justify-end p-4 group relative overflow-hidden border-white/60 scale-95"
                 >
-                  <GlassCard className="aspect-[4/5] flex flex-col items-center justify-end p-4 group relative overflow-hidden border-white/60">
-                    <img 
-                      src={cat.img} 
-                      alt={cat.label} 
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <div className="relative z-10 text-center">
-                      <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
-                        <cat.icon size={20} className="text-white" />
-                      </div>
-                      <span className="font-black tracking-widest uppercase text-[10px] text-white">{cat.label}</span>
+                  <img 
+                    src={cat.img} 
+                    alt={cat.label} 
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="relative z-10 text-center">
+                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
+                      <cat.icon size={20} className="text-white" />
                     </div>
-                  </GlassCard>
-                </motion.div>
+                    <span className="font-black tracking-widest uppercase text-[10px] text-white">{cat.label}</span>
+                  </div>
+                </GlassCard>
+              </Link>
+            ))}
+            {rightCategories.map((cat, index) => (
+              <Link key={cat.id} to={`/category/${cat.id}`}>
+                <GlassCard 
+                  animate={{ x: 0, opacity: 1 }}
+                  initial={{ x: 100, opacity: 0 }}
+                  transition={{ delay: index * 0.1, type: 'spring', damping: 20 }}
+                  className="aspect-[4/5] flex flex-col items-center justify-end p-4 group relative overflow-hidden border-white/60 scale-95"
+                >
+                  <img 
+                    src={cat.img} 
+                    alt={cat.label} 
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="relative z-10 text-center">
+                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
+                      <cat.icon size={20} className="text-white" />
+                    </div>
+                    <span className="font-black tracking-widest uppercase text-[10px] text-white">{cat.label}</span>
+                  </div>
+                </GlassCard>
               </Link>
             ))}
           </div>
@@ -100,9 +125,14 @@ const Index = () => {
             </div>
           </div>
           <div className="flex overflow-x-auto gap-6 pb-8 no-scrollbar -mx-6 px-6">
-            {hiddenGems.map((gem) => (
+            {hiddenGems.map((gem, index) => (
               <Link key={gem.id} to={`/venue/${gem.id}`} className="min-w-[280px] md:min-w-[320px]">
-                <GlassCard className="p-0 overflow-hidden border-white h-full group">
+                <GlassCard 
+                  animate={{ x: 0, opacity: 1 }}
+                  initial={{ x: index % 2 === 0 ? -50 : 50, opacity: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-0 overflow-hidden border-white h-full group"
+                >
                   <div className="h-48 relative">
                     <img src={gem.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="" />
                     <div className="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">

@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import CategoryPage from "./pages/CategoryPage";
 import VenueDetail from "./pages/VenueDetail";
+import BrochurePage from "./pages/BrochurePage";
 import PulsePage from "./pages/PulsePage";
 import DirectoryPage from "./pages/DirectoryPage";
 import AdvertisePage from "./pages/AdvertisePage";
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/category/:id" element={<CategoryPage />} />
           <Route path="/venue/:id" element={<VenueDetail />} />
+          <Route path="/brochure/:id" element={<BrochurePage />} />
           <Route path="/pulse" element={<PulsePage />} />
           <Route path="/directory" element={<DirectoryPage />} />
           <Route path="/advertise" element={<AdvertisePage />} />

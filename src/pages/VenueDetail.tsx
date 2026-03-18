@@ -13,7 +13,7 @@ import {
   Heart,
   Info,
   Star,
-  ChevronRight
+  FileText
 } from 'lucide-react';
 import { venues } from '@/data/watamuData';
 import GlassCard from '@/components/GlassCard';
@@ -28,7 +28,6 @@ const VenueDetail = () => {
 
   useEffect(() => {
     if (venue) {
-      // History tracking
       const saved = localStorage.getItem('watamu_journal');
       const history = saved ? JSON.parse(saved) : [];
       if (!history.includes(venue.name)) {
@@ -36,7 +35,6 @@ const VenueDetail = () => {
         localStorage.setItem('watamu_journal', JSON.stringify(newHistory));
       }
 
-      // Favorite tracking
       const favs = localStorage.getItem('watamu_favorites');
       const favorites = favs ? JSON.parse(favs) : [];
       setIsFavorite(favorites.includes(venue.id));
@@ -69,7 +67,6 @@ const VenueDetail = () => {
     <div className="min-h-screen pb-32 relative bg-[#FFFDF5]">
       <div className="fixed inset-0 liquid-bg-summer opacity-10 pointer-events-none" />
       
-      {/* Hero Image Section */}
       <div className="relative h-[60vh] w-full overflow-hidden">
         <motion.img 
           initial={{ scale: 1.1 }}
@@ -165,32 +162,19 @@ const VenueDetail = () => {
               </div>
             </GlassCard>
 
-            {/* Gallery Section */}
-            {venue.gallery && (
-              <div className="space-y-4">
-                <h2 className="text-2xl font-black uppercase tracking-tight px-2">Gallery</h2>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {venue.gallery.map((img, i) => (
-                    <motion.div 
-                      key={i}
-                      whileHover={{ scale: 1.02 }}
-                      className="aspect-square rounded-[2rem] overflow-hidden border-4 border-white shadow-lg"
-                    >
-                      <img src={img} alt="" className="w-full h-full object-cover" />
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Related Spots */}
+            {/* Related Spots with Sliding Animation */}
             {relatedVenues.length > 0 && (
               <div className="space-y-4">
                 <h2 className="text-2xl font-black uppercase tracking-tight px-2">Similar Spots</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {relatedVenues.map((v) => (
+                  {relatedVenues.map((v, index) => (
                     <Link key={v.id} to={`/venue/${v.id}`}>
-                      <GlassCard className="p-4 border-white h-full">
+                      <GlassCard 
+                        animate={{ x: 0, opacity: 1 }}
+                        initial={{ x: index % 2 === 0 ? -50 : 50, opacity: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        className="p-4 border-white h-full"
+                      >
                         <img src={v.image} className="w-full h-32 object-cover rounded-2xl mb-3" alt="" />
                         <h4 className="font-bold text-sm mb-1">{v.name}</h4>
                         <p className="text-[10px] text-gray-400 uppercase tracking-widest">{v.vibe}</p>
@@ -213,18 +197,25 @@ const VenueDetail = () => {
               </div>
 
               <div className="space-y-4">
-                <a 
+                <motion.a 
+                  whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(37, 211, 102, 0.4)" }}
                   href={`https://wa.me/${venue.whatsapp}?text=Jambo! I found ${venue.name} on Tembea Watamu and would like to make an inquiry.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-[#25D366] text-white font-black py-5 rounded-full flex items-center justify-center gap-3 hover:scale-105 transition-transform shadow-xl"
+                  className="w-full bg-[#25D366] text-white font-black py-5 rounded-full flex items-center justify-center gap-3 shadow-xl relative overflow-hidden group"
                 >
-                  <MessageCircle size={24} />
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  <MessageCircle size={24} className="group-hover:scale-125 transition-transform" />
                   BOOK ON WHATSAPP
-                </a>
-                <button className="w-full glass py-5 rounded-full font-black text-sm hover:bg-white/60 transition-colors uppercase tracking-widest">
+                </motion.a>
+                
+                <Link 
+                  to={`/brochure/${venue.id}`}
+                  className="w-full glass py-5 rounded-full font-black text-sm hover:bg-white/60 transition-colors uppercase tracking-widest flex items-center justify-center gap-2"
+                >
+                  <FileText size={18} />
                   VIEW MENU / BROCHURE
-                </button>
+                </Link>
               </div>
 
               <div className="mt-8 pt-8 border-t border-gray-100">
