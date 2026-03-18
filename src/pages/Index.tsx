@@ -4,19 +4,25 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
-  ArrowRight, Sparkles, Megaphone, MapPin, Activity, Map as MapIcon, ExternalLink
+  ArrowRight, Sparkles, Megaphone, MapPin, Activity, Map as MapIcon, ExternalLink,
+  Compass, Home
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
 import JournalSidebar from '@/components/JournalSidebar';
 import RafikiAI from '@/components/RafikiAI';
 import TopNav from '@/components/TopNav';
+import NewsTicker from '@/components/NewsTicker';
+import WeatherWidget from '@/components/WeatherWidget';
+import InteractiveMap from '@/components/InteractiveMap';
 import { Link } from 'react-router-dom';
 import { blogPosts, pulseEvents } from '@/data/watamuData';
 
 const categories = [
   { id: 'accommodation', icon: Hotel, label: 'Stay', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
   { id: 'sports', icon: Waves, label: 'Blue', img: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
+  { id: 'safari', icon: Compass, label: 'Safari', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&q=80&w=800' },
+  { id: 'realestate', icon: Home, label: 'Wagenihost', img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800' },
   { id: 'bars', icon: Beer, label: 'Vibe', img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
   { id: 'restaurants', icon: Utensils, label: 'Eat', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
   { id: 'shops', icon: ShoppingBag, label: 'Souk', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
@@ -30,7 +36,11 @@ const Index = () => {
       <JournalSidebar />
       <RafikiAI />
 
-      <main className="container mx-auto px-6 pt-32 md:pt-40 relative z-10">
+      <div className="fixed top-24 left-0 right-0 z-[80]">
+        <NewsTicker />
+      </div>
+
+      <main className="container mx-auto px-6 pt-48 md:pt-56 relative z-10">
         {/* Hero Section */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -48,7 +58,7 @@ const Index = () => {
 
         {/* Category Grid */}
         <section className="mb-24">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {categories.map((cat, index) => (
               <Link key={cat.id} to={`/category/${cat.id}`}>
                 <motion.div
@@ -116,36 +126,26 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Map Section */}
+        {/* Map & Weather Section */}
         <section className="mb-24">
           <div className="flex items-center justify-between mb-8">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <MapIcon className="text-[#00FBFF]" size={20} />
-                <h2 className="text-3xl font-black uppercase tracking-tighter">Local Map</h2>
+                <h2 className="text-3xl font-black uppercase tracking-tighter">Explore & Conditions</h2>
               </div>
-              <p className="text-gray-600 text-sm font-medium">Find your way around paradise</p>
+              <p className="text-gray-600 text-sm font-medium">Find your way and check the wind</p>
             </div>
           </div>
-          <GlassCard className="p-0 overflow-hidden border-white h-[400px] relative">
-            <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
-              <img 
-                src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200" 
-                className="w-full h-full object-cover opacity-50 grayscale"
-                alt="Map Placeholder"
-              />
-              <div className="absolute inset-0 bg-black/20" />
-              <div className="relative z-10 text-center">
-                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl">
-                  <MapPin size={32} className="text-[#FF7F50]" />
-                </div>
-                <h3 className="text-white text-2xl font-black uppercase tracking-tighter mb-4">Interactive Map</h3>
-                <button className="bg-white text-black font-black px-8 py-4 rounded-full flex items-center gap-2 hover:scale-105 transition-transform shadow-2xl">
-                  OPEN GOOGLE MAPS <ExternalLink size={18} />
-                </button>
-              </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <InteractiveMap />
             </div>
-          </GlassCard>
+            <div>
+              <WeatherWidget />
+            </div>
+          </div>
 
           {/* Advertise Section */}
           <div className="mt-24 relative rounded-[3rem] overflow-hidden p-12 text-center">

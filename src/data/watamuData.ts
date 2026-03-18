@@ -1,4 +1,4 @@
-export type Category = 'accommodation' | 'sports' | 'bars' | 'restaurants' | 'shops' | 'local' | 'pulse';
+export type Category = 'accommodation' | 'sports' | 'bars' | 'restaurants' | 'shops' | 'local' | 'pulse' | 'safari' | 'realestate';
 
 export interface Venue {
   id: string;
@@ -17,6 +17,7 @@ export interface Venue {
 }
 
 export const venues: Venue[] = [
+  // ... existing venues
   { id: '1', name: 'JC Kite School', category: 'sports', vibe: 'Professional Kiting', actionLabel: 'Book Lesson', description: 'Expert kitesurfing instruction for all levels.', priceRange: 'Mid', whatsapp: '254700000001', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
   { id: '2', name: 'Hemingways', category: 'accommodation', vibe: 'Iconic Ultra-Luxury', actionLabel: 'View Rooms', description: 'The pinnacle of coastal luxury and service.', priceRange: 'Premium', whatsapp: '254700000002', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
   { id: '3', name: 'Medina Palms', category: 'accommodation', vibe: 'Arabian Nights Luxury', actionLabel: 'Book Spa', description: 'Exquisite suites and world-class spa treatments.', priceRange: 'Premium', whatsapp: '254700000003', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800' },
@@ -27,6 +28,63 @@ export const venues: Venue[] = [
   { id: '8', name: 'UnReel Fishing', category: 'sports', vibe: 'Deep Sea Adventure', actionLabel: 'Charter Info', description: 'Professional deep sea fishing charters.', priceRange: 'Premium', whatsapp: '254700000008', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800' },
   { id: '9', name: 'Tribe Watersports', category: 'sports', vibe: 'Kite & Foil Hub', actionLabel: 'Rent Gear', description: 'Premier watersports center on Garoda Beach.', priceRange: 'Premium', whatsapp: '254700000009', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
   { id: '10', name: 'Blue Marmalade', category: 'shops', vibe: 'High-End Souvenirs', actionLabel: 'View Catalog', description: 'Curated coastal fashion and gifts.', priceRange: 'Mid', whatsapp: '254700000010', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
+  
+  // New Safari Category
+  { 
+    id: 's1', 
+    name: 'Tsavo East Adventure', 
+    category: 'safari', 
+    vibe: 'Wild & Untamed', 
+    actionLabel: 'Book Safari', 
+    description: 'Experience the red elephants of Tsavo on a premium 2-day safari from Watamu.', 
+    priceRange: 'Premium', 
+    whatsapp: '254700000051', 
+    status: 'Verified', 
+    isOpen: true, 
+    image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&q=80&w=800' 
+  },
+  { 
+    id: 's2', 
+    name: 'Marine Park Safari', 
+    category: 'safari', 
+    vibe: 'Underwater Wildlife', 
+    actionLabel: 'Join Tour', 
+    description: 'Snorkel with dolphins and explore the vibrant coral gardens of Watamu Marine Park.', 
+    priceRange: 'Mid', 
+    whatsapp: '254700000052', 
+    status: 'Verified', 
+    isOpen: true, 
+    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800' 
+  },
+
+  // New Wagenihost (Real Estate) Category
+  { 
+    id: 'r1', 
+    name: 'Ocean View Villa', 
+    category: 'realestate', 
+    vibe: 'Modern Luxury', 
+    actionLabel: 'Check Availability', 
+    description: 'Stunning 4-bedroom villa with private pool and direct beach access.', 
+    priceRange: 'Premium', 
+    whatsapp: '254700000053', 
+    status: 'Verified', 
+    isOpen: true, 
+    image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800' 
+  },
+  { 
+    id: 'r2', 
+    name: 'Palm Studio Airbnb', 
+    category: 'realestate', 
+    vibe: 'Cozy & Central', 
+    actionLabel: 'Book Stay', 
+    description: 'Chic studio apartment in the heart of Watamu village. Perfect for digital nomads.', 
+    priceRange: 'Budget', 
+    whatsapp: '254700000054', 
+    status: 'Standard', 
+    isOpen: true, 
+    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800' 
+  },
+  // ... rest of existing venues
   { id: '11', name: 'Kobe Suite Resort', category: 'accommodation', vibe: 'Italian Chic', actionLabel: 'Reserve Dinner', description: 'Elegant suites with a touch of Italian style.', priceRange: 'Premium', whatsapp: '254700000011', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
   { id: '12', name: 'Pilipan', category: 'restaurants', vibe: 'Asian Fusion Sunset', actionLabel: 'Cocktail List', description: 'Delicious fusion food with creek views.', priceRange: 'Mid', whatsapp: '254700000012', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
   { id: '13', name: 'Temple Point', category: 'accommodation', vibe: 'Sports & Exploration', actionLabel: 'Activity Map', description: 'Adventure-focused resort on the creek.', priceRange: 'Mid', whatsapp: '254700000013', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=800' },
