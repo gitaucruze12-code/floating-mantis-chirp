@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { 
   Waves, Utensils, ShoppingBag, Heart, Hotel, Beer, 
   ArrowRight, Sparkles, Megaphone, MapPin, Activity, Map as MapIcon, ExternalLink,
-  Compass, Home
+  Compass, Home, Gem
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
 import BottomNav from '@/components/BottomNav';
@@ -16,7 +16,7 @@ import NewsTicker from '@/components/NewsTicker';
 import WeatherWidget from '@/components/WeatherWidget';
 import InteractiveMap from '@/components/InteractiveMap';
 import { Link } from 'react-router-dom';
-import { blogPosts, pulseEvents } from '@/data/watamuData';
+import { blogPosts, pulseEvents, venues } from '@/data/watamuData';
 
 const categories = [
   { id: 'accommodation', icon: Hotel, label: 'Stay', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
@@ -30,6 +30,8 @@ const categories = [
 ];
 
 const Index = () => {
+  const hiddenGems = venues.filter(v => v.isHiddenGem);
+
   return (
     <div className="min-h-screen pb-40 relative">
       <TopNav />
@@ -81,6 +83,41 @@ const Index = () => {
                     </div>
                   </GlassCard>
                 </motion.div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Hidden Gems Section */}
+        <section className="mb-24">
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <Gem className="text-[#00FBFF]" size={20} />
+                <h2 className="text-3xl font-black uppercase tracking-tighter">Hidden Gems</h2>
+              </div>
+              <p className="text-gray-600 text-sm font-medium">Off the beaten path favorites</p>
+            </div>
+          </div>
+          <div className="flex overflow-x-auto gap-6 pb-8 no-scrollbar -mx-6 px-6">
+            {hiddenGems.map((gem) => (
+              <Link key={gem.id} to={`/venue/${gem.id}`} className="min-w-[280px] md:min-w-[320px]">
+                <GlassCard className="p-0 overflow-hidden border-white h-full group">
+                  <div className="h-48 relative">
+                    <img src={gem.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="" />
+                    <div className="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">
+                      {gem.category}
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold mb-2">{gem.name}</h3>
+                    <p className="text-gray-500 text-xs line-clamp-2 mb-4">{gem.description}</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-black text-[#FF7F50] uppercase tracking-widest">{gem.vibe}</span>
+                      <ArrowRight size={16} className="text-gray-300 group-hover:text-[#00FBFF] transition-colors" />
+                    </div>
+                  </div>
+                </GlassCard>
               </Link>
             ))}
           </div>
