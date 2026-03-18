@@ -61,28 +61,28 @@ const Index = () => {
           </p>
         </motion.div>
 
-        {/* Category Grid */}
+        {/* Category Grid - Restored to original scale and fit */}
         <section className="mb-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {[...leftCategories, ...rightCategories].map((cat, index) => (
               <Link key={cat.id} to={`/category/${cat.id}`}>
                 <GlassCard 
                   animate={{ x: 0, opacity: 1 }}
-                  initial={{ x: index % 2 === 0 ? -100 : 100, opacity: 0 }}
+                  initial={{ x: index % 2 === 0 ? -50 : 50, opacity: 0 }}
                   transition={{ delay: index * 0.05, duration: 0.8, ease: "easeOut" }}
-                  className="aspect-[4/5] flex flex-col items-center justify-end p-3 group relative overflow-hidden border-white/60 scale-90"
+                  className="aspect-[4/5] flex flex-col items-center justify-end p-0 group relative overflow-hidden border-white/60"
                 >
                   <img 
                     src={cat.img} 
                     alt={cat.label} 
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <div className="relative z-10 text-center">
-                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
-                      <cat.icon size={16} className="text-white" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="relative z-10 text-center pb-6">
+                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3 border border-white/30">
+                      <cat.icon size={20} className="text-white" />
                     </div>
-                    <span className="font-black tracking-widest uppercase text-[9px] text-white">{cat.label}</span>
+                    <span className="font-black tracking-[0.2em] uppercase text-[10px] text-white">{cat.label}</span>
                   </div>
                 </GlassCard>
               </Link>
@@ -90,7 +90,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Hidden Gems Section - Seamless Infinite Loop */}
+        {/* Hidden Gems Section - Circular Infinite Loop */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -103,7 +103,6 @@ const Index = () => {
           </div>
           
           <div className="relative">
-            {/* Fade Masks for Seamlessness */}
             <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
             <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
             
@@ -111,17 +110,17 @@ const Index = () => {
               className="flex gap-6 py-4"
               animate={{ x: ["0%", "-50%"] }}
               transition={{ 
-                duration: 25, 
+                duration: 30, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
               style={{ width: "fit-content" }}
             >
-              {/* Render twice for seamless loop */}
+              {/* Duplicated content for seamless circular loop */}
               {[...hiddenGems, ...hiddenGems].map((gem, index) => (
-                <Link key={`${gem.id}-${index}`} to={`/venue/${gem.id}`} className="min-w-[300px]">
+                <Link key={`${gem.id}-${index}`} to={`/venue/${gem.id}`} className="min-w-[320px]">
                   <GlassCard className="p-0 overflow-hidden border-white h-full group">
-                    <div className="h-48 relative">
+                    <div className="h-52 relative">
                       <img src={gem.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="" />
                       <div className="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">
                         {gem.category}
@@ -142,7 +141,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Pulse Section - Seamless Infinite Loop */}
+        {/* Pulse Section - Circular Infinite Loop */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -162,16 +161,17 @@ const Index = () => {
               className="flex gap-8 py-4"
               animate={{ x: ["-50%", "0%"] }}
               transition={{ 
-                duration: 30, 
+                duration: 35, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
               style={{ width: "fit-content" }}
             >
+              {/* Duplicated content for seamless circular loop */}
               {[...pulseEvents, ...pulseEvents].map((event, index) => (
-                <div key={`${event.id}-${index}`} className="min-w-[450px]">
+                <div key={`${event.id}-${index}`} className="min-w-[480px]">
                   <GlassCard className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white">
-                    <div className="md:w-2/5 h-48 md:h-auto relative">
+                    <div className="md:w-2/5 h-52 md:h-auto relative">
                       <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
                       <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black border border-white/20">
                         {event.type}
@@ -208,7 +208,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Advertise Section */}
+        {/* Advertise Section - Premium Luminous Glass */}
         <section className="mb-24">
           <Link to="/advertise">
             <GlassCard className="p-12 border-white bg-gradient-to-br from-[#00FBFF]/10 to-[#FF7F50]/10 text-center relative overflow-hidden group">
@@ -218,7 +218,8 @@ const Index = () => {
               <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
                 Join the most premium digital directory on the coast. Get verified, reach high-end travelers, and grow your brand with Tembea Watamu.
               </p>
-              <div className="inline-flex items-center gap-3 bg-black text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl">
+              <div className="inline-flex items-center gap-3 bg-black text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl relative overflow-hidden group/btn">
+                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000" />
                 GET STARTED NOW <ArrowRight size={20} />
               </div>
             </GlassCard>
