@@ -38,6 +38,25 @@ export const venues: Venue[] = [
   { id: '7', name: 'Papa Remo', category: 'restaurants', vibe: 'Beach Front Lounge', description: 'Iconic beach club with legendary parties.', priceRange: 'Premium', whatsapp: '254700000007', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1571900670723-a317a66e3fb7?auto=format&fit=crop&q=80&w=800' }
 ];
 
+export const blogPosts = [
+  {
+    id: 'b1',
+    title: 'Kitesurfing Season is Here!',
+    author: 'Tribe Watersports',
+    date: 'Oct 12, 2023',
+    excerpt: 'The Kaskazi wind has arrived. Here is what you need to know for the best sessions.',
+    image: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 'b2',
+    title: 'New Flavor Alert at Non Solo',
+    author: 'Non Solo Gelato',
+    date: 'Oct 10, 2023',
+    excerpt: 'Introducing our new Mango-Chili sorbet, inspired by the coastal sun.',
+    image: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800'
+  }
+];
+
 export const pulseEvents = [
   { id: 'p1', title: 'Sunset Sessions', type: 'LIVE MUSIC', time: 'Starts at 5:00 PM', description: 'Live acoustic set at Lichthaus.', image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
   { id: 'p2', title: 'Beach Cleanup', type: 'COMMUNITY', time: 'Tomorrow 8:00 AM', description: 'Join the Watamu Marine Association.', image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' }
