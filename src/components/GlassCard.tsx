@@ -41,8 +41,8 @@ const GlassCard = ({ children, className, onClick, animate, initial, transition 
       {/* Inner Luminous Glow */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-tr from-[#00FBFF]/10 via-white/5 to-[#FF7F50]/10 pointer-events-none" />
       
-      {/* Content Wrapper */}
-      <div className="relative z-20">
+      {/* Content Wrapper - Now full height/width to support perfect image fitting */}
+      <div className="relative z-20 h-full w-full">
         {children}
       </div>
     </motion.div>

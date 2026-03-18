@@ -61,7 +61,7 @@ const Index = () => {
           </p>
         </motion.div>
 
-        {/* Category Grid - Restored to original scale and fit */}
+        {/* Category Grid - Restored to original scale and perfect fit */}
         <section className="mb-24">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {[...leftCategories, ...rightCategories].map((cat, index) => (
