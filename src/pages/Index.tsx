@@ -35,7 +35,6 @@ const rightCategories = [
 const Index = () => {
   const hiddenGems = venues.filter(v => v.isHiddenGem);
   
-  // Create a large enough set for the circular loop to be seamless on all screens
   const gemLoop = [...hiddenGems, ...hiddenGems, ...hiddenGems, ...hiddenGems, ...hiddenGems, ...hiddenGems];
   const pulseLoop = [...pulseEvents, ...pulseEvents, ...pulseEvents, ...pulseEvents, ...pulseEvents, ...pulseEvents];
 
@@ -65,7 +64,7 @@ const Index = () => {
           </p>
         </motion.div>
 
-        {/* Category Grid - Perfect Full-Bleed Image Fit */}
+        {/* Category Grid */}
         <section className="mb-24">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {[...leftCategories, ...rightCategories].map((cat, index) => (
@@ -94,7 +93,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Hidden Gems Section - Truly Circular Infinite Loop */}
+        {/* Hidden Gems Section */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -144,7 +143,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Pulse Section - Truly Circular Infinite Loop */}
+        {/* Pulse Section */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -213,16 +212,27 @@ const Index = () => {
         {/* Advertise Section */}
         <section className="mb-24">
           <Link to="/advertise">
-            <GlassCard className="p-12 border-white bg-gradient-to-br from-[#00FBFF]/10 to-[#FF7F50]/10 text-center relative overflow-hidden group">
+            <GlassCard className="p-12 border-white text-center relative overflow-hidden group min-h-[400px] flex flex-col items-center justify-center">
+              {/* Background Image */}
+              <img 
+                src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&q=80&w=2000" 
+                className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-1000" 
+                alt="Coastal Background" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#00FBFF]/20 to-[#FF7F50]/20 mix-blend-overlay" />
+              
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00FBFF] via-[#FF7F50] to-[#00FBFF] animate-marquee" />
-              <Megaphone className="mx-auto mb-6 text-[#FF7F50] group-hover:scale-125 transition-transform duration-500" size={48} />
-              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">Advertise Your Business</h2>
-              <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
-                Join the most premium digital directory on the coast. Get verified, reach high-end travelers, and grow your brand with Tembea Watamu.
-              </p>
-              <div className="inline-flex items-center gap-3 bg-black text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl relative overflow-hidden group/btn">
-                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000" />
-                GET STARTED NOW <ArrowRight size={20} />
+              
+              <div className="relative z-10">
+                <Megaphone className="mx-auto mb-6 text-[#FF7F50] group-hover:scale-125 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(255,127,80,0.5)]" size={64} />
+                <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-gray-900">Advertise Your Business</h2>
+                <p className="text-gray-800 text-xl max-w-2xl mx-auto mb-8 font-bold">
+                  Join the most premium digital directory on the coast. Get verified, reach high-end travelers, and grow your brand with Karibu Watamu.
+                </p>
+                <div className="inline-flex items-center gap-3 bg-black text-white px-12 py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl relative overflow-hidden group/btn">
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000" />
+                  GET STARTED NOW <ArrowRight size={20} />
+                </div>
               </div>
             </GlassCard>
           </Link>

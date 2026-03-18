@@ -64,7 +64,7 @@ const AdvertisePage = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">Why join Tembea Watamu?</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">Why join Karibu Watamu?</label>
                 <textarea className="w-full bg-white/50 border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-[#FFD700] h-32" placeholder="Tell us what makes your spot special..."></textarea>
               </div>
 
