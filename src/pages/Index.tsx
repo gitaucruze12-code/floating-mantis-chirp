@@ -34,6 +34,10 @@ const rightCategories = [
 
 const Index = () => {
   const hiddenGems = venues.filter(v => v.isHiddenGem);
+  
+  // Create a large enough set for the circular loop to be seamless on all screens
+  const gemLoop = [...hiddenGems, ...hiddenGems, ...hiddenGems, ...hiddenGems, ...hiddenGems, ...hiddenGems];
+  const pulseLoop = [...pulseEvents, ...pulseEvents, ...pulseEvents, ...pulseEvents, ...pulseEvents, ...pulseEvents];
 
   return (
     <div className="min-h-screen pb-40 relative">
@@ -61,7 +65,7 @@ const Index = () => {
           </p>
         </motion.div>
 
-        {/* Category Grid - Restored to original scale and perfect fit */}
+        {/* Category Grid - Perfect Full-Bleed Image Fit */}
         <section className="mb-24">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {[...leftCategories, ...rightCategories].map((cat, index) => (
@@ -90,7 +94,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Hidden Gems Section - Circular Infinite Loop */}
+        {/* Hidden Gems Section - Truly Circular Infinite Loop */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -110,14 +114,13 @@ const Index = () => {
               className="flex gap-6 py-4"
               animate={{ x: ["0%", "-50%"] }}
               transition={{ 
-                duration: 30, 
+                duration: 40, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
               style={{ width: "fit-content" }}
             >
-              {/* Duplicated content for seamless circular loop */}
-              {[...hiddenGems, ...hiddenGems].map((gem, index) => (
+              {gemLoop.map((gem, index) => (
                 <Link key={`${gem.id}-${index}`} to={`/venue/${gem.id}`} className="min-w-[320px]">
                   <GlassCard className="p-0 overflow-hidden border-white h-full group">
                     <div className="h-52 relative">
@@ -141,7 +144,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Pulse Section - Circular Infinite Loop */}
+        {/* Pulse Section - Truly Circular Infinite Loop */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -161,14 +164,13 @@ const Index = () => {
               className="flex gap-8 py-4"
               animate={{ x: ["-50%", "0%"] }}
               transition={{ 
-                duration: 35, 
+                duration: 45, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
               style={{ width: "fit-content" }}
             >
-              {/* Duplicated content for seamless circular loop */}
-              {[...pulseEvents, ...pulseEvents].map((event, index) => (
+              {pulseLoop.map((event, index) => (
                 <div key={`${event.id}-${index}`} className="min-w-[480px]">
                   <GlassCard className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white">
                     <div className="md:w-2/5 h-52 md:h-auto relative">
@@ -208,7 +210,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Advertise Section - Premium Luminous Glass */}
+        {/* Advertise Section */}
         <section className="mb-24">
           <Link to="/advertise">
             <GlassCard className="p-12 border-white bg-gradient-to-br from-[#00FBFF]/10 to-[#FF7F50]/10 text-center relative overflow-hidden group">
