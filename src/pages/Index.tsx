@@ -90,7 +90,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Hidden Gems Section - Seamless Loop */}
+        {/* Hidden Gems Section - Seamless Infinite Loop */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -103,19 +103,22 @@ const Index = () => {
           </div>
           
           <div className="relative">
+            {/* Fade Masks for Seamlessness */}
             <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
             <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
             
             <motion.div 
               className="flex gap-6 py-4"
-              animate={{ x: [0, -1920] }}
+              animate={{ x: ["0%", "-50%"] }}
               transition={{ 
-                duration: 30, 
+                duration: 25, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
+              style={{ width: "fit-content" }}
             >
-              {[...hiddenGems, ...hiddenGems, ...hiddenGems].map((gem, index) => (
+              {/* Render twice for seamless loop */}
+              {[...hiddenGems, ...hiddenGems].map((gem, index) => (
                 <Link key={`${gem.id}-${index}`} to={`/venue/${gem.id}`} className="min-w-[300px]">
                   <GlassCard className="p-0 overflow-hidden border-white h-full group">
                     <div className="h-48 relative">
@@ -139,7 +142,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Pulse Section - Seamless Loop */}
+        {/* Pulse Section - Seamless Infinite Loop */}
         <section className="mb-24 relative overflow-hidden">
           <div className="flex items-center justify-between mb-8 px-6">
             <div>
@@ -157,14 +160,15 @@ const Index = () => {
 
             <motion.div 
               className="flex gap-8 py-4"
-              animate={{ x: [-1920, 0] }}
+              animate={{ x: ["-50%", "0%"] }}
               transition={{ 
-                duration: 35, 
+                duration: 30, 
                 repeat: Infinity, 
                 ease: "linear" 
               }}
+              style={{ width: "fit-content" }}
             >
-              {[...pulseEvents, ...pulseEvents, ...pulseEvents].map((event, index) => (
+              {[...pulseEvents, ...pulseEvents].map((event, index) => (
                 <div key={`${event.id}-${index}`} className="min-w-[450px]">
                   <GlassCard className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white">
                     <div className="md:w-2/5 h-48 md:h-auto relative">
