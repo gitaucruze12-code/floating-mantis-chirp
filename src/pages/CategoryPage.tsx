@@ -5,8 +5,8 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowLeft, MessageCircle, ShieldCheck, Clock, Star, 
-  MapPin, Bed, Bath, Maximize, ShoppingBag, Hammer, 
-  Palette, Gem, Search, Wrench, Car, Zap
+  MapPin, ShoppingBag, Hammer, Palette, Gem, Wrench, 
+  Car, Zap, Phone
 } from 'lucide-react';
 import { venues } from '@/data/watamuData';
 import GlassCard from '@/components/GlassCard';
@@ -18,7 +18,7 @@ const CategoryPage = () => {
   const [isResident, setIsResident] = useState(false);
   const [activeSub, setActiveSub] = useState('All');
 
-  const subCategories = id === 'accommodation' 
+  const subCategories = id === 'realestate' 
     ? ['All', 'Villas', 'Apartments', 'AirBNBs', 'Studios']
     : id === 'shops'
     ? ['All', 'Artisan', 'Hardware', 'Boutique', 'Services']
@@ -67,10 +67,12 @@ const CategoryPage = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <h1 className="text-5xl font-black uppercase tracking-tighter summer-gradient">
-              {id === 'shops' ? 'The Souk' : id}
+              {id === 'shops' ? 'The Souk' : id === 'realestate' ? 'Wageni' : id}
             </h1>
             <p className="text-gray-500 mt-2">
-              {id === 'shops' ? 'Watamu Marketplace: From local artisans to essential utility services.' : `Discover the best of Watamu's ${id} scene.`}
+              {id === 'shops' ? 'Watamu Marketplace: From local artisans to essential utility services.' : 
+               id === 'realestate' ? 'Find your perfect coastal home: Villas, Apartments, and AirBNBs.' :
+               `Discover the best of Watamu's ${id} scene.`}
             </p>
           </div>
 
@@ -107,34 +109,35 @@ const CategoryPage = () => {
           </div>
         )}
 
-        <div className={id === 'shops' ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" : "grid gap-8"}>
+        <div className={id === 'shops' ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" : "grid gap-8"}>
           {filteredVenues.map((venue) => (
             <Link key={venue.id} to={`/venue/${venue.id}`}>
               {id === 'shops' ? (
-                <GlassCard className="p-0 overflow-hidden group border-white h-full flex flex-col bg-white/60">
-                  <div className="h-56 relative overflow-hidden">
+                /* Online Store Style for Souk */
+                <GlassCard className="p-0 overflow-hidden group border-white h-full flex flex-col bg-white/80 rounded-3xl">
+                  <div className="aspect-square relative overflow-hidden">
                     <img src={venue.image} alt={venue.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                    <div className="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-lg">
+                    <div className="absolute top-2 right-2 bg-white/90 p-1.5 rounded-full shadow-lg">
                       {getShopIcon(venue.subCategory)}
                     </div>
                   </div>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{venue.subCategory}</span>
-                      <div className="flex items-center gap-1 text-yellow-500"><Star size={12} fill="currentColor" /> <span className="text-xs font-bold">4.8</span></div>
+                  <div className="p-4 flex-1 flex flex-col">
+                    <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest mb-1">{venue.subCategory}</span>
+                    <h3 className="text-sm font-bold mb-1 line-clamp-1">{venue.name}</h3>
+                    <div className="flex items-center gap-1 text-yellow-500 mb-3">
+                      <Star size={10} fill="currentColor" />
+                      <span className="text-[10px] font-bold">4.8</span>
                     </div>
-                    <h3 className="text-xl font-bold mb-2">{venue.name}</h3>
-                    <p className="text-gray-500 text-xs line-clamp-2 mb-6">{venue.description}</p>
-                    <div className="mt-auto flex items-center justify-between pt-4 border-t border-gray-100">
-                      <span className="font-black text-[#00FBFF]">{isResident ? 'Local Rates' : 'Premium'}</span>
-                      <div className="bg-black text-white p-2 rounded-full group-hover:scale-110 transition-transform">
-                        <MessageCircle size={16} />
+                    <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
+                      <span className="text-xs font-black text-[#00FBFF]">{isResident ? 'Local' : 'Premium'}</span>
+                      <div className="bg-[#25D366] text-white p-1.5 rounded-full group-hover:scale-110 transition-transform">
+                        <MessageCircle size={14} />
                       </div>
                     </div>
                   </div>
                 </GlassCard>
               ) : (
-                <GlassCard className="p-0 overflow-hidden group border-white bg-white/60">
+                <GlassCard className="p-0 overflow-hidden group border-white bg-white/80">
                   <div className="flex flex-col md:flex-row">
                     {venue.image && (
                       <div className="md:w-1/3 h-48 md:h-auto relative overflow-hidden">
