@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { 
   ArrowLeft, MessageCircle, ShieldCheck, Clock, Star, 
   MapPin, Bed, Bath, Maximize, ShoppingBag, Hammer, 
-  Palette, Gem, Search
+  Palette, Gem, Search, Wrench, Car, Zap
 } from 'lucide-react';
 import { venues } from '@/data/watamuData';
 import GlassCard from '@/components/GlassCard';
@@ -21,7 +21,7 @@ const CategoryPage = () => {
   const subCategories = id === 'accommodation' 
     ? ['All', 'Villas', 'Apartments', 'AirBNBs', 'Studios']
     : id === 'shops'
-    ? ['All', 'Artisan', 'Hardware', 'Boutique']
+    ? ['All', 'Artisan', 'Hardware', 'Boutique', 'Services']
     : ['All'];
 
   const filteredVenues = venues.filter(v => 
@@ -30,21 +30,31 @@ const CategoryPage = () => {
 
   const getBgColor = () => {
     switch (id) {
-      case 'sports': return 'bg-[#00FBFF]/10';
-      case 'shops': return 'bg-[#FFC0CB]/20';
-      case 'accommodation': return 'bg-[#FFD700]/10';
-      case 'bars': return 'bg-[#FF7F50]/10';
-      case 'restaurants': return 'bg-[#FFDAB9]/20';
-      case 'safari': return 'bg-[#F5F5DC]/30';
+      case 'sports': return 'bg-[#00FBFF]/20';
+      case 'shops': return 'bg-[#FFC0CB]/30';
+      case 'accommodation': return 'bg-[#FFD700]/20';
+      case 'bars': return 'bg-[#FF7F50]/20';
+      case 'restaurants': return 'bg-[#FFDAB9]/30';
+      case 'safari': return 'bg-[#F5F5DC]/40';
       case 'realestate': return 'bg-[#F0F8FF]';
-      case 'local': return 'bg-[#E0FFE0]/20';
+      case 'local': return 'bg-[#E0FFE0]/30';
       default: return 'bg-[#FFFDF5]';
+    }
+  };
+
+  const getShopIcon = (subCat?: string) => {
+    switch (subCat) {
+      case 'Hardware': return <Hammer size={18} className="text-gray-600" />;
+      case 'Artisan': return <Palette size={18} className="text-[#FF7F50]" />;
+      case 'Boutique': return <ShoppingBag size={18} className="text-[#00FBFF]" />;
+      case 'Services': return <Wrench size={18} className="text-green-600" />;
+      default: return <Gem size={18} className="text-gray-400" />;
     }
   };
 
   return (
     <div className={`min-h-screen pb-32 relative transition-colors duration-1000 ${getBgColor()}`}>
-      <div className="fixed inset-0 liquid-bg-summer opacity-10 pointer-events-none" />
+      <div className="fixed inset-0 liquid-bg-summer opacity-20 pointer-events-none" />
       
       <main className="container mx-auto px-6 pt-12 relative z-10">
         <button 
@@ -60,25 +70,23 @@ const CategoryPage = () => {
               {id === 'shops' ? 'The Souk' : id}
             </h1>
             <p className="text-gray-500 mt-2">
-              {id === 'shops' ? 'Watamu Marketplace: From local artisans to high-end hardware.' : `Discover the best of Watamu's ${id} scene.`}
+              {id === 'shops' ? 'Watamu Marketplace: From local artisans to essential utility services.' : `Discover the best of Watamu's ${id} scene.`}
             </p>
           </div>
 
-          <div className="flex flex-col gap-4">
-            <div className="glass p-1 rounded-full flex items-center gap-1">
-              <button 
-                onClick={() => setIsResident(false)}
-                className={`px-4 py-2 rounded-full text-[10px] font-black transition-all ${!isResident ? 'bg-[#00FBFF] text-black' : 'text-gray-400'}`}
-              >
-                NON-RESIDENT
-              </button>
-              <button 
-                onClick={() => setIsResident(true)}
-                className={`px-4 py-2 rounded-full text-[10px] font-black transition-all ${isResident ? 'bg-[#00FBFF] text-black' : 'text-gray-400'}`}
-              >
-                CITIZEN
-              </button>
-            </div>
+          <div className="glass p-1 rounded-full flex items-center gap-1">
+            <button 
+              onClick={() => setIsResident(false)}
+              className={`px-4 py-2 rounded-full text-[10px] font-black transition-all ${!isResident ? 'bg-[#00FBFF] text-black' : 'text-gray-400'}`}
+            >
+              NON-RESIDENT
+            </button>
+            <button 
+              onClick={() => setIsResident(true)}
+              className={`px-4 py-2 rounded-full text-[10px] font-black transition-all ${isResident ? 'bg-[#00FBFF] text-black' : 'text-gray-400'}`}
+            >
+              CITIZEN
+            </button>
           </div>
         </div>
 
@@ -103,12 +111,11 @@ const CategoryPage = () => {
           {filteredVenues.map((venue) => (
             <Link key={venue.id} to={`/venue/${venue.id}`}>
               {id === 'shops' ? (
-                /* Marketplace Style for Souk */
-                <GlassCard className="p-0 overflow-hidden group border-white h-full flex flex-col bg-white">
+                <GlassCard className="p-0 overflow-hidden group border-white h-full flex flex-col bg-white/60">
                   <div className="h-56 relative overflow-hidden">
                     <img src={venue.image} alt={venue.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-lg">
-                      <ShoppingBag size={18} className="text-[#00FBFF]" />
+                      {getShopIcon(venue.subCategory)}
                     </div>
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
@@ -127,7 +134,7 @@ const CategoryPage = () => {
                   </div>
                 </GlassCard>
               ) : (
-                <GlassCard className="p-0 overflow-hidden group border-white">
+                <GlassCard className="p-0 overflow-hidden group border-white bg-white/60">
                   <div className="flex flex-col md:flex-row">
                     {venue.image && (
                       <div className="md:w-1/3 h-48 md:h-auto relative overflow-hidden">

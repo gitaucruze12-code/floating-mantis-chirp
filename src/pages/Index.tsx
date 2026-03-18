@@ -113,8 +113,8 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Hidden Gems Section - Slow Sliding */}
-        <section className="mb-24">
+        {/* Hidden Gems Section - Smooth Sliding & Disappearing */}
+        <section className="mb-24 relative">
           <div className="flex items-center justify-between mb-8">
             <div>
               <div className="flex items-center gap-2 mb-1">
@@ -124,37 +124,47 @@ const Index = () => {
               <p className="text-gray-600 text-sm font-medium">Off the beaten path favorites</p>
             </div>
           </div>
-          <div className="flex overflow-x-auto gap-6 pb-8 no-scrollbar -mx-6 px-6">
-            {hiddenGems.map((gem, index) => (
-              <Link key={gem.id} to={`/venue/${gem.id}`} className="min-w-[280px] md:min-w-[320px]">
-                <GlassCard 
-                  animate={{ x: 0, opacity: 1 }}
-                  initial={{ x: index % 2 === 0 ? -200 : 200, opacity: 0 }}
-                  transition={{ duration: 1.2, ease: "easeInOut" }}
-                  className="p-0 overflow-hidden border-white h-full group"
-                >
-                  <div className="h-48 relative">
-                    <img src={gem.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="" />
-                    <div className="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">
-                      {gem.category}
+          
+          <div className="relative overflow-hidden -mx-6 px-6">
+            {/* Fade Masks */}
+            <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+            
+            <motion.div 
+              className="flex gap-6 pb-8"
+              animate={{ x: [0, -1000] }}
+              transition={{ 
+                duration: 40, 
+                repeat: Infinity, 
+                ease: "linear" 
+              }}
+            >
+              {[...hiddenGems, ...hiddenGems].map((gem, index) => (
+                <Link key={`${gem.id}-${index}`} to={`/venue/${gem.id}`} className="min-w-[280px] md:min-w-[320px]">
+                  <GlassCard className="p-0 overflow-hidden border-white h-full group">
+                    <div className="h-48 relative">
+                      <img src={gem.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="" />
+                      <div className="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">
+                        {gem.category}
+                      </div>
                     </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-2">{gem.name}</h3>
-                    <p className="text-gray-500 text-xs line-clamp-2 mb-4">{gem.description}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-black text-[#FF7F50] uppercase tracking-widest">{gem.vibe}</span>
-                      <ArrowRight size={16} className="text-gray-300 group-hover:text-[#00FBFF] transition-colors" />
+                    <div className="p-6">
+                      <h3 className="text-xl font-bold mb-2">{gem.name}</h3>
+                      <p className="text-gray-500 text-xs line-clamp-2 mb-4">{gem.description}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-black text-[#FF7F50] uppercase tracking-widest">{gem.vibe}</span>
+                        <ArrowRight size={16} className="text-gray-300 group-hover:text-[#00FBFF] transition-colors" />
+                      </div>
                     </div>
-                  </div>
-                </GlassCard>
-              </Link>
-            ))}
+                  </GlassCard>
+                </Link>
+              ))}
+            </motion.div>
           </div>
         </section>
 
-        {/* Pulse Section - Slow Sliding */}
-        <section className="mb-24">
+        {/* Pulse Section - Smooth Sliding & Disappearing */}
+        <section className="mb-24 relative">
           <div className="flex items-center justify-between mb-8">
             <div>
               <div className="flex items-center gap-2 mb-1">
@@ -167,35 +177,45 @@ const Index = () => {
               VIEW ALL <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 gap-8">
-            {pulseEvents.map((event, index) => (
-              <GlassCard 
-                key={event.id} 
-                animate={{ x: 0, opacity: 1 }}
-                initial={{ x: index % 2 === 0 ? -200 : 200, opacity: 0 }}
-                transition={{ duration: 1.2, ease: "easeInOut" }}
-                className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white"
-              >
-                <div className="md:w-2/5 h-48 md:h-auto relative">
-                  <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black border border-white/20">
-                    {event.type}
-                  </div>
+
+          <div className="relative overflow-hidden -mx-6 px-6">
+            <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#EAE7E2] to-transparent z-20 pointer-events-none" />
+
+            <motion.div 
+              className="flex gap-8 pb-8"
+              animate={{ x: [-1000, 0] }}
+              transition={{ 
+                duration: 40, 
+                repeat: Infinity, 
+                ease: "linear" 
+              }}
+            >
+              {[...pulseEvents, ...pulseEvents].map((event, index) => (
+                <div key={`${event.id}-${index}`} className="min-w-[400px]">
+                  <GlassCard className="p-0 overflow-hidden flex flex-col md:flex-row h-full border-white">
+                    <div className="md:w-2/5 h-48 md:h-auto relative">
+                      <img src={event.image} alt={event.title} className="w-full h-full object-cover" />
+                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black border border-white/20">
+                        {event.type}
+                      </div>
+                    </div>
+                    <div className="p-6 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-xl font-bold mb-2">{event.title}</h3>
+                        <p className="text-gray-600 text-sm line-clamp-2">{event.description}</p>
+                      </div>
+                      <div className="mt-4 flex items-center justify-between">
+                        <span className="text-[10px] font-black text-[#00FBFF] uppercase tracking-widest">{event.time}</span>
+                        <button className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-gray-900">
+                          Details <ArrowRight size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  </GlassCard>
                 </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl font-bold mb-2">{event.title}</h3>
-                    <p className="text-gray-600 text-sm line-clamp-2">{event.description}</p>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <span className="text-[10px] font-black text-[#00FBFF] uppercase tracking-widest">{event.time}</span>
-                    <button className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-gray-900">
-                      Details <ArrowRight size={14} />
-                    </button>
-                  </div>
-                </div>
-              </GlassCard>
-            ))}
+              ))}
+            </motion.div>
           </div>
         </section>
 
