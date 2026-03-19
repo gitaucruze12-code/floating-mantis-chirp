@@ -62,8 +62,8 @@ const AboutPage = () => {
             <div className="relative">
               <div className="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1521791136064-7986c2959213?auto=format&fit=crop&q=80&w=800" 
-                  alt="Karibu Watamu Support Team" 
+                  src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?auto=format&fit=crop&q=80&w=800" 
+                  alt="Karibu Watamu Support Representative" 
                   className="w-full h-full object-cover"
                 />
               </div>
