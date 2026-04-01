@@ -1,3 +1,4 @@
+import Auth from "./pages/Auth";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -25,6 +26,7 @@ const App = () => (
       <BrowserRouter>
         <DynamicBackground />
         <Routes>
+          <Route path="/auth" element={<Auth />} />
           <Route path="/" element={<Index />} />
           <Route path="/category/:id" element={<CategoryPage />} />
           <Route path="/venue/:id" element={<VenueDetail />} />

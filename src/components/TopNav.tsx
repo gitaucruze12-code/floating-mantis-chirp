@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Logo from './Logo';
 import SearchBar from './SearchBar';
-import { MapPin, Menu, X, Hotel, Waves, Utensils, ShoppingBag, Info, Heart, BookOpen } from 'lucide-react';
+import { MapPin, Menu, X, Hotel, Waves, Utensils, ShoppingBag, Info, Heart, BookOpen, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import JournalSidebar from './JournalSidebar';
@@ -19,6 +19,7 @@ const TopNav = () => {
     { label: 'Shops & Local Businesses', path: '/category/shops', icon: ShoppingBag },
     { label: 'Directory', path: '/directory', icon: Info },
     { label: 'About', path: '/about', icon: Heart },
+    { label: 'Partner Sign In', path: '/auth', icon: User }, // Added to menu for mobile users
   ];
 
   return (
@@ -29,9 +30,15 @@ const TopNav = () => {
             <Link to="/">
               <Logo />
             </Link>
-            <div className="md:hidden flex items-center gap-2 glass px-3 py-1.5 rounded-full text-[8px] font-black tracking-widest">
-              <MapPin size={10} className="text-[#FF7F50]" />
-              WATAMU
+            <div className="flex items-center gap-2">
+              {/* Mobile Auth Button */}
+              <Link to="/auth" className="md:hidden glass p-2 rounded-full text-[#FF7F50]">
+                <User size={14} />
+              </Link>
+              <div className="md:hidden flex items-center gap-2 glass px-3 py-1.5 rounded-full text-[8px] font-black tracking-widest uppercase">
+                <MapPin size={10} className="text-[#FF7F50]" />
+                WATAMU
+              </div>
             </div>
           </div>
 
@@ -40,16 +47,27 @@ const TopNav = () => {
           </div>
 
           <div className="hidden md:flex items-center gap-4">
+            {/* NEW SIGN IN BUTTON */}
+            <Link 
+              to="/auth" 
+              className="glass p-2.5 rounded-full hover:bg-orange-500 hover:text-white transition-all text-[#FF7F50] group"
+              title="Partner Sign In"
+            >
+              <User size={20} className="group-hover:scale-110 transition-transform" />
+            </Link>
+
             <button 
               onClick={() => setIsJournalOpen(true)}
               className="glass p-2.5 rounded-full hover:bg-white/60 transition-colors text-[#FF0080]"
             >
               <BookOpen size={20} />
             </button>
+            
             <div className="flex items-center gap-2 glass px-4 py-2 rounded-full text-[10px] font-black tracking-widest">
               <MapPin size={12} className="text-[#FF7F50]" />
               WATAMU, KENYA
             </div>
+            
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="glass p-2.5 rounded-full hover:bg-white/60 transition-colors"
