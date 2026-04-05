@@ -14,7 +14,7 @@ const updates = [
 
 const NewsTicker = () => {
   return (
-    <div className="w-full bg-black/80 backdrop-blur-md py-3 overflow-hidden border-y border-white/10">
+    <div className="w-full bg-white/10 backdrop-blur-md py-3 overflow-hidden border-y border-white/10">
       <div className="flex whitespace-nowrap animate-marquee hover:[animation-play-state:paused]">
         {[...updates, ...updates].map((update, i) => (
           <div key={i} className="flex items-center gap-3 px-8 border-r border-white/10">

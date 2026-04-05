@@ -12,9 +12,9 @@ import BottomNav from '@/components/BottomNav';
 import JournalSidebar from '@/components/JournalSidebar';
 import RafikiAI from '@/components/RafikiAI';
 import TopNav from '@/components/TopNav';
-import NewsTicker from '@/components/NewsTicker';
 import WeatherWidget from '@/components/WeatherWidget';
 import InteractiveMap from '@/components/InteractiveMap';
+import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
 import { pulseEvents, venues } from '@/data/watamuData';
 
@@ -28,7 +28,7 @@ const leftCategories = [
 const rightCategories = [
   { id: 'bars', icon: Beer, label: 'Vibe', img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
   { id: 'restaurants', icon: Utensils, label: 'Eat', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
-  { id: 'shops', icon: ShoppingBag, label: 'Souk', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
+  { id: 'shops', icon: ShoppingBag, label: 'Shop', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
   { id: 'local', icon: Heart, label: 'Heart', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800' },
 ];
 
@@ -41,51 +41,56 @@ const Index = () => {
   return (
     <div className="min-h-screen pb-40 relative">
       <TopNav />
-      <JournalSidebar />
       <RafikiAI />
 
-      <div className="fixed top-24 left-0 right-0 z-[80]">
-        <NewsTicker />
-      </div>
 
-      <main className="container mx-auto px-6 pt-48 md:pt-56 relative z-10">
+      <main className="container mx-auto px-4 sm:px-6 pt-[170px] md:pt-[180px] relative z-10">
         {/* Hero Section */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-20"
+          className="text-center mb-16 sm:mb-20"
         >
-          <h1 className="text-6xl md:text-9xl font-black tracking-tighter leading-[0.8] mb-6 text-gray-900 drop-shadow-sm">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-[1.0] sm:leading-[0.95] mb-5 text-gray-900 drop-shadow-sm">
             KARIBU <br />
             <span className="summer-gradient">WATAMU</span>
           </h1>
-          <p className="text-gray-700 text-lg max-w-md mx-auto font-medium bg-white/10 backdrop-blur-sm rounded-full py-2 px-4 inline-block">
+          <p className="text-gray-700 text-base sm:text-lg max-w-xl mx-auto font-medium bg-white/10 backdrop-blur-sm rounded-full py-3 px-5 inline-block">
             Your sun-drenched guide to the Kenyan coast.
           </p>
         </motion.div>
 
         {/* Category Grid */}
         <section className="mb-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {[...leftCategories, ...rightCategories].map((cat, index) => (
               <Link key={cat.id} to={`/category/${cat.id}`}>
                 <GlassCard 
                   animate={{ x: 0, opacity: 1 }}
                   initial={{ x: index % 2 === 0 ? -50 : 50, opacity: 0 }}
                   transition={{ delay: index * 0.05, duration: 0.8, ease: "easeOut" }}
-                  className="aspect-[4/5] flex flex-col items-center justify-end p-0 group relative overflow-hidden border-white/60"
+                  className="aspect-square max-h-[260px] sm:max-h-[300px] md:max-h-none flex flex-col justify-end p-0 group relative overflow-hidden border-white/60 rounded-[2.5rem]"
                 >
-                  <img 
-                    src={cat.img} 
-                    alt={cat.label} 
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="relative z-10 text-center pb-6">
-                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3 border border-white/30">
-                      <cat.icon size={20} className="text-white" />
+                  <div className="absolute inset-0 overflow-hidden">
+                    <img 
+                      src={cat.img} 
+                      alt={cat.label} 
+                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                  <div className="relative z-10 flex flex-col justify-end h-full gap-3 p-5">
+                    <div className="inline-flex items-center justify-center rounded-2xl bg-white/15 px-3 py-2 text-white text-xs uppercase tracking-[0.25em] backdrop-blur-xl border border-white/10 shadow-lg">
+                      <cat.icon size={16} className="mr-2 text-[#A0F7FF]" /> {cat.label}
                     </div>
-                    <span className="font-black tracking-[0.2em] uppercase text-[10px] text-white">{cat.label}</span>
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
+                        {cat.label}
+                      </h3>
+                      <p className="mt-2 text-sm sm:text-base text-white/75 max-w-[90%]">
+                        Explore the best of Watamu’s {cat.label.toLowerCase()} scene.
+                      </p>
+                    </div>
                   </div>
                 </GlassCard>
               </Link>
@@ -240,6 +245,7 @@ const Index = () => {
       </main>
 
       <BottomNav />
+      <Footer />
     </div>
   );
 };

@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 
 const Logo = ({ className = "" }: { className?: string }) => {
   return (
@@ -10,22 +11,21 @@ const Logo = ({ className = "" }: { className?: string }) => {
       animate={{ opacity: 1, x: 0 }}
       className={`flex items-center gap-3 ${className}`}
     >
-      <div className="relative w-14 h-14 group">
-        {/* Glass Container */}
-        <div className="absolute inset-0 bg-white/20 backdrop-blur-xl rounded-2xl border border-white/40 shadow-[0_8px_32px_0_rgba(255,255,255,0.2)] z-10" />
-        
-        <img 
-          src="/src/assets/logo.jpg" 
-          alt="Karibu Watamu" 
-          className="w-full h-full object-contain rounded-2xl relative z-20 mix-blend-multiply opacity-90 group-hover:scale-110 transition-transform duration-500"
-        />
-        
-        {/* Shine Effect */}
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/40 via-transparent to-transparent z-30 pointer-events-none" />
+      <div className="relative w-16 h-16">
+        <div className="absolute inset-0 rounded-[2.25rem] border border-[#00fbff]/30 bg-[#020617]/80 shadow-[0_0_30px_rgba(0,255,255,0.18)]" />
+        <div className="absolute inset-2 rounded-[1.75rem] bg-gradient-to-br from-[#061622]/95 via-[#04101f]/80 to-[#08121d]/95 border border-white/10" />
+        <div className="absolute inset-0 flex items-center justify-center text-[1.4rem] font-black tracking-[0.2em] text-[#8bf0ff] drop-shadow-[0_0_18px_rgba(0,255,255,0.75)]">
+          K
+        </div>
+        <div className="absolute -bottom-1 left-1/2 h-1.5 w-12 -translate-x-1/2 rounded-full bg-[#00fbff]/40 blur-xl" />
       </div>
-      <div className="flex flex-col -space-y-1 relative z-10">
-        <span className="text-2xl font-black tracking-tighter text-gray-900 drop-shadow-sm">KARIBU</span>
-        <span className="text-sm font-black tracking-[0.3em] text-[#FF7F50] drop-shadow-sm">WATAMU</span>
+      <div className="relative z-10 flex flex-col leading-none">
+        <span className="text-xl font-black tracking-[0.2em] text-[#a8f2ff] drop-shadow-[0_0_20px_rgba(0,255,255,0.35)]">KARIBU</span>
+        <span className="text-[0.7rem] uppercase tracking-[0.45em] text-[#ff9c4a] drop-shadow-[0_0_18px_rgba(255,160,100,0.55)]">WATAMU</span>
+        <div className="mt-1 flex items-center gap-1 text-[10px] uppercase text-white/70 tracking-[0.4em]">
+          <Sparkles size={10} className="text-[#00fbff] animate-pulse" />
+          Coastal Neon
+        </div>
       </div>
     </motion.div>
   );
