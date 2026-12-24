@@ -72,7 +72,7 @@ const AdminDashboard = () => {
               <ArrowLeft size={16} /> Back to Partner Sign In
             </Link>
             <h1 className="text-5xl md:text-6xl font-black tracking-tighter mt-6">Admin Dashboard</h1>
-            <p className="mt-3 max-w-2xl text-sm text-slate-600">Manage featured listings, review site activity, and track key performance indicators for Karibu Watamu.</p>
+            <p className="mt-3 max-w-2xl text-sm text-slate-600">Manage featured listings, review site activity, and track key performance indicators for ADVENTRA.</p>
           </div>
 
           <Link

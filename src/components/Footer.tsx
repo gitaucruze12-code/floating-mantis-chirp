@@ -7,7 +7,7 @@ const Footer = () => {
     <footer className="bg-[#020617] text-white/70 border-t border-white/10 py-10">
       <div className="container mx-auto px-6 grid gap-10 md:grid-cols-3">
         <div className="space-y-3">
-          <p className="text-sm uppercase tracking-[0.4em] text-white/40">Karibu Watamu</p>
+          <p className="text-sm uppercase tracking-[0.4em] text-white/40">ADVENTRA</p>
           <p className="text-sm leading-7 text-white/80 max-w-md">
             The premium coastal directory with trusted listings, guest experiences, and partner access for Watamu hospitality and services.
           </p>
@@ -39,7 +39,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/40">
-        © 2026 Karibu Watamu. All rights reserved.
+        © 2026 ADVENTRA. All rights reserved.
       </div>
     </footer>
   );

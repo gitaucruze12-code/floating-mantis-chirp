@@ -9,9 +9,7 @@ const Auth = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [adminKey, setAdminKey] = useState("");
   const [authMessage, setAuthMessage] = useState("");
-  const isAdminAuthorized = adminKey.trim().toLowerCase() === 'karibuadmin';
 
   const handleUserAccess = (type: 'signin' | 'login') => {
     if (!email || !password) {
@@ -50,7 +48,7 @@ const Auth = () => {
       <Card className="relative z-10 w-full max-w-md glass border-white/20 shadow-2xl rounded-[2.5rem] overflow-hidden">
         <CardHeader className="pt-10 pb-6 text-center">
           <CardTitle className="text-4xl font-black text-white tracking-tighter uppercase mb-2">
-            Karibu <span className="text-[#FF7F50]">Watamu</span>
+            ADVENTRA
           </CardTitle>
           <CardDescription className="text-white/70 font-medium tracking-wide uppercase text-[10px]">
             Partner Portal Access
@@ -60,7 +58,7 @@ const Auth = () => {
         <CardContent className="grid gap-6 px-8">
           <div className="space-y-4">
             <p className="text-xs uppercase tracking-[0.35em] text-white/60">
-              Admin access: use key <span className="font-black text-white">karibuadmin</span> to enter the admin dashboard. User access: sign in with email/password or continue with Google.
+              User access: sign in with email/password or continue with Google.
             </p>
             <div className="grid gap-3">
               <Input 
@@ -135,27 +133,9 @@ const Auth = () => {
             <span className="font-bold text-sm tracking-tight text-white">Continue with Google</span>
           </Button>
 
-          <div className="rounded-[2rem] border border-white/10 bg-slate-950/80 p-6">
-            <p className="text-[11px] uppercase tracking-[0.35em] text-white/60 mb-4">Admin access is hidden. Enter your secret key below.</p>
-            <Input
-              value={adminKey}
-              onChange={(event) => setAdminKey(event.target.value)}
-              type="password"
-              placeholder="Admin secret key"
-              className="h-12 bg-white/10 border-white/10 text-white placeholder:text-white/40 rounded-xl focus:border-[#38bdf8]"
-            />
-            <Button
-              disabled={!isAdminAuthorized}
-              variant={isAdminAuthorized ? 'default' : 'outline'}
-              className="w-full h-14 mt-4 rounded-2xl uppercase tracking-[0.35em]"
-              onClick={() => isAdminAuthorized && navigate('/admin')}
-            >
-              {isAdminAuthorized ? 'Access Admin Dashboard' : 'Unlock Admin Access'}
-            </Button>
-            {isAdminAuthorized && (
-              <p className="mt-4 text-sm text-emerald-300">Admin code verified. Dashboard access enabled.</p>
-            )}
-          </div>
+          <p className="text-center text-xs text-white/50">
+            Partner and team access is managed by your organization.
+          </p>
         </CardContent>
 
         <CardFooter className="pb-10 pt-4">

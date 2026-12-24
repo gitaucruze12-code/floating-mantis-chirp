@@ -9,7 +9,7 @@ const PrivacyPage = () => {
           <div className="rounded-[2rem] border border-white/10 bg-white/5 p-10 shadow-xl shadow-[#00fbff20]">
             <h1 className="text-4xl font-black uppercase tracking-tight">Privacy Policy</h1>
             <p className="mt-4 text-sm text-white/70 leading-7">
-              Karibu Watamu respects your privacy. This policy explains what data we collect, how it is used, and how your information is protected.
+              ADVENTRA respects your privacy. This policy explains what data we collect, how it is used, and how your information is protected.
             </p>
           </div>
           <div className="rounded-[2rem] border border-white/10 bg-white/5 p-10 space-y-6">

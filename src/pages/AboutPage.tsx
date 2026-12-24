@@ -36,7 +36,7 @@ const AboutPage = () => {
                 Our Story
               </h1>
               <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                Karibu Watamu is more than just a directory; it's a bridge between the hidden gems of the coast and the world. We are dedicated to showcasing the authentic spirit of Watamu.
+                ADVENTRA is a bridge between Watamu's hidden places and the people who want to explore them. We are dedicated to showcasing the authentic spirit of the coast.
               </p>
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
@@ -63,7 +63,7 @@ const AboutPage = () => {
               <div className="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl">
                 <img 
                   src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?auto=format&fit=crop&q=80&w=800" 
-                  alt="Karibu Watamu Support Representative" 
+                  alt="ADVENTRA support representative" 
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -95,7 +95,7 @@ const AboutPage = () => {
                 <ClipboardCheck className="text-[#FF7F50]" size={32} />
                 <h2 className="text-4xl font-black uppercase tracking-tighter">Partner Criteria</h2>
               </div>
-              <p className="text-gray-500">What it takes to join the Karibu Watamu network.</p>
+              <p className="text-gray-500">What it takes to join the ADVENTRA network.</p>
             </div>
 
             <div className="grid gap-4">

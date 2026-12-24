@@ -9,7 +9,7 @@ const TermsPage = () => {
           <div className="rounded-[2rem] border border-white/10 bg-white/5 p-10 shadow-xl shadow-[#00fbff20]">
             <h1 className="text-4xl font-black uppercase tracking-tight">Terms & Conditions</h1>
             <p className="mt-4 text-sm text-white/70 leading-7">
-              Welcome to Karibu Watamu. By using this site, you agree to the terms and conditions listed here. This includes our usage policies, account rules, and partner guidelines.
+              Welcome to ADVENTRA. By using this site, you agree to the terms and conditions listed here. This includes our usage policies, account rules, and partner guidelines.
             </p>
           </div>
           <div className="rounded-[2rem] border border-white/10 bg-white/5 p-10 space-y-6">
@@ -23,7 +23,7 @@ const TermsPage = () => {
             </div>
             <div>
               <h2 className="text-2xl font-bold">Limitation of Liability</h2>
-              <p className="mt-2 text-sm text-white/70 leading-7">Karibu Watamu provides an informational platform. We are not responsible for third-party bookings or external business transactions.</p>
+              <p className="mt-2 text-sm text-white/70 leading-7">ADVENTRA provides an informational platform. We are not responsible for third-party bookings or external business transactions.</p>
             </div>
           </div>
           <div className="text-center">
