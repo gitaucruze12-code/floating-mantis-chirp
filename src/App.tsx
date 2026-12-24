@@ -23,6 +23,7 @@ import BlogPage from "./pages/BlogPage";
 import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 import DynamicBackground from "./components/DynamicBackground";
+import WageniPage from "./pages/WageniPage";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,7 @@ const App = () => (
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/" element={<LandingPage />} />
           <Route path="/explore" element={<Index />} />
+          <Route path="/wageni" element={<WageniPage />} />
           <Route path="/category/:id" element={<CategoryPage />} />
           <Route path="/venue/:id" element={<VenueDetail />} />
           <Route path="/brochure/:id" element={<BrochurePage />} />

@@ -143,7 +143,7 @@ const LandingPage = () => {
         </p>
         <div className="mt-7 flex items-center gap-4">
           <button type="button" aria-label={`Save ${current.name}`} className="grid h-12 w-12 place-items-center rounded-full bg-[#E2A83B] text-white"><Bookmark size={18} /></button>
-          <Link to={`/category/${current.id}`} className="grid h-11 w-[180px] place-items-center rounded-full border border-white/80 text-[12px] font-semibold">Open {current.name}</Link>
+          <Link to={current.id === 'realestate' ? '/wageni' : `/category/${current.id}`} className="grid h-11 w-[180px] place-items-center rounded-full border border-white/80 text-[12px] font-semibold">Open {current.name}</Link>
         </div>
       </section>
 
@@ -176,7 +176,7 @@ const LandingPage = () => {
               transition={{ duration: 0.45, ease: [0.77, 0, 0.18, 1] }}
             >
               <Link
-                to={`/category/${category.id}`}
+                to={category.id === 'realestate' ? '/wageni' : `/category/${category.id}`}
                 draggable={false}
                 onClick={(event) => {
                   if (didDrag.current || Date.now() < suppressClickUntil.current) {

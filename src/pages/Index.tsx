@@ -64,7 +64,7 @@ const Index = () => {
         <section className="mb-24">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {[...leftCategories, ...rightCategories].map((cat, index) => (
-              <Link key={cat.id} to={`/category/${cat.id}`}>
+              <Link key={cat.id} to={cat.id === 'realestate' ? '/wageni' : `/category/${cat.id}`}>
                 <GlassCard 
                   animate={{ x: 0, opacity: 1 }}
                   initial={{ x: index % 2 === 0 ? -50 : 50, opacity: 0 }}
