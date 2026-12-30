@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { photoUrl } from '@/data/photos';
 import FilterChips from '@/components/site/FilterChips';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
@@ -30,13 +31,21 @@ const places = [
 
 const matches: Record<Mood, RegExp> = { all: /./, beach: /beach|sunset|creek/, cocktails: /cocktail/, dinner: /pizza|pasta|seafood|mezze|curr|dinner/ };
 
+// Shown after the first picture at the top of the page.
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=1600`;
+const heroPhotos = [
+  { image: photoUrl('dhow-sunset'), alt: 'A dhow sailing at sunset' },
+  { image: unsplash('1559339352-11d035aa65de'), alt: 'Restaurant terrace beside the water' },
+  { image: unsplash('1517248135467-4c7edcad34c4'), alt: 'Dark, warmly lit dining room' },
+];
+
 const VibePage = () => {
   const [mood, setMood] = useState<Mood>('all');
   const listings = places.filter((item) => matches[mood].test(item.text)).map((item) => item.listing);
 
   return (
     <SitePage>
-      <PageHero title="When the sun goes down" text="Sunset drinks, long dinners and music by the water." image={vibeImage} imageAlt="A crowd dancing under stage lights" />
+      <PageHero title="When the sun goes down" text="Sunset drinks, long dinners and music by the water." image={vibeImage} imageAlt="A crowd dancing under stage lights" moreImages={heroPhotos} />
       <section>
         <SectionHeading title="Where to go tonight" text="Call ahead, because hours change with the season" />
         <div className="mb-7"><FilterChips label="Kind of evening" options={moods} value={mood} onChange={(value) => setMood(value)} /></div>

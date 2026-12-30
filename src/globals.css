@@ -145,3 +145,14 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Slideshows: the new picture fades in over the last one. A gentle fade involves no movement,
+   so it also stays on for people who turn animations off. */
+.slideshow > img { opacity: 0; }
+.slideshow > img[data-slide='previous'] { z-index: 1; opacity: 1; }
+.slideshow > img[data-slide='current'] {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 1.8s ease-in-out !important;
+}
+.slideshow { isolation: isolate; }

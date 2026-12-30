@@ -2,11 +2,22 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Search, ShoppingBag, Store, Heart, Minus, Plus, Trash2, MapPin, UserRound, Package, Wrench } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
+import PhotoSlideshow from '@/components/site/PhotoSlideshow';
+import shopImage from '@/assets/images/home/shop-large.jpg';
+import basketsImage from '@/assets/images/shop-local/baskets.jpg';
+import collarImage from '@/assets/images/shop-local/collar.jpg';
 import Footer from '@/components/Footer';
 import { getShopListing, shopCategories, shopListings, type ShopListing } from '@/data/shopLocalData';
 import './ShopLocalPage.css';
 
 interface CartItem { listing: ShopListing; quantity: number }
+
+const heroPhotos = [
+  { image: '/photos/craft-stall.jpg', alt: 'A craft stall on a Watamu street' },
+  { image: shopImage, alt: 'Carvings, baskets and beadwork' },
+  { image: basketsImage, alt: 'Handwoven baskets' },
+  { image: collarImage, alt: 'A beaded collar' },
+];
 
 const ShopLocalPage = () => {
   const { pathname } = useLocation();
@@ -184,7 +195,7 @@ const ShopLocalPage = () => {
     <main id="adv-shop-local">
       <SiteHeader><Link to="/category/shops/cart" aria-label={`Cart, ${cartCount} items`} className="shop-cart"><ShoppingBag size={21} /><b>{cartCount}</b></Link></SiteHeader>
 
-      <section className="shop-hero"><img src="/photos/craft-stall.jpg" alt="" /><div><p className="shop-eyebrow">Adventra marketplace</p><h1>Buy it from someone nearby</h1><p>Carvings, beadwork, repairs and rides from the people of Watamu.</p><div className="shop-search"><Search size={20} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try basket, plumber or taxi" /><button type="button" onClick={() => document.getElementById('shop-results')?.scrollIntoView({ behavior: 'smooth' })}>Search</button></div><div className="shop-tabs">{(['All', 'Products', 'Services', 'Businesses'] as const).map((item) => <button type="button" key={item} className={tab === item ? 'active' : ''} onClick={() => setTab(item)}>{item}</button>)}</div></div></section>
+      <section className="shop-hero"><PhotoSlideshow slides={heroPhotos} className="absolute inset-0" /><div><p className="shop-eyebrow">Adventra marketplace</p><h1>Buy it from someone nearby</h1><p>Carvings, beadwork, repairs and rides from the people of Watamu.</p><div className="shop-search"><Search size={20} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try basket, plumber or taxi" /><button type="button" onClick={() => document.getElementById('shop-results')?.scrollIntoView({ behavior: 'smooth' })}>Search</button></div><div className="shop-tabs">{(['All', 'Products', 'Services', 'Businesses'] as const).map((item) => <button type="button" key={item} className={tab === item ? 'active' : ''} onClick={() => setTab(item)}>{item}</button>)}</div></div></section>
 
 
       <section id="shop-results" className="shop-results"><div className="shop-section-heading"><div><p className="shop-eyebrow">Local picks</p><h2>{category === 'All' ? 'Local picks' : category}</h2></div><label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}><option>All</option>{shopCategories.map((item) => <option key={item.name}>{item.name}</option>)}</select></label></div>{tab === 'Businesses' ? <div className="shop-business-grid">{businesses.map(({ seller, listing }) => { const sellerSlug = seller.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return <article className="shop-business-card" key={seller}><img src={listing.image} alt={`${seller} storefront`} /><div><p>{listing.category}</p><h3>{seller}</h3><span><MapPin size={14} /> {listing.location}</span><Link to={`/category/shops/store/${sellerSlug}`}>View storefront</Link></div></article>; })}</div> : <div className={tab === 'Services' ? 'shop-service-grid' : 'shop-product-grid'}>{popular.map((listing) => listing.kind === 'service' ? <article className="shop-service-card" key={listing.id}><img src={listing.image} alt={listing.name} /><div><p>{listing.category}</p><h3>{listing.name}</h3><p>{listing.description}</p><span><MapPin size={14} /> {listing.location}</span><strong>{listing.priceLabel}</strong><Link to={`/category/shops/detail/${listing.id}`}>{listing.category === 'Transport' ? 'Request ride' : listing.category === 'Logistics' ? 'Request delivery' : listing.priceLabel === 'Request a quote' ? 'Request quote' : 'Contact'}</Link></div></article> : <article className="shop-product-card" key={listing.id}><button type="button" className="shop-heart" aria-label="Toggle wishlist" onClick={() => toggleWishlist(listing.id)}><Heart size={17} fill={wishlist.includes(listing.id) ? 'currentColor' : 'none'} /></button><Link to={`/category/shops/detail/${listing.id}`}><img src={listing.image} alt={listing.name} /></Link><div><p>{listing.category}</p><h3>{listing.name}</h3><span><Store size={14} /> {listing.seller}</span><strong>KES {listing.price}</strong><button type="button" onClick={() => addToCart(listing)}><ShoppingBag size={17} /> Add to cart</button></div></article>)}</div>}</section>

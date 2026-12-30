@@ -20,6 +20,15 @@ const budgets = [
   { value: 'Premium', label: 'Premium' },
 ];
 
+// Shown after the first picture at the top of the page.
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=1600`;
+const heroPhotos = [
+  { image: unsplash('1502672260266-1c1ef2d93688'), alt: 'Sitting room full of plants' },
+  { image: unsplash('1493809842364-78817add7ffb'), alt: 'Apartment with a blue sofa and tall windows' },
+  { image: photoUrl('beach-loungers'), alt: 'Quiet beach near Watamu' },
+  { image: unsplash('1522708323590-d24dbb6b0267'), alt: 'Studio with a dining table and red chairs' },
+];
+
 const WageniPage = () => {
   const [kind, setKind] = useState('All');
   const [budget, setBudget] = useState('Any');
@@ -37,7 +46,7 @@ const WageniPage = () => {
 
   return (
     <SitePage>
-      <PageHero title="Stay like you live here" text="Studios, apartments and villas, for a weekend or a season." image={wageniImage} imageAlt="Bright bedroom with a view of palm trees" />
+      <PageHero title="Stay like you live here" text="Studios, apartments and villas, for a weekend or a season." image={wageniImage} imageAlt="Bright bedroom with a view of palm trees" moreImages={heroPhotos} />
       <section>
         <SectionHeading title="Find your home in Watamu" text="Example listings while owners join. Photos are illustrations." />
         <div className="mb-8 space-y-3">

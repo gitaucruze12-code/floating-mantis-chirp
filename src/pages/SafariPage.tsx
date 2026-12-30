@@ -5,9 +5,10 @@ import CreditedPhoto from '@/components/site/CreditedPhoto';
 import FilterChips from '@/components/site/FilterChips';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
+import PhotoSlideshow from '@/components/site/PhotoSlideshow';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
-import { photoUrl } from '@/data/photos';
+import { type PhotoName, photoUrl } from '@/data/photos';
 import { getSafariDestination, safariDestinations, type SafariDestination, type SafariDestinationType } from '@/data/safariDestinations';
 import { useSavedPlaces } from '@/hooks/useSavedPlaces';
 
@@ -125,6 +126,12 @@ const DestinationPage = ({ slug }: { slug: string }) => {
   );
 };
 
+const slidesOf = (...names: PhotoName[]) => names.map((name) => ({ image: photoUrl(name), alt: '' }));
+const tilePhotos = {
+  ocean: slidesOf('dhow', 'reef-fish', 'whale-shark', 'kitesurf'),
+  safari: slidesOf('elephants', 'amboseli', 'samburu', 'nakuru'),
+};
+
 const SafariPage = () => {
   const { slug } = useParams<{ slug?: string }>();
   const [params, setParams] = useSearchParams();
@@ -153,11 +160,11 @@ const SafariPage = () => {
         </div>
         <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
           {([
-            ['ocean', 'In the blue', 'Snorkel, dive, sail and kite', photoUrl('dhow'), 'object-[70%_50%]'],
-            ['safari', 'On safari', 'Parks, wildlife and open plains', photoUrl('elephants'), 'object-center'],
-          ] as const).map(([type, title, text, image, position]) => (
+            ['ocean', 'In the blue', 'Snorkel, dive, sail and kite', tilePhotos.ocean, 'object-[70%_50%]'],
+            ['safari', 'On safari', 'Parks, wildlife and open plains', tilePhotos.safari, 'object-center'],
+          ] as const).map(([type, title, text, slides, position], tile) => (
             <button key={type} type="button" onClick={() => openGroup(type)} className="group relative h-[260px] overflow-hidden rounded-2xl text-left text-white sm:h-[340px] lg:h-[440px]">
-              <img src={image} alt="" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${position}`} />
+              <PhotoSlideshow slides={slides} delay={tile * 2500} className="absolute inset-0" imageClassName={position} />
               <span className="absolute inset-0 bg-gradient-to-t from-[#04222C]/90 via-[#04222C]/10 to-transparent" />
               <span className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
                 <span><span className="font-display block text-4xl leading-tight lg:text-5xl">{title}</span><span className="text-lg text-white/90">{text}</span></span>

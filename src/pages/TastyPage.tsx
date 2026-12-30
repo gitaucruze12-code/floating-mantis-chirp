@@ -89,6 +89,15 @@ const RestaurantPage = ({ slug }: { slug: string }) => {
   );
 };
 
+// Shown after the first picture at the top of the page.
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=1600`;
+const heroPhotos = [
+  { image: unsplash('1579751626657-72bc17010498'), alt: 'Pizza in front of a wood fire' },
+  { image: unsplash('1565557623262-b51c2513a641'), alt: 'Curry with flatbread' },
+  { image: unsplash('1559339352-11d035aa65de'), alt: 'Restaurant terrace beside the water' },
+  { image: unsplash('1414235077428-338989a2e8c0'), alt: 'A plated dish at a busy table' },
+];
+
 const TastyPage = () => {
   const { slug } = useParams<{ slug?: string }>();
   const [filter, setFilter] = useState<TastyFilter>('All');
@@ -104,7 +113,7 @@ const TastyPage = () => {
 
   return (
     <SitePage>
-      <PageHero title="What are you hungry for?" text="Fish off the boat, coconut and spice, wood-fired pizza and proper gelato." image={tastyImage} imageAlt="Friends laughing around a dinner table">
+      <PageHero title="What are you hungry for?" text="Fish off the boat, coconut and spice, wood-fired pizza and proper gelato." image={tastyImage} imageAlt="Friends laughing around a dinner table" moreImages={heroPhotos}>
         <label className="flex h-14 max-w-xl items-center gap-3 rounded-full bg-ivory px-5 text-navy">
           <Search size={20} className="shrink-0" />
           <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search restaurants and dishes" placeholder="Try pilau, crab or pizza" className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[#4F6670]" />

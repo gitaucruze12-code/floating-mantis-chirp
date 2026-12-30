@@ -15,9 +15,17 @@ const criteria = [
   ['A good name', 'A fair record with past guests.'],
 ];
 
+// Shown after the first picture at the top of the page.
+const heroPhotos = [
+  { image: photoUrl('dhow'), alt: 'A dhow under sail' },
+  { image: photoUrl('festival'), alt: 'A dancer in a white skirt' },
+  { image: photoUrl('tuktuk'), alt: 'A tuk-tuk on a village road' },
+  { image: photoUrl('turtle-beach'), alt: 'A turtle on the sand' },
+];
+
 const AboutPage = () => (
   <SitePage>
-    <PageHero title="The coast, made personal" text="Adventra connects travellers with Watamu’s people, places and experiences." image={photoUrl('ocean-island')} imageAlt="Blue water and a green shore near Watamu" />
+    <PageHero title="The coast, made personal" text="Adventra connects travellers with Watamu’s people, places and experiences." image={photoUrl('ocean-island')} imageAlt="Blue water and a green shore near Watamu" moreImages={heroPhotos} />
     <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 className="font-display text-balance text-4xl leading-tight sm:text-5xl">Why we started</h2>

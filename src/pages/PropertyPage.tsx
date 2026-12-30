@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { photoUrl } from '@/data/photos';
 import { Link, useParams } from 'react-router-dom';
 import { BedDouble, Heart, MapPin, Users } from 'lucide-react';
 import EnquiryForm, { Field, SelectField } from '@/components/site/EnquiryForm';
@@ -99,6 +100,15 @@ const purposes: ReadonlyArray<{ value: 'All' | PropertyPurpose; label: string }>
 ];
 const selectClass = 'min-h-11 rounded-full border border-navy/30 bg-ivory px-4 font-semibold';
 
+// Shown after the first picture at the top of the page.
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=1600`;
+const heroPhotos = [
+  { image: unsplash('1600607687939-ce8a6c25118c'), alt: 'Bright living room open to a terrace' },
+  { image: photoUrl('watamu-beach'), alt: 'White sand along the Watamu coast' },
+  { image: unsplash('1600585154340-be6161a56a0c'), alt: 'Modern house under a large tree' },
+  { image: unsplash('1600210492486-724fe5c67fb0'), alt: 'Sunny sitting room with leather chairs' },
+];
+
 const PropertyPage = () => {
   const { id } = useParams<{ id?: string }>();
   const [purpose, setPurpose] = useState<'All' | PropertyPurpose>('All');
@@ -116,7 +126,7 @@ const PropertyPage = () => {
 
   return (
     <SitePage>
-      <PageHero title="Own the view. Live the coast." text="Villas and apartments in Watamu, to rent or to buy." image={heroImage} imageAlt="White villa beside a swimming pool" />
+      <PageHero title="Own the view. Live the coast." text="Villas and apartments in Watamu, to rent or to buy." image={heroImage} imageAlt="White villa beside a swimming pool" moreImages={heroPhotos} />
       <section>
         <SectionHeading title="Homes" text="Photos are examples until owners send their own" />
         <div className="mb-8 space-y-3">

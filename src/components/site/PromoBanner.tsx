@@ -20,7 +20,7 @@ const PromoBanner = ({ title, text, action, to, image, imageAlt, moreImages, ton
   return (
     <section className={`grid overflow-hidden rounded-2xl p-3 md:grid-cols-2 ${navy ? 'bg-navy text-white' : 'bg-sand text-navy'}`}>
       {moreImages
-        ? <PhotoSlideshow slides={[{ image, alt: imageAlt }, ...moreImages]} className="h-56 w-full md:h-80" />
+        ? <PhotoSlideshow slides={[{ image, alt: imageAlt }, ...moreImages]} className="relative h-56 w-full rounded-xl md:h-80" />
         : <img src={image} alt={imageAlt} className="h-56 w-full rounded-xl object-cover md:h-80" />}
       <div className="flex flex-col items-center justify-center px-5 py-8 text-center md:px-10">
         <h2 className="font-display text-4xl leading-[1.05] lg:text-5xl">{title}</h2>

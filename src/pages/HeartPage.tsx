@@ -68,6 +68,16 @@ const sources = [
   ['Wikipedia: Watamu', 'https://en.wikipedia.org/wiki/Watamu'],
 ];
 
+// Shown after the first picture at the top of the page.
+const heroPhotos = [
+  { image: photoUrl('festival'), alt: 'A dancer in a white skirt' },
+  { image: photoUrl('gong'), alt: 'A musician in beads and printed cloth' },
+  { image: photoUrl('fish-landing'), alt: 'The fish landing beach' },
+  { image: photoUrl('mosque'), alt: 'A white mosque by the road' },
+];
+
+const creditedPhotos: PhotoName[] = ['dance', 'festival', 'gong', 'fish-landing', 'mosque'];
+
 const HeartPage = () => (
   <SitePage>
     <div>
@@ -77,8 +87,9 @@ const HeartPage = () => (
         text="The people of Watamu: who they are, what they remember and how they look after each other."
         image={photoUrl('dance')}
         imageAlt="Laughing dancers in beads and printed wraps at a Mijikenda celebration"
+        moreImages={heroPhotos}
       />
-      <p className="mt-2 text-sm text-[#4F6670]">Photo: <a href={photoCredits.dance.source} target="_blank" rel="noreferrer" className="underline underline-offset-2">{photoCredits.dance.by}</a>, {photoCredits.dance.licence}</p>
+      <p className="mt-2 text-sm text-[#4F6670]">Photos: {creditedPhotos.map((name, index) => <React.Fragment key={name}>{index > 0 && '; '}<a href={photoCredits[name].source} target="_blank" rel="noreferrer" className="underline underline-offset-2">{photoCredits[name].by}</a>, {photoCredits[name].licence}</React.Fragment>)}</p>
     </div>
 
     <section className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">

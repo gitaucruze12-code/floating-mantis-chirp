@@ -1,39 +1,60 @@
-import React, { useEffect, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { isPreview } from '@/cms/content';
 
 export interface Slide { image: string; alt: string }
 
 const SLIDE_TIME = 5000;
 
-// Pictures that fade into each other every five seconds.
-const PhotoSlideshow = ({ slides, className = '' }: { slides: readonly Slide[]; className?: string }) => {
-  const [current, setCurrent] = useState(0);
-  // Stands still in the admin, so a picture can be clicked.
-  const [playing, setPlaying] = useState(!isPreview);
-  // The first picture loads alone, so the page opens quickly.
-  const [ready, setReady] = useState(isPreview);
+interface PhotoSlideshowProps {
+  slides: readonly Slide[];
+  className: string; // must set the position: "relative" or "absolute"
+  imageClassName?: string;
+  delay?: number; // starts later, so neighbouring slideshows take turns
+}
+
+// Pictures that fade into each other every five seconds. Each new one fades in on top of the last,
+// so the background never shows through. It stands still in the admin, where pictures are clicked.
+const PhotoSlideshow = ({ slides, className, imageClassName = '', delay = 0 }: PhotoSlideshowProps) => {
+  const box = useRef<HTMLSpanElement>(null);
+  const [{ current, previous }, setShown] = useState({ current: 0, previous: -1 });
+  // Pictures load one ahead, so the page opens quickly.
+  const [loadCount, setLoadCount] = useState(isPreview ? slides.length : 1);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 1500);
-    return () => window.clearTimeout(timer);
-  }, []);
+    if (isPreview || slides.length < 2) return undefined;
+    const next = () => setShown((shown) => {
+      const images = box.current?.querySelectorAll('img') ?? [];
+      const index = (shown.current + 1) % slides.length;
+      const image = images[index];
+      // Wait for a slow picture, and pass over one that can't load.
+      if (!image?.complete) return shown;
+      if (image.naturalWidth > 0) return { current: index, previous: shown.current };
+      const after = (index + 1) % slides.length;
+      return after !== shown.current && images[after]?.complete && images[after].naturalWidth > 0 ? { current: after, previous: shown.current } : shown;
+    });
+    let interval = 0;
+    const load = window.setTimeout(() => setLoadCount((count) => Math.max(count, 3)), 1500);
+    const start = window.setTimeout(() => { interval = window.setInterval(next, SLIDE_TIME); }, delay);
+    return () => { window.clearTimeout(load); window.clearTimeout(start); window.clearInterval(interval); };
+  }, [slides.length, delay]);
 
   useEffect(() => {
-    if (!playing) return undefined;
-    const timer = window.setInterval(() => setCurrent((index) => (index + 1) % slides.length), SLIDE_TIME);
-    return () => window.clearInterval(timer);
-  }, [playing, slides.length]);
+    if (current > 0) setLoadCount((count) => Math.max(count, current + 3));
+  }, [current]);
 
   return (
-    <div className={`relative overflow-hidden rounded-xl ${className}`}>
-      {(ready ? slides : slides.slice(0, 1)).map((slide, index) => (
-        <img key={slide.image} src={slide.image} alt={slide.alt} aria-hidden={index !== current} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${index === current ? 'opacity-100' : 'opacity-0'}`} />
+    <span ref={box} className={`slideshow block overflow-hidden ${className}`}>
+      {slides.slice(0, loadCount).map((slide, index) => (
+        <img
+          key={slide.image}
+          src={slide.image}
+          alt={slide.alt}
+          aria-hidden={index !== current}
+          data-slide={index === current ? 'current' : index === previous ? 'previous' : undefined}
+          className={`absolute inset-0 h-full w-full object-cover ${imageClassName}`}
+        />
       ))}
-      <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause pictures' : 'Play pictures'} className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-[#04222C]/70 text-white hover:bg-[#04222C]">
-        {playing ? <Pause size={18} /> : <Play size={18} />}
-      </button>
-    </div>
+    </span>
   );
 };
 
