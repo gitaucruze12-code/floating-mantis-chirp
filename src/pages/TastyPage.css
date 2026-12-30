@@ -1,0 +1,85 @@
+#adv-eat{--wine:#3A0D14;--ink:#160B0A;--cream:#F6EFE2;--gold:#C9A45C;min-height:100vh;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:Jost,Arial,sans-serif}
+#adv-eat *{box-sizing:border-box}
+#adv-eat h1,#adv-eat h2,#adv-eat h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:0}
+#adv-eat .adv-eat-header{position:absolute;z-index:70;top:0;left:0;right:0;height:80px;display:flex;align-items:center;padding:0 40px;color:var(--cream)}
+#adv-eat .adv-eat-back{display:grid;width:44px;height:44px;place-items:center;flex:none;border:1px solid rgba(246,239,226,.45);border-radius:50%;background:rgba(22,11,10,.18);color:var(--cream);cursor:pointer;backdrop-filter:blur(8px)}
+#adv-eat .adv-eat-brand{display:flex;align-items:center;gap:12px;margin-left:14px;color:var(--cream);text-decoration:none}
+#adv-eat .adv-eat-brand>span{display:grid;width:28px;height:28px;place-items:center;border:1px solid rgba(246,239,226,.75);border-radius:50%;font-size:11px}
+#adv-eat .adv-eat-brand div{display:flex;flex-direction:column;line-height:1}
+#adv-eat .adv-eat-brand strong{font-size:13px;letter-spacing:4px}
+#adv-eat .adv-eat-brand small{margin-top:5px;font-size:8px;letter-spacing:2px;opacity:.7}
+#adv-eat .adv-eat-hero{position:relative;display:flex;min-height:88vh;align-items:center;overflow:hidden;background:var(--wine);clip-path:ellipse(150% 100% at 50% 0)}
+#adv-eat .adv-eat-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 7s ease}
+#adv-eat .adv-eat-hero>img.active{opacity:1;transform:scale(1)}
+#adv-eat .adv-eat-hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,11,10,.82),rgba(58,13,20,.35) 62%,rgba(22,11,10,.15))}
+#adv-eat .adv-eat-hero-copy{position:relative;z-index:2;width:min(650px,88vw);margin-left:7vw;color:var(--cream);padding:120px 0 80px}
+#adv-eat .adv-eat-hero-copy h1{font-size:clamp(4rem,10vw,8rem);line-height:.82}
+#adv-eat .adv-eat-hero-copy h1 i{display:block;color:var(--gold);font-weight:500}
+#adv-eat .adv-eat-hero-copy>p{max-width:520px;margin:28px 0;font-size:clamp(1rem,2vw,1.18rem);line-height:1.7}
+#adv-eat .adv-eat-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+#adv-eat .adv-eat-hero-actions a{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:40px;padding:10px 22px;color:var(--cream);font-weight:500;text-decoration:none}
+#adv-eat .adv-eat-hero-actions .solid{background:var(--gold);color:var(--ink)}
+#adv-eat .adv-eat-ribbon{overflow:hidden;border-block:1px solid rgba(201,164,92,.35);background:var(--gold);color:var(--ink);white-space:nowrap;padding:11px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;font-style:italic}
+#adv-eat .adv-eat-ribbon span{display:inline-block;animation:advEatRibbon 28s linear infinite}
+@keyframes advEatRibbon{to{transform:translateX(-50%)}}
+#adv-eat .adv-eat-cravings,#adv-eat .adv-eat-restaurants{padding:64px 5vw}
+#adv-eat .adv-eat-cravings h2,#adv-eat .adv-eat-gallery h2,#adv-eat .adv-eat-restaurants>h2{margin-bottom:28px;text-align:center;font-size:clamp(2.2rem,5vw,3.8rem)}
+#adv-eat .adv-eat-craving-grid{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:14px}
+#adv-eat .adv-eat-craving{position:relative;min-height:210px;overflow:hidden;border:0;border-radius:180px 180px 14px 14px;background:var(--wine);color:#fff;cursor:pointer;padding:0;transition:transform .35s ease,box-shadow .35s ease}
+#adv-eat .adv-eat-craving:nth-child(n+7){grid-column:span 2}
+#adv-eat .adv-eat-craving:hover{transform:translateY(-7px);box-shadow:0 18px 36px rgba(58,13,20,.16)}
+#adv-eat .adv-eat-craving img{width:100%;height:100%;object-fit:cover}
+#adv-eat .adv-eat-craving:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(22,11,10,.82))}
+#adv-eat .adv-eat-craving span{position:absolute;z-index:2;left:12px;right:12px;bottom:16px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.15rem;font-weight:600}
+#adv-eat .adv-eat-specials{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:stretch;gap:18px;padding:64px 5vw;background:var(--wine);color:var(--cream)}
+#adv-eat .adv-eat-specials>div{display:flex;flex-direction:column;justify-content:center;padding-right:20px}
+#adv-eat .adv-eat-specials>div p{margin:0 0 8px;color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:.75rem}
+#adv-eat .adv-eat-specials h2{font-size:clamp(2.4rem,5vw,4rem)}
+#adv-eat .adv-eat-specials article{border:1px solid rgba(201,164,92,.5);border-radius:8px;padding:24px}
+#adv-eat .adv-eat-specials article span{color:var(--gold);font-size:.7rem;letter-spacing:2px}
+#adv-eat .adv-eat-specials article h3{margin:14px 0 8px;font-size:2rem}
+#adv-eat .adv-eat-gallery{padding:64px 5vw}
+#adv-eat .adv-eat-gallery>div{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:12px}
+#adv-eat .adv-eat-gallery img{width:100%;height:360px;object-fit:cover;border-radius:8px}
+#adv-eat .adv-eat-tools{display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:28px}
+#adv-eat .adv-eat-tools label{display:flex;width:min(520px,100%);align-items:center;gap:10px;border:1px solid rgba(58,13,20,.18);border-radius:40px;background:#fff;padding:0 16px}
+#adv-eat .adv-eat-tools input{width:100%;min-height:48px;border:0;outline:0;background:transparent;font:inherit}
+#adv-eat .adv-eat-pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#adv-eat .adv-eat-pills button{min-height:44px;border:1px solid var(--gold);border-radius:40px;background:transparent;color:var(--ink);padding:8px 16px;font:500 .85rem Jost,Arial,sans-serif;cursor:pointer}
+#adv-eat .adv-eat-pills button.active{background:var(--gold);color:var(--ink)}
+#adv-eat .adv-eat-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#adv-eat .adv-eat-card{position:relative;overflow:hidden;border-radius:180px 180px 10px 10px;background:#fff;box-shadow:0 14px 34px rgba(58,13,20,.12);transition:transform .35s ease}
+#adv-eat .adv-eat-card:hover{transform:translateY(-7px)}
+#adv-eat .adv-eat-card>a{display:block}
+#adv-eat .adv-eat-card img{display:block;width:100%;height:230px;object-fit:cover;border-radius:180px 180px 0 0}
+#adv-eat .adv-eat-card>div{padding:18px 16px 20px;text-align:center}
+#adv-eat .adv-eat-card>div>p:first-child{min-height:18px;color:var(--wine);font-size:.72rem;text-transform:uppercase;letter-spacing:1px}
+#adv-eat .adv-eat-card h3{font-size:1.7rem}
+#adv-eat .adv-eat-hours{margin:10px 0;color:var(--wine);font-size:.78rem;font-weight:500}
+#adv-eat .adv-eat-new{position:absolute;z-index:3;top:14px;right:14px;border-radius:40px;background:var(--gold);color:var(--ink);padding:6px 10px;font-size:.68rem;font-weight:700}
+#adv-eat .adv-eat-find{display:inline-flex;min-height:44px;align-items:center;border:1px solid var(--gold);border-radius:40px;padding:8px 16px;color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:600}
+#adv-eat .adv-eat-empty{text-align:center}
+#adv-eat .adv-eat-chef{background:var(--wine);color:var(--cream);padding:64px 5vw;text-align:center}
+#adv-eat .adv-eat-chef h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+#adv-eat .adv-eat-chef form{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(620px,100%);margin:24px auto 0}
+#adv-eat .adv-eat-chef textarea,#adv-eat .adv-eat-chef button,#adv-eat .adv-eat-chef form>p{grid-column:1/-1}
+#adv-eat .adv-eat-chef input,#adv-eat .adv-eat-chef textarea{width:100%;border:0;border-radius:8px;padding:13px 14px;font:400 1rem Jost,Arial,sans-serif}
+#adv-eat .adv-eat-chef button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:8px;border:0;border-radius:40px;background:var(--gold);color:var(--ink);font:600 1rem Jost,Arial,sans-serif}
+#adv-eat .adv-eat-detail{min-height:100vh;padding-top:80px;background:var(--cream);color:var(--ink)}
+#adv-eat .adv-eat-detail-hero{position:relative;height:min(58vh,520px)}
+#adv-eat .adv-eat-detail-hero img{width:100%;height:100%;object-fit:cover}
+#adv-eat .adv-eat-detail-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(22,11,10,.86))}
+#adv-eat .adv-eat-detail-hero>div{position:absolute;z-index:2;left:5vw;right:5vw;bottom:38px;color:var(--cream)}
+#adv-eat .adv-eat-detail-hero h1{font-size:clamp(3rem,8vw,6rem)}
+#adv-eat .adv-eat-detail-hero p{text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+#adv-eat .adv-eat-detail-body{max-width:1100px;margin:auto;padding:48px 5vw 96px}
+#adv-eat .adv-eat-lead{font-size:1.18rem;line-height:1.75}
+#adv-eat .adv-eat-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+#adv-eat .adv-eat-detail-grid section{border-top:1px solid rgba(201,164,92,.7);padding-top:18px}
+#adv-eat .adv-eat-detail-grid h2{font-size:2rem;color:var(--wine)}
+#adv-eat .adv-eat-status{display:inline-block;margin-top:8px;border-radius:40px;background:rgba(58,13,20,.08);padding:6px 10px;font-size:.78rem}
+#adv-eat .adv-eat-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+#adv-eat .adv-eat-actions a,#adv-eat .adv-eat-actions button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:40px;background:transparent;padding:10px 16px;color:var(--ink);text-decoration:none;font:600 .9rem Jost,Arial,sans-serif;cursor:pointer}
+@media(max-width:1000px){#adv-eat .adv-eat-craving-grid{grid-template-columns:repeat(3,1fr)}#adv-eat .adv-eat-craving:nth-child(n+7){grid-column:auto}#adv-eat .adv-eat-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){#adv-eat .adv-eat-header{height:72px;padding:0 16px}#adv-eat .adv-eat-hero{min-height:72vh}#adv-eat .adv-eat-hero-copy{margin-left:5vw;padding-top:100px}#adv-eat .adv-eat-hero-copy h1{font-size:clamp(3.7rem,18vw,5.4rem)}#adv-eat .adv-eat-hero-actions a{width:100%}#adv-eat .adv-eat-cravings,#adv-eat .adv-eat-restaurants,#adv-eat .adv-eat-gallery{padding:48px 5vw}#adv-eat .adv-eat-craving-grid{grid-template-columns:repeat(2,1fr)}#adv-eat .adv-eat-craving{min-height:180px}#adv-eat .adv-eat-specials{grid-template-columns:1fr;padding:48px 5vw}#adv-eat .adv-eat-gallery>div{grid-template-columns:1fr}#adv-eat .adv-eat-gallery img{height:260px}#adv-eat .adv-eat-list{grid-template-columns:1fr}#adv-eat .adv-eat-chef form{grid-template-columns:1fr}#adv-eat .adv-eat-chef textarea,#adv-eat .adv-eat-chef button,#adv-eat .adv-eat-chef form>p{grid-column:auto}#adv-eat .adv-eat-detail-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#adv-eat *{animation:none!important;transition:none!important}}

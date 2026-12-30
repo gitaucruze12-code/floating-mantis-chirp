@@ -15,11 +15,11 @@ const TopNav = () => {
 
   const menuItems = [
     { label: 'Home', path: '/explore', icon: Hotel },
-    { label: 'Accommodation', path: '/category/accommodation', icon: Hotel },
+    { label: 'Property & Accommodation', path: '/category/accommodation', icon: Hotel },
     { label: 'Water Sports & Fishing', path: '/category/sports', icon: Waves },
     { label: 'Bars & Restaurants', path: '/category/bars', icon: Utensils },
-    { label: 'Shops & Local Businesses', path: '/category/shops', icon: ShoppingBag },
-    { label: 'Wageni', path: '/wageni', icon: Hotel },
+    { label: 'SHOP LOCAL', path: '/category/shops', icon: ShoppingBag },
+    { label: 'Wageni Stay', path: '/wageni', icon: Hotel },
     { label: 'Directory', path: '/directory', icon: Info },
     { label: 'About', path: '/about', icon: Heart },
     { label: 'Terms', path: '/terms', icon: Info },

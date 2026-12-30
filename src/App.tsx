@@ -1,21 +1,24 @@
+import { lazy, Suspense } from "react";
 import Auth from "./pages/Auth";
-import AdminDashboard from "./pages/AdminDashboard";
 import UserDashboard from "./pages/UserDashboard";
 import ProfilePage from "@/pages/ProfilePage";
 import DownloadPage from "@/pages/DownloadPage";
 import LandingPage from "./pages/LandingPage";
+import HomePage from "./pages/HomePage";
 import TermsPage from "./pages/TermsPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import BottomNav from "./components/BottomNav";
+import PrimaryNavigation from "./components/PrimaryNavigation";
+import { usePageTransition } from "./hooks/usePageTransition";
+import SiteLayout from "./components/SiteLayout";
 import Index from "./pages/Index";
 import CategoryPage from "./pages/CategoryPage";
 import VenueDetail from "./pages/VenueDetail";
-import BrochurePage from "./pages/BrochurePage";
 import PulsePage from "./pages/PulsePage";
 import DirectoryPage from "./pages/DirectoryPage";
 import AdvertisePage from "./pages/AdvertisePage";
@@ -24,38 +27,69 @@ import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 import DynamicBackground from "./components/DynamicBackground";
 import WageniPage from "./pages/WageniPage";
+import TastyPage from "./pages/TastyPage";
+import PropertyPage from "./pages/PropertyPage";
+import SafariPage from "./pages/SafariPage";
+import ShopLocalPage from "./pages/ShopLocalPage";
+import HeartPage from "./pages/HeartPage";
+import VibePage from "./pages/VibePage";
+import PhotoCreditsPage from "./pages/PhotoCreditsPage";
+
+// Only the owner needs the admin, so visitors never download it.
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
 const queryClient = new QueryClient();
+
+const Pages = () => (
+    <Routes location={usePageTransition()}>
+      <Route path="/auth" element={<Auth />} />
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/home" element={<HomePage />} />
+      <Route path="/explore" element={<Navigate to="/home" replace />} />
+      <Route path="/wageni" element={<WageniPage />} />
+      <Route path="/category/safari" element={<SafariPage />} />
+      <Route path="/category/safari/:slug" element={<SafariPage />} />
+      <Route path="/category/sports" element={<Navigate to="/category/safari?show=ocean" replace />} />
+      <Route path="/category/realestate" element={<Navigate to="/wageni" replace />} />
+      <Route path="/category/bars" element={<VibePage />} />
+      <Route path="/category/local" element={<HeartPage />} />
+      <Route path="/photo-credits" element={<PhotoCreditsPage />} />
+      <Route path="/category/restaurants" element={<TastyPage />} />
+      <Route path="/category/restaurants/:slug" element={<TastyPage />} />
+      <Route path="/category/accommodation" element={<PropertyPage />} />
+      <Route path="/category/accommodation/:id" element={<PropertyPage />} />
+      <Route path="/category/shops" element={<ShopLocalPage />} />
+      <Route path="/category/shops/:view" element={<ShopLocalPage />} />
+      <Route path="/category/shops/:view/:slug" element={<ShopLocalPage />} />
+      <Route path="/directory" element={<DirectoryPage />} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/venue/:id" element={<VenueDetail />} />
+      <Route path="/dashboard" element={<UserDashboard />} />
+      <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/download" element={<DownloadPage />} />
+      <Route path="/pulse" element={<PulsePage />} />
+      <Route path="/advertise" element={<AdvertisePage />} />
+      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/admin" element={<Suspense fallback={null}><AdminDashboard /></Suspense>} />
+      <Route path="*" element={<NotFound />} />
+      <Route element={<SiteLayout />}>
+        <Route path="/category/:id" element={<CategoryPage />} />
+      </Route>
+    </Routes>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
-      <Sonner />
+      <Sonner toastOptions={{ style: { background: "#fff", color: "#073B4C", borderColor: "#E4DCCB" } }} />
       <BrowserRouter>
-        <ScrollToTop />
         <DynamicBackground />
-        <Routes>
-          <Route path="/auth" element={<Auth />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/dashboard" element={<UserDashboard />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/download" element={<DownloadPage />} />
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/explore" element={<Index />} />
-          <Route path="/wageni" element={<WageniPage />} />
-          <Route path="/category/:id" element={<CategoryPage />} />
-          <Route path="/venue/:id" element={<VenueDetail />} />
-          <Route path="/brochure/:id" element={<BrochurePage />} />
-          <Route path="/pulse" element={<PulsePage />} />
-          <Route path="/directory" element={<DirectoryPage />} />
-          <Route path="/advertise" element={<AdvertisePage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Pages />
+        <PrimaryNavigation />
+        <BottomNav />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Marcellus&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,9 +6,16 @@
 
 @layer base {
   :root {
-    --ocean: #073B4C;
+    --c-page: 251 244 230;
+    --c-panel: 243 233 211;
+    --c-sand: 235 221 189;
+    --c-navy: 7 59 76;
+    --c-gold: 226 168 59;
+    --font-heading: Marcellus, Georgia, serif;
+    --font-body: "Source Sans 3", sans-serif;
+    --ocean: rgb(var(--c-navy));
     --lagoon: #0E7272;
-    --sand: #F1E6CC;
+    --sand: rgb(var(--c-sand));
     --white: #FFFFFF;
     --coral: #B8452B;
     --radius-card: 16px;
@@ -28,9 +35,9 @@
     margin: 0;
     min-width: 360px;
     overflow-x: hidden;
-    background: var(--white);
+    background: rgb(var(--c-page));
     color: var(--ocean);
-    font-family: "Source Sans 3", sans-serif;
+    font-family: var(--font-body);
     font-size: 17px;
     line-height: 1.6;
   }
@@ -46,6 +53,11 @@
 }
 
 @layer components {
+  .font-display {
+    font-family: var(--font-heading);
+    font-weight: 400;
+  }
+
   .page {
     width: min(calc(100% - 32px), 1200px);
     margin-inline: auto;
@@ -85,6 +97,34 @@
   }
 }
 
+/* Page changes crossfade. The menus stay still on top. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(primary-menu),
+::view-transition-old(phone-menu) {
+  display: none;
+}
+
+::view-transition-new(primary-menu),
+::view-transition-new(phone-menu) {
+  animation: none;
+}
+
+/* Makes room for the centred menu beside the logo. */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .adv-property-brand > div,
+  .adv-eat-brand > div,
+  .adv-brand > div,
+  .shop-brand > div,
+  .adv-blog-brand > div {
+    display: none !important;
+  }
+}
+
 .glass {
   background: rgb(255 255 255 / 0.12);
   backdrop-filter: blur(18px);
@@ -92,6 +132,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;

@@ -8,7 +8,6 @@ import {
   Compass, Home, Gem
 } from 'lucide-react';
 import GlassCard from '@/components/GlassCard';
-import BottomNav from '@/components/BottomNav';
 import JournalSidebar from '@/components/JournalSidebar';
 import RafikiAI from '@/components/RafikiAI';
 import TopNav from '@/components/TopNav';
@@ -17,19 +16,26 @@ import InteractiveMap from '@/components/InteractiveMap';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
 import { pulseEvents, venues } from '@/data/watamuData';
+import wageniCover from '@/assets/images/wageni-stay/cover.png';
+import propertyCover from '@/assets/images/property-accommodation/cover.png';
+import tastyCover from '@/assets/images/tasty/cover.png';
+import blueCover from '@/assets/images/blue/cover.png';
+import vibeCover from '@/assets/images/vibe/cover-1.png';
+import heartCover from '@/assets/images/heart/cover.png';
+import shopCover from '@/assets/images/shop-local/cover.png';
 
 const leftCategories = [
-  { id: 'accommodation', icon: Hotel, label: 'Stay', img: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&q=80&w=800' },
-  { id: 'sports', icon: Waves, label: 'Blue', img: 'https://images.unsplash.com/photo-1500930287596-c1ecaa373bb2?auto=format&fit=crop&q=80&w=800' },
-  { id: 'safari', icon: Compass, label: 'Safari', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&q=80&w=800' },
-  { id: 'realestate', icon: Home, label: 'Wageni', img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800' },
+  { id: 'accommodation', icon: Hotel, label: 'Property & Accommodation', img: propertyCover },
+  { id: 'sports', icon: Waves, label: 'Blue', img: blueCover },
+  { id: 'safari', icon: Compass, label: 'Safari & Excursions', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&q=80&w=800' },
+  { id: 'realestate', icon: Home, label: 'Wageni Stay', img: wageniCover },
 ];
 
 const rightCategories = [
-  { id: 'bars', icon: Beer, label: 'Vibe', img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&q=80&w=800' },
-  { id: 'restaurants', icon: Utensils, label: 'Eat', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=800' },
-  { id: 'shops', icon: ShoppingBag, label: 'Shop', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800' },
-  { id: 'local', icon: Heart, label: 'Heart', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800' },
+  { id: 'bars', icon: Beer, label: 'Vibe', img: vibeCover },
+  { id: 'restaurants', icon: Utensils, label: 'Tasty', img: tastyCover },
+  { id: 'shops', icon: ShoppingBag, label: 'SHOP LOCAL', img: shopCover },
+  { id: 'local', icon: Heart, label: 'Heart', img: heartCover },
 ];
 
 const Index = () => {
@@ -84,9 +90,25 @@ const Index = () => {
                       <cat.icon size={16} className="mr-2 text-[#A0F7FF]" /> {cat.label}
                     </div>
                     <div>
-                      <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
-                        {cat.label}
-                      </h3>
+                      {cat.id === 'accommodation' ? (
+                        <h3 className="text-2xl sm:text-3xl leading-tight"><span className="block text-[#A8BDA8]" style={{ fontFamily: '"Marcellus", serif' }}>Property &</span><span className="block text-[18px] text-[#F3E7D3] normal-case" style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic' }}>Accommodation</span></h3>
+                      ) : cat.id === 'realestate' ? (
+                        <h3 className="text-2xl sm:text-3xl leading-[.95]"><span className="block text-[#FFF9F0]" style={{ fontFamily: '"Bebas Neue", sans-serif' }}>Wageni</span><span className="block text-[#FFF9F0] italic" style={{ fontFamily: '"Cormorant Garamond", serif' }}>Stay</span></h3>
+                      ) : cat.id === 'safari' ? (
+                        <h3 className="text-2xl sm:text-3xl leading-[.95]"><span className="block text-[#F06445]" style={{ fontFamily: '"Alfa Slab One", serif' }}>Safari &</span><span className="block text-white italic" style={{ fontFamily: '"Marcellus", serif' }}>Excursions</span></h3>
+                      ) : cat.id === 'sports' ? (
+                        <h3 className="text-3xl font-black tracking-tight text-[#43C7F4] leading-tight" style={{ fontFamily: '"Bebas Neue", sans-serif' }}>Blue</h3>
+                      ) : cat.id === 'bars' ? (
+                        <h3 className="text-3xl font-black tracking-tight text-[#A78BFA] leading-tight" style={{ fontFamily: '"Bebas Neue", sans-serif' }}>Vibe</h3>
+                      ) : cat.id === 'restaurants' ? (
+                        <h3 className="text-3xl text-[#D8B7A5] leading-tight" style={{ fontFamily: '"Cormorant Garamond", serif' }}>Tasty</h3>
+                      ) : cat.id === 'local' ? (
+                        <h3 className="text-3xl text-[#DFA0A0] leading-tight" style={{ fontFamily: '"Bebas Neue", sans-serif' }}>Heart</h3>
+                      ) : cat.id === 'shops' ? (
+                        <h3 className="text-[24px] leading-[.95]"><span className="block text-[13px] text-[#F3E7D3] normal-case" style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic' }}>LOCAL</span><span className="block text-[#F4B183]" style={{ fontFamily: '"Marcellus", serif' }}>SHOP</span></h3>
+                      ) : (
+                        <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">{cat.label}</h3>
+                      )}
                       <p className="mt-2 text-sm sm:text-base text-white/75 max-w-[90%]">
                         Explore the best of Watamu’s {cat.label.toLowerCase()} scene.
                       </p>
@@ -244,7 +266,6 @@ const Index = () => {
         </section>
       </main>
 
-      <BottomNav />
       <Footer />
     </div>
   );

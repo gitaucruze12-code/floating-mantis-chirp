@@ -19,7 +19,7 @@ const TideTracker = () => {
         </div>
         <div>
           <h3 className="font-bold text-lg">Tide Tracker</h3>
-          <p className="text-[10px] text-gray-400 uppercase tracking-widest">Watamu Marine Park</p>
+          <p className="text-xs text-navy uppercase tracking-widest">Watamu Marine Park</p>
         </div>
       </div>
 
@@ -39,7 +39,7 @@ const TideTracker = () => {
               )}
               <div>
                 <p className="text-xs font-bold">{tide.type} Tide</p>
-                <div className="flex items-center gap-1 text-[10px] text-gray-400">
+                <div className="flex items-center gap-1 text-xs text-navy">
                   <Clock size={10} />
                   <span>{tide.time}</span>
                 </div>
@@ -48,7 +48,7 @@ const TideTracker = () => {
             <div className="text-right">
               <p className="text-sm font-black text-gray-800">{tide.height}</p>
               {tide.active && (
-                <span className="text-[8px] font-black text-[#00FBFF] uppercase tracking-tighter">Current</span>
+                <span className="text-xs font-black text-navy uppercase tracking-tighter">Current</span>
               )}
             </div>
           </div>

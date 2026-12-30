@@ -19,6 +19,12 @@ export default {
     },
     extend: {
       colors: {
+        // Brand colours. The admin can change them, see src/cms/theme.ts.
+        page: "rgb(var(--c-page) / <alpha-value>)",
+        panel: "rgb(var(--c-panel) / <alpha-value>)",
+        sand: "rgb(var(--c-sand) / <alpha-value>)",
+        navy: "rgb(var(--c-navy) / <alpha-value>)",
+        gold: "rgb(var(--c-gold) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

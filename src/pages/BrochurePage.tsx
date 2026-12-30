@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Utensils, Beer, Sparkles, Calendar, MapPin, CheckCircle2, Clock } from 'lucide-react';
 import { venues } from '@/data/watamuData';
 import GlassCard from '@/components/GlassCard';
-import BottomNav from '@/components/BottomNav';
 
 const BrochurePage = () => {
   const { id } = useParams<{ id: string }>();
@@ -18,7 +17,7 @@ const BrochurePage = () => {
   const isRestaurant = venue.category === 'restaurants' || venue.category === 'bars';
 
   return (
-    <div className="min-h-screen pb-32 relative bg-[#FFFDF5]">
+    <div className="min-h-screen pb-12 relative bg-[#FFFDF5]">
       <div className="fixed inset-0 liquid-bg-summer opacity-10 pointer-events-none" />
       
       <main className="container mx-auto px-6 pt-12 relative z-10">
@@ -31,7 +30,7 @@ const BrochurePage = () => {
 
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h1 className="text-5xl font-black uppercase tracking-tighter summer-gradient mb-2">
+            <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tighter summer-gradient mb-2">
               {venue.name}
             </h1>
             <p className="text-gray-500 font-bold uppercase tracking-widest text-xs">
@@ -41,7 +40,7 @@ const BrochurePage = () => {
 
           <div className="grid gap-8">
             {/* Featured Section */}
-            <GlassCard className="p-8 border-white">
+            <GlassCard className="p-5 sm:p-8 border-white">
               <div className="flex items-center gap-3 mb-6">
                 <Sparkles className="text-[#FFD700]" size={24} />
                 <h2 className="text-2xl font-black uppercase tracking-tight">What's Special</h2>
@@ -79,7 +78,7 @@ const BrochurePage = () => {
                   )}
                   <div className="flex flex-wrap gap-2">
                     {venue.features?.map((feature, i) => (
-                      <div key={i} className="flex items-center gap-1 bg-white/60 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/40">
+                      <div key={i} className="flex items-center gap-1 bg-white/60 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest border border-white/40">
                         <CheckCircle2 size={12} className="text-green-500" />
                         {feature}
                       </div>
@@ -91,7 +90,7 @@ const BrochurePage = () => {
 
             {/* Menu/Details Grid */}
             <div className="grid md:grid-cols-2 gap-8">
-              <GlassCard className="p-8 border-white">
+              <GlassCard className="p-5 sm:p-8 border-white">
                 <h3 className="text-xl font-black mb-6 uppercase tracking-tight flex items-center gap-2">
                   <Beer size={20} className="text-[#FF7F50]" />
                   {isRestaurant ? 'Drinks & Cocktails' : 'Activities'}
@@ -105,13 +104,13 @@ const BrochurePage = () => {
                   ].map((item, i) => (
                     <div key={i} className="flex justify-between items-center border-b border-gray-100 pb-2">
                       <span className="font-bold text-sm">{item.name}</span>
-                      <span className="text-[#00FBFF] font-black">KES {item.price}</span>
+                      <span className="text-[#0B6475] font-black">KES {item.price}</span>
                     </div>
                   ))}
                 </div>
               </GlassCard>
 
-              <GlassCard className="p-8 border-white">
+              <GlassCard className="p-5 sm:p-8 border-white">
                 <h3 className="text-xl font-black mb-6 uppercase tracking-tight flex items-center gap-2">
                   <Utensils size={20} className="text-[#00FBFF]" />
                   {isRestaurant ? 'Main Courses' : 'Pricing'}
@@ -133,7 +132,7 @@ const BrochurePage = () => {
             </div>
 
             {/* Location Info */}
-            <GlassCard className="p-8 border-white text-center">
+            <GlassCard className="p-5 sm:p-8 border-white text-center">
               <MapPin className="text-[#FF7F50] mx-auto mb-4" size={32} />
               <h3 className="text-xl font-black mb-2 uppercase tracking-tight">Find Us</h3>
               <p className="text-gray-500 text-sm mb-6">Located in the heart of Watamu, just steps away from the crystal clear waters.</p>
@@ -145,7 +144,6 @@ const BrochurePage = () => {
         </div>
       </main>
 
-      <BottomNav />
     </div>
   );
 };

@@ -1,0 +1,85 @@
+/* Phone and tablet adjustments for every page. Below 1024px the bottom bar is used, so that is the switch.
+   The leading "html" lets these win over the page stylesheets. */
+
+/* Small brand taglines are unreadable on phones and tablets. */
+@media (max-width: 1023px) {
+  .adv-property-brand > div,
+  .adv-eat-brand > div,
+  .adv-brand > div,
+  .shop-brand > div,
+  .adv-blog-brand > div {
+    display: none !important;
+  }
+
+  h1, h2 { text-wrap: balance; }
+
+  /* iPhones zoom the page when a field's text is smaller than 16px. */
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+
+  html #adv-property .adv-property-floating-bar span,
+  html #adv-shop-local .shop-cart b,
+  html #adv-eat .adv-eat-new { font-size: .75rem; }
+
+  html #adv-shop-local .shop-tabs button { min-height: 44px; }
+  html #adv-shop-local .shop-heart,
+  html #adv-shop-local .shop-quantity button { width: 44px; height: 44px; }
+
+  /* Sign in: centred, and the page scrolls instead of the box. */
+  html #adv-auth .adv-auth-panel { max-height: none; overflow: visible; }
+  html #adv-auth .adv-auth-layout { align-content: center; padding-bottom: 32px; }
+  html #adv-auth label { font-size: .85rem; }
+}
+
+html #adv-shop-local .shop-empty svg { display: block; margin-inline: auto; }
+
+/* Tablets */
+@media (min-width: 641px) and (max-width: 1023px) {
+  html #adv-property .adv-property-hero { height: 62vh; min-height: 520px; }
+  html #adv-eat .adv-eat-hero { min-height: 62vh; }
+
+  html #adv-eat .adv-eat-craving-grid { grid-template-columns: repeat(6, 1fr); }
+  html #adv-eat .adv-eat-craving,
+  html #adv-eat .adv-eat-craving:nth-child(n+7) { grid-column: span 2; height: 230px; }
+  html #adv-eat .adv-eat-craving:nth-last-child(-n+2) { grid-column: span 3; border-radius: 14px; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  html #adv-eat .adv-eat-craving { height: 190px; }
+  html #adv-eat .adv-eat-craving:last-child:nth-child(odd) { grid-column: 1 / -1; height: 150px; border-radius: 14px; }
+
+  html #adv-shop-local .shop-hero { padding-inline: 20px; }
+  html #adv-shop-local .shop-hero > div { width: 100%; min-width: 0; }
+  html #adv-shop-local .shop-product-card > div { padding: 10px; }
+  html #adv-shop-local .shop-product-card > div > button { gap: 5px; padding-inline: 4px; font-size: .85rem; white-space: nowrap; }
+
+  html #adv-blog .adv-blog-hero-image::before { background: linear-gradient(rgba(7,59,76,.4), rgba(7,59,76,.92) 75%); }
+}
+
+/* Phones held sideways: keep the landing buttons on the first screen. */
+@media (max-height: 480px) and (max-width: 1023px) {
+  html .landing-intro { top: 80px; bottom: auto; transform: none; }
+  html .landing-intro > div:first-child,
+  html .landing-intro > p { display: none; }
+}
+
+/* Shop Local in the same colours and type as the rest of the site. */
+html #adv-shop-local { --shop-bg: rgb(var(--c-page)); --shop-ink: rgb(var(--c-navy)); --shop-muted: #4F6670; --shop-coral: #8A6118; --shop-teal: rgb(var(--c-navy)); --shop-border: #E4DCCB; font-family: inherit; }
+html #adv-shop-local h1, html #adv-shop-local h2 { font-family: var(--font-heading); font-weight: 400; line-height: 1.1; }
+html #adv-shop-local .shop-eyebrow { display: none; }
+html #adv-shop-local .shop-hero { max-width: 1152px; min-height: 440px; margin: 24px auto 0; padding: 40px clamp(20px, 5vw, 48px); align-items: flex-end; position: relative; isolation: isolate; overflow: hidden; border-radius: 16px; background: none; }
+html #adv-shop-local .shop-hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+html #adv-shop-local .shop-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(4,34,44,.92), rgba(4,34,44,.4) 60%, rgba(4,34,44,.1)); }
+html #adv-shop-local .shop-results, html #adv-shop-local .shop-categories { max-width: 1200px; margin-inline: auto; padding: 56px 24px 0; background: none; }
+html #adv-shop-local .shop-maker, html #adv-shop-local .shop-seller { max-width: 1152px; margin: 64px auto 0; border-radius: 16px; }
+html #adv-shop-local .shop-seller { margin-bottom: 64px; }
+html #adv-shop-local .shop-cart { margin: 0; }
+html #adv-shop-local .shop-tabs button.active { color: rgb(var(--c-navy)); }
+@media (max-width: 1199px) {
+  html #adv-shop-local .shop-hero, html #adv-shop-local .shop-maker, html #adv-shop-local .shop-seller { margin-inline: 16px; }
+  html #adv-shop-local .shop-results, html #adv-shop-local .shop-categories { padding-inline: 16px; }
+}
+
+/* Smaller pages (profile, terms, partner pages) share the heading style. */
+.site-plain h1 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.site-plain h1.summer-gradient { color: rgb(var(--c-navy)); }
