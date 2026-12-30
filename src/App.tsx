@@ -2,6 +2,9 @@ import { lazy, Suspense } from "react";
 import Auth from "./pages/Auth";
 import UserDashboard from "./pages/UserDashboard";
 import ProfilePage from "@/pages/ProfilePage";
+import BookingsPage from "@/pages/BookingsPage";
+import MessagesPage from "@/pages/MessagesPage";
+import AccountInfoPage from "@/pages/AccountInfoPage";
 import DownloadPage from "@/pages/DownloadPage";
 import LandingPage from "./pages/LandingPage";
 import HomePage from "./pages/HomePage";
@@ -67,6 +70,9 @@ const Pages = () => (
       <Route path="/venue/:id" element={<VenueDetail />} />
       <Route path="/dashboard" element={<UserDashboard />} />
       <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/bookings" element={<BookingsPage />} />
+      <Route path="/messages" element={<MessagesPage />} />
+      <Route path="/account" element={<AccountInfoPage />} />
       <Route path="/download" element={<DownloadPage />} />
       <Route path="/pulse" element={<PulsePage />} />
       <Route path="/advertise" element={<AdvertisePage />} />

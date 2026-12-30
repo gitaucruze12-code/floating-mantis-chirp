@@ -224,7 +224,7 @@ const Workspace = ({ accessKey, onSignOut }: { accessKey: string; onSignOut: () 
         <nav aria-label="Admin" className="flex shrink-0 items-center gap-1 overflow-x-auto bg-navy p-2 text-white lg:w-52 lg:flex-col lg:items-stretch lg:p-4">
           <BrandLogo className="mb-8 mt-2 hidden !h-10 self-start lg:block" />
           {tabs.map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center gap-3 rounded-lg px-4 font-semibold ${tab === id ? 'bg-gold text-[#06303E]' : 'hover:bg-white/10'}`}><Icon size={20} aria-hidden="true" />{label}</button>
+            <button key={id} type="button" onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined} className={`flex min-h-12 shrink-0 items-center gap-3 rounded-lg px-4 font-semibold ${tab === id ? 'bg-gold text-ink' : 'hover:bg-white/10'}`}><Icon size={20} aria-hidden="true" />{label}</button>
           ))}
           <a href="/" target="_blank" rel="noreferrer" className="flex min-h-12 shrink-0 items-center gap-3 rounded-lg px-4 font-semibold hover:bg-white/10 lg:mt-auto"><ExternalLink size={20} aria-hidden="true" />View site</a>
           <button type="button" onClick={onSignOut} className="flex min-h-12 shrink-0 items-center gap-3 rounded-lg px-4 font-semibold hover:bg-white/10"><LogOut size={20} aria-hidden="true" />Sign out</button>
@@ -233,7 +233,7 @@ const Workspace = ({ accessKey, onSignOut }: { accessKey: string; onSignOut: () 
           <header className="sticky top-0 z-20 flex flex-wrap items-center justify-end gap-3 border-b border-navy/15 bg-page px-4 py-2">
             <p role="status" className="mr-auto font-semibold">{changes === 0 ? 'Everything is published' : `${changes} unpublished ${changes === 1 ? 'change' : 'changes'}`}</p>
             <button type="button" onClick={undo} disabled={undoCount === 0} className={quietButton}><Undo2 size={18} aria-hidden="true" /> Undo</button>
-            <button type="button" onClick={publishNow} disabled={changes === 0 || publishing} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-7 font-bold text-[#06303E] hover:bg-[#F0BC58] disabled:opacity-50">{publishing && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}{publishing ? 'Publishing' : 'Publish'}</button>
+            <button type="button" onClick={publishNow} disabled={changes === 0 || publishing} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-7 font-bold text-ink hover:bg-gold-light disabled:opacity-50">{publishing && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}{publishing ? 'Publishing' : 'Publish'}</button>
           </header>
           <main className="min-w-0 flex-1 lg:min-h-0 lg:overflow-y-auto"><View /></main>
         </div>

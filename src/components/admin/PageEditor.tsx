@@ -179,7 +179,7 @@ const PageEditor = () => {
       <aside aria-label="Edit" className="rounded-xl bg-panel p-5 lg:overflow-y-auto">
         {selected ? <ItemEditor key={`${current} ${selected.image} ${selected.texts.join()}`} item={selected} page={current} onClose={() => setSelected(null)} /> : (
           <div className="space-y-6">
-            <p className="flex gap-3 text-lg leading-snug"><MousePointerClick size={24} className="mt-0.5 shrink-0 text-[#8A6118]" aria-hidden="true" />{browsing ? 'Click links to move around the site. Switch to Edit to change things.' : 'Click any picture or words on the page to change them.'}</p>
+            <p className="flex gap-3 text-lg leading-snug"><MousePointerClick size={24} className="mt-0.5 shrink-0 text-[#7A5410]" aria-hidden="true" />{browsing ? 'Click links to move around the site. Switch to Edit to change things.' : 'Click any picture or words on the page to change them.'}</p>
             {pictures.length > 0 && (
               <section>
                 <h2 className="font-display mb-3 text-2xl">Pictures on this page</h2>

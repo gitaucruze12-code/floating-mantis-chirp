@@ -31,7 +31,7 @@ const SitePreview = ({ page, device, frameRef, onLoad }: SitePreviewProps) => {
         src={page}
         title="Your site"
         onLoad={onLoad}
-        className="absolute left-1/2 top-0 origin-top border-0 bg-white"
+        className="absolute left-1/2 top-0 origin-top border-0 bg-ivory"
         style={{ width, height: size.height / scale, transform: `translateX(-50%) scale(${scale})` }}
       />
     </div>

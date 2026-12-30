@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { useVisitor } from '@/hooks/useVisitor';
 import Footer from '@/components/Footer';
 import authBackground from "@/assets/images/coastal-effects/coastal-resort.png";
 import "./AuthPage.css";
@@ -11,17 +12,21 @@ import "./AuthPage.css";
 const Auth = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const { saveVisitor } = useVisitor();
   const [authMessage, setAuthMessage] = useState("");
   const [mode, setMode] = useState<'traveler' | 'collaborator'>('traveler');
 
-  const handleUserAccess = (type: 'signin' | 'login') => {
-    if (!email || !password) {
-      setAuthMessage('Enter your email and password to continue.');
+  const handleUserAccess = () => {
+    if (!name.trim() || !email.trim()) {
+      setAuthMessage('Enter your name and email to continue.');
       return;
     }
-    setAuthMessage(`Proceeding with ${type}...`);
-    navigate('/dashboard');
+    if (!saveVisitor({ name: name.trim(), email: email.trim() })) {
+      setAuthMessage('This browser is blocking storage. Allow it for this site, then try again.');
+      return;
+    }
+    navigate('/home');
   };
 
   const handleCollaboratorSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -59,8 +64,7 @@ const Auth = () => {
   };
 
   const handleGoogle = () => {
-    setAuthMessage('Continuing with Google...');
-    navigate('/dashboard');
+    setAuthMessage('Google sign-in isn’t connected yet. Use your name and email instead.');
   };
 
   return (
@@ -86,11 +90,11 @@ const Auth = () => {
 
           {mode === 'traveler' ? (
             <>
-              <h2>Welcome back</h2>
-              <p>Sign in to save places, plan trips and follow local experiences.</p>
-              <form onSubmit={(event) => { event.preventDefault(); handleUserAccess('signin'); }}>
+              <h2>Welcome</h2>
+              <p>Sign in to keep your saved places and details together on this device.</p>
+              <form onSubmit={(event) => { event.preventDefault(); handleUserAccess(); }}>
+                <label>Name<input value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" autoComplete="name" required /></label>
                 <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" required /></label>
-                <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Your password" autoComplete="current-password" required /></label>
                 <button type="submit" className="adv-auth-primary">Sign in</button>
                 <button type="button" className="adv-auth-secondary" onClick={handleGoogle}>
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">

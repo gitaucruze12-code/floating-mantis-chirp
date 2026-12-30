@@ -116,7 +116,7 @@ const HeartPage = () => (
       <ol className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
         {timeline.map((item) => (
           <li key={item.when} className="border-t-2 border-gold pt-4">
-            <p className="font-bold text-[#F3C15F]">{item.when}</p>
+            <p className="font-bold text-[#D9A62E]">{item.when}</p>
             <h3 className="mt-1 text-xl font-bold">{item.what}</h3>
             <p className="mt-1 leading-snug text-white/90">{item.text}</p>
           </li>
@@ -147,7 +147,7 @@ const HeartPage = () => (
         {helpers.map((item) => (
           <li key={item.name}>
             <a href={item.url} target="_blank" rel="noreferrer" className="group grid gap-1 py-6 md:grid-cols-[1fr_1.5fr_auto] md:items-center md:gap-8">
-              <span><span className="block text-xl font-bold leading-tight group-hover:underline">{item.name}</span><span className="font-semibold text-[#8A6118]">{item.area}</span></span>
+              <span><span className="block text-xl font-bold leading-tight group-hover:underline">{item.name}</span><span className="font-semibold text-[#7A5410]">{item.area}</span></span>
               <span className="text-lg leading-snug text-[#4F6670]">{item.text}</span>
               <span className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">Read more <ExternalLink size={16} aria-hidden="true" /></span>
             </a>

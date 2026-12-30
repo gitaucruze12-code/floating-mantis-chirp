@@ -17,7 +17,7 @@ const ListingGrid = ({ listings, empty, onClear, savedPlaces }: ListingGridProps
     return (
       <div className="rounded-2xl bg-panel px-6 py-10 text-center">
         <p className="text-lg">{empty}</p>
-        {onClear && <button type="button" onClick={onClear} className="mt-4 min-h-11 rounded-full bg-navy px-6 font-semibold text-white">Show everything</button>}
+        {onClear && <button type="button" onClick={onClear} className="mt-4 min-h-11 rounded-full bg-gold px-6 font-semibold text-ink">Show everything</button>}
       </div>
     );
   }

@@ -23,7 +23,7 @@ const ListingCard = ({ listing, saved, onToggleSaved }: ListingCardProps) => (
       <span className="block aspect-square overflow-hidden rounded-xl bg-[#E4DCCB]">
         <img src={listing.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
       </span>
-      <span className="mt-3 block text-sm font-semibold text-[#8A6118]">{listing.label}</span>
+      <span className="mt-3 block text-sm font-semibold text-[#7A5410]">{listing.label}</span>
       <h3 className="text-lg font-bold leading-snug text-navy group-hover:underline">{listing.title}</h3>
       <span className="mt-1 line-clamp-2 text-[15px] leading-snug text-[#4F6670]">{listing.detail}</span>
       {listing.note && <span className="mt-1 block text-[15px] font-semibold text-navy">{listing.note}</span>}
@@ -33,7 +33,7 @@ const ListingCard = ({ listing, saved, onToggleSaved }: ListingCardProps) => (
       onClick={onToggleSaved}
       aria-pressed={saved}
       aria-label={`Save ${listing.title}`}
-      className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white text-navy shadow-md"
+      className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-ivory text-navy shadow-md"
     >
       <Heart size={20} className={saved ? 'fill-[#B8452B] text-[#B8452B]' : ''} />
     </button>

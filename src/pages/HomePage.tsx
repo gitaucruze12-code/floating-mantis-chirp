@@ -70,6 +70,15 @@ const food: Listing[] = tastyVenues.slice(0, 8).map((item) => ({
 
 const allListings = [...stays, ...trips, ...food];
 
+// Shown one after another in the "Find your Watamu" banner, after the turquoise bay.
+const watamuPhotos = [
+  { image: photoUrl('dhow-sunset'), alt: 'A dhow sailing at sunset' },
+  { image: photoUrl('watamu-rock'), alt: 'Watamu beach and its rock islands' },
+  { image: photoUrl('reef-fish'), alt: 'A bright fish on the reef' },
+  { image: tastyImage, alt: 'Friends laughing around a dinner table' },
+  { image: photoUrl('marafa'), alt: 'Orange canyon walls at Marafa' },
+];
+
 const people = [
   { name: 'Emmanuel Gitau', role: 'Founder and developer', text: 'Building one welcoming place for travellers, local businesses and creators.', image: emmanuelImage },
   { name: 'Director Kelly', role: 'Photography and film', text: 'Creating the pictures that make people want to visit.', image: kellyImage },
@@ -119,10 +128,10 @@ const HomePage = () => {
           <div className="space-y-10 pt-10 sm:pt-14">
             <div className="text-center">
               <h1 className="font-display text-[42px] leading-none sm:text-6xl">Where to in Watamu?</h1>
-              <SearchDialog className="mx-auto mt-7 flex h-16 w-full max-w-3xl items-center gap-3 rounded-full border border-navy/35 bg-white pl-5 pr-2 text-left shadow-[0_4px_18px_rgba(7,59,76,.14)] hover:border-navy">
+              <SearchDialog className="mx-auto mt-7 flex h-16 w-full max-w-3xl items-center gap-3 rounded-full border border-navy/35 bg-ivory pl-5 pr-2 text-left shadow-[0_4px_18px_rgba(7,59,76,.14)] hover:border-navy">
                 <Search size={21} className="shrink-0" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate text-[#4F6670]">Stays, food, safaris, shops</span>
-                <span className="inline-flex h-12 items-center rounded-full bg-gold px-6 font-bold text-[#06303E]">Search</span>
+                <span className="inline-flex h-12 items-center rounded-full bg-gold px-6 font-bold text-ink">Search</span>
               </SearchDialog>
             </div>
             <PromoBanner
@@ -132,6 +141,7 @@ const HomePage = () => {
               to="#explore"
               image={blueImage}
               imageAlt="Boats in a clear turquoise bay"
+              moreImages={watamuPhotos}
             />
           </div>
 
@@ -182,7 +192,7 @@ const HomePage = () => {
                   <img src={person.image} alt={person.name} loading="lazy" className="aspect-[4/5] w-full rounded-xl object-cover" />
                   <div className="pr-2">
                     <h3 className="text-xl font-bold leading-tight">{person.name}</h3>
-                    <p className="text-sm font-semibold text-[#8A6118]">{person.role}</p>
+                    <p className="text-sm font-semibold text-[#7A5410]">{person.role}</p>
                     <p className="mt-2 leading-snug text-[#4F6670]">{person.text}</p>
                   </div>
                 </article>

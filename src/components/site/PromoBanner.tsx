@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import PhotoSlideshow, { type Slide } from '@/components/site/PhotoSlideshow';
 
 interface PromoBannerProps {
   title: string;
@@ -8,16 +9,19 @@ interface PromoBannerProps {
   to: string;
   image: string;
   imageAlt: string;
+  moreImages?: readonly Slide[]; // turns the picture into a slideshow
   tone?: 'navy' | 'sand';
 }
 
-const PromoBanner = ({ title, text, action, to, image, imageAlt, tone = 'navy' }: PromoBannerProps) => {
+const PromoBanner = ({ title, text, action, to, image, imageAlt, moreImages, tone = 'navy' }: PromoBannerProps) => {
   const navy = tone === 'navy';
-  const buttonClass = `mt-6 inline-flex min-h-12 items-center rounded-full px-7 font-bold ${navy ? 'bg-gold text-[#06303E] hover:bg-[#F0BC58]' : 'bg-navy text-white hover:bg-[#0B5269]'}`;
+  const buttonClass = 'mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink hover:bg-gold-light';
 
   return (
     <section className={`grid overflow-hidden rounded-2xl p-3 md:grid-cols-2 ${navy ? 'bg-navy text-white' : 'bg-sand text-navy'}`}>
-      <img src={image} alt={imageAlt} className="h-56 w-full rounded-xl object-cover md:h-80" />
+      {moreImages
+        ? <PhotoSlideshow slides={[{ image, alt: imageAlt }, ...moreImages]} className="h-56 w-full md:h-80" />
+        : <img src={image} alt={imageAlt} className="h-56 w-full rounded-xl object-cover md:h-80" />}
       <div className="flex flex-col items-center justify-center px-5 py-8 text-center md:px-10">
         <h2 className="font-display text-4xl leading-[1.05] lg:text-5xl">{title}</h2>
         <p className={`mt-3 max-w-md text-lg leading-snug ${navy ? 'text-white/90' : 'text-[#33505B]'}`}>{text}</p>

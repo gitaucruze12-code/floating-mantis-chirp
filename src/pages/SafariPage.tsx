@@ -42,7 +42,7 @@ const seasons = [
   { name: 'Turtle nesting', from: 3, to: 7, color: '#0E7C93' },
   { name: 'Kitesurfing', from: 6, to: 9, color: '#0E7C93' },
   { name: 'Humpback whales', from: 7, to: 10, color: '#0E7C93' },
-  { name: 'Mara migration', from: 7, to: 10, color: '#B9801F' },
+  { name: 'Mara migration', from: 7, to: 10, color: '#B88207' },
 ];
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const inSeason = (month: number, from: number, to: number) =>
@@ -67,7 +67,7 @@ const DestinationPage = ({ slug }: { slug: string }) => {
       <SitePage>
         <div className="py-20 text-center">
           <h1 className="font-display text-5xl">We can’t find that trip</h1>
-          <Link to={PAGE} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-navy px-7 font-bold text-white">See all trips</Link>
+          <Link to={PAGE} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink">See all trips</Link>
         </div>
       </SitePage>
     );
@@ -94,7 +94,7 @@ const DestinationPage = ({ slug }: { slug: string }) => {
               {item.highlights.map((highlight) => <li key={highlight} className="rounded-xl bg-panel px-5 py-4 font-semibold first-letter:uppercase">{highlight}</li>)}
             </ul>
             <h2 className="font-display mt-9 text-3xl">Before you go</h2>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-snug marker:text-[#B9801F]">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-snug marker:text-[#B88207]">
               {item.tips.map((tip) => <li key={tip}>{tip}</li>)}
             </ul>
           </div>
@@ -108,7 +108,7 @@ const DestinationPage = ({ slug }: { slug: string }) => {
               <p className="mt-1 text-white/90">{item.carry}</p>
             </div>
             <div className="space-y-3">
-              <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(path)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold font-bold text-[#06303E]">
+              <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(path)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold font-bold text-ink">
                 <Heart size={19} className={isSaved ? 'fill-current' : ''} /> {isSaved ? 'Saved to my trip' : 'Save to my trip'}
               </button>
               <a href={shareTrip([toListing(item)])} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/50 font-bold"><Share2 size={18} /> Share on WhatsApp</a>
@@ -161,7 +161,7 @@ const SafariPage = () => {
               <span className="absolute inset-0 bg-gradient-to-t from-[#04222C]/90 via-[#04222C]/10 to-transparent" />
               <span className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
                 <span><span className="font-display block text-4xl leading-tight lg:text-5xl">{title}</span><span className="text-lg text-white/90">{text}</span></span>
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold text-[#06303E]"><ArrowRight size={22} /></span>
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold text-ink"><ArrowRight size={22} /></span>
               </span>
             </button>
           ))}
@@ -171,10 +171,10 @@ const SafariPage = () => {
       {trip.length > 0 && (
         <section className="rounded-2xl bg-sand p-5 sm:p-8">
           <SectionHeading title="My trip" text={`${trip.length} ${trip.length === 1 ? 'idea' : 'ideas'} saved on this device`}>
-            <a href={shareTrip(trip)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-navy px-6 font-bold text-white"><Share2 size={18} /> Share on WhatsApp</a>
+            <a href={shareTrip(trip)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-6 font-bold text-ink"><Share2 size={18} /> Share on WhatsApp</a>
           </SectionHeading>
           <ul className="flex flex-wrap gap-2">
-            {trip.map((item) => <li key={item.path}><Link to={item.path} className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold hover:underline">{item.title}</Link></li>)}
+            {trip.map((item) => <li key={item.path}><Link to={item.path} className="inline-flex min-h-11 items-center rounded-full bg-ivory px-5 font-semibold hover:underline">{item.title}</Link></li>)}
           </ul>
         </section>
       )}
@@ -201,7 +201,7 @@ const SafariPage = () => {
               <div aria-hidden="true" className="grid grid-cols-12 gap-1 text-center text-sm font-semibold">
                 {months.map((month, index) => {
                   const on = inSeason(index + 1, season.from, season.to);
-                  return <span key={month} style={on ? { backgroundColor: season.color, color: season.color === '#B9801F' ? '#06222C' : '#fff' } : undefined} className={`rounded-md py-2 ${on ? '' : 'bg-white text-[#4F6670]'} ${index + 1 === thisMonth ? 'ring-2 ring-navy' : ''}`}>{month[0]}</span>;
+                  return <span key={month} style={on ? { backgroundColor: season.color, color: season.color === '#B88207' ? '#06222C' : '#fff' } : undefined} className={`rounded-md py-2 ${on ? '' : 'bg-ivory text-[#4F6670]'} ${index + 1 === thisMonth ? 'ring-2 ring-navy' : ''}`}>{month[0]}</span>;
                 })}
               </div>
             </li>

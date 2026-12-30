@@ -3,6 +3,7 @@ import {
   Beer, Compass, Heart, Home, Hotel, House, Info, LogIn, Menu, Newspaper, ShoppingBag, User, Users, Utensils,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { useVisitor } from '@/hooks/useVisitor';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
 const mainItems = [
@@ -12,7 +13,7 @@ const mainItems = [
   { icon: Utensils, label: 'Tasty', path: '/category/restaurants' },
 ];
 
-const moreItems = [
+const sectionItems = [
   { icon: House, label: 'Wageni Stay', path: '/wageni' },
   { icon: Beer, label: 'Vibe', path: '/category/bars' },
   { icon: ShoppingBag, label: 'Shop Local', path: '/category/shops' },
@@ -20,17 +21,20 @@ const moreItems = [
   { icon: Info, label: 'Directory', path: '/directory' },
   { icon: Newspaper, label: 'Blog', path: '/blog' },
   { icon: Users, label: 'About us', path: '/about' },
-  { icon: User, label: 'Profile', path: '/profile' },
-  { icon: LogIn, label: 'Sign in', path: '/auth' },
 ];
 
+const accountItem = { icon: User, label: 'Profile', path: '/profile' };
+const signInItem = { icon: LogIn, label: 'Sign in', path: '/auth' };
+
 const itemClass = (active: boolean) =>
-  `flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? 'text-[#F3C15F]' : 'text-white/85'}`;
+  `flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? 'text-[#D9A62E]' : 'text-white/85'}`;
 
 // The site menu on phones and tablets. Larger screens use PrimaryNavigation.
 const BottomNav = () => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const { visitor } = useVisitor();
+  const moreItems = [...sectionItems, visitor ? accountItem : signInItem];
   const isActive = (path: string) =>
     pathname === path || pathname.startsWith(`${path}/`);
 
@@ -68,7 +72,7 @@ const BottomNav = () => {
                   to={path}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(path) ? 'page' : undefined}
-                  className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-[15px] font-semibold ${isActive(path) ? 'bg-gold text-navy' : 'bg-white/10'}`}
+                  className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-[15px] font-semibold ${isActive(path) ? 'bg-gold text-ink' : 'bg-white/10'}`}
                 >
                   <Icon size={19} aria-hidden="true" />
                   {label}

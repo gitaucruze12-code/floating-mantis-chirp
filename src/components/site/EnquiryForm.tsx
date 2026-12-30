@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const field = 'mt-1 block min-h-12 w-full rounded-xl border border-navy/30 bg-white px-4 py-3 text-base text-navy';
+const field = 'mt-1 block min-h-12 w-full rounded-xl border border-navy/30 bg-ivory px-4 py-3 text-base text-navy';
 
 export const Field = ({ label, wide, ...input }: { label: string; wide?: boolean } & React.InputHTMLAttributes<HTMLInputElement>) => (
   <label className={`font-semibold ${wide ? 'sm:col-span-2' : ''}`}>{label}<input className={field} {...input} /></label>
@@ -30,7 +30,7 @@ const EnquiryForm = ({ title, text, action, detailsLabel, children }: EnquiryFor
       <form className="grid gap-4 sm:grid-cols-2" onSubmit={(event) => { event.preventDefault(); setMessage('This form isn’t connected yet, so nothing was sent. Please check back soon.'); }}>
         {children}
         <label className="font-semibold sm:col-span-2">{detailsLabel}<textarea name="details" rows={3} className={field} /></label>
-        <button type="submit" className="min-h-12 rounded-full bg-navy px-8 font-bold text-white sm:col-span-2 sm:w-max">{action}</button>
+        <button type="submit" className="min-h-12 rounded-full bg-gold px-8 font-bold text-ink sm:col-span-2 sm:w-max">{action}</button>
         {message && <p role="status" className="font-semibold sm:col-span-2">{message}</p>}
       </form>
     </section>

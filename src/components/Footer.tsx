@@ -5,7 +5,7 @@ import BrandLogo from '@/components/BrandLogo';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#020617] text-white/70 border-t border-white/10 py-10">
+    <footer className="bg-[#020617] text-white/70 border-t-4 border-gold py-10">
       <div className="container mx-auto px-6 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 lg:gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
         <div className="col-span-2 space-y-3 md:col-span-4 lg:col-span-1">
           <BrandLogo className="h-12 lg:h-14" />

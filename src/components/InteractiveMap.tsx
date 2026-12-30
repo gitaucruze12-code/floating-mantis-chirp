@@ -27,7 +27,7 @@ const InteractiveMap = () => {
           <p className="text-[10px] text-gray-600 leading-tight">Explore the village, beaches, and hidden creek spots.</p>
         </div>
         
-        <button className="bg-white text-black font-black px-6 py-3 rounded-full flex items-center gap-2 hover:scale-105 transition-transform shadow-2xl text-xs">
+        <button className="bg-ivory text-black font-black px-6 py-3 rounded-full flex items-center gap-2 hover:scale-105 transition-transform shadow-2xl text-xs">
           OPEN MAPS <ExternalLink size={14} />
         </button>
       </div>

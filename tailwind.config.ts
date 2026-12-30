@@ -24,7 +24,9 @@ export default {
         panel: "rgb(var(--c-panel) / <alpha-value>)",
         sand: "rgb(var(--c-sand) / <alpha-value>)",
         navy: "rgb(var(--c-navy) / <alpha-value>)",
-        gold: "rgb(var(--c-gold) / <alpha-value>)",
+        gold: { DEFAULT: "rgb(var(--c-gold) / <alpha-value>)", light: "color-mix(in srgb, rgb(var(--c-gold)) 82%, white)" },
+        ivory: "#FFFAEF", // fields and cards, instead of pure white
+        ink: "#04222C", // text on gold
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

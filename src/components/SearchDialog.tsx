@@ -53,7 +53,7 @@ const SearchDialog = ({ className, children }: { className?: string; children?: 
       <DialogTrigger aria-label="Search" className={className}>{children ?? <Search size={20} />}</DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
-        className="top-4 z-[90] max-h-[80svh] w-[calc(100%-2rem)] translate-y-0 grid-rows-[auto_auto_1fr] overflow-hidden rounded-2xl bg-white text-navy sm:top-20"
+        className="top-4 z-[90] max-h-[80svh] w-[calc(100%-2rem)] translate-y-0 grid-rows-[auto_auto_1fr] overflow-hidden rounded-2xl bg-ivory text-navy sm:top-20"
       >
         <DialogTitle>Search Adventra</DialogTitle>
         <input

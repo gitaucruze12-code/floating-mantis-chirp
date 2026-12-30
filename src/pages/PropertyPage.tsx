@@ -51,7 +51,7 @@ const PropertyDetail = ({ id }: { id: string }) => {
       <SitePage>
         <div className="py-20 text-center">
           <h1 className="font-display text-5xl">This home isn’t listed</h1>
-          <Link to={PAGE} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-navy px-7 font-bold text-white">See all homes</Link>
+          <Link to={PAGE} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink">See all homes</Link>
         </div>
       </SitePage>
     );
@@ -73,9 +73,9 @@ const PropertyDetail = ({ id }: { id: string }) => {
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
           <div>
             <p className="flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
-              <span className="flex items-center gap-2"><BedDouble size={20} className="text-[#8A6118]" />{rooms(property.bedrooms)}</span>
-              <span className="flex items-center gap-2"><Users size={20} className="text-[#8A6118]" />Up to {property.guests} guests</span>
-              <span className="flex items-center gap-2"><MapPin size={20} className="text-[#8A6118]" />{property.area}</span>
+              <span className="flex items-center gap-2"><BedDouble size={20} className="text-[#7A5410]" />{rooms(property.bedrooms)}</span>
+              <span className="flex items-center gap-2"><Users size={20} className="text-[#7A5410]" />Up to {property.guests} guests</span>
+              <span className="flex items-center gap-2"><MapPin size={20} className="text-[#7A5410]" />{property.area}</span>
             </p>
             <p className="mt-5 text-xl leading-relaxed">{property.description}</p>
             <h2 className="font-display mt-9 text-3xl">What it offers</h2>
@@ -84,7 +84,7 @@ const PropertyDetail = ({ id }: { id: string }) => {
           <aside className="h-max space-y-4 rounded-2xl bg-navy p-6 text-white sm:p-8">
             <p className="text-white/90">{property.purpose === 'Rent' ? 'To rent' : 'For sale'}</p>
             <p className="font-display text-3xl">{property.price}</p>
-            <a href="#enquire" className="flex min-h-12 items-center justify-center rounded-full bg-gold font-bold text-[#06303E]">Ask about this home</a>
+            <a href="#enquire" className="flex min-h-12 items-center justify-center rounded-full bg-gold font-bold text-ink">Ask about this home</a>
             <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(path)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/50 font-bold"><Heart size={19} className={isSaved ? 'fill-current' : ''} />{isSaved ? 'Saved' : 'Save'}</button>
           </aside>
         </div>
@@ -97,7 +97,7 @@ const PropertyDetail = ({ id }: { id: string }) => {
 const purposes: ReadonlyArray<{ value: 'All' | PropertyPurpose; label: string }> = [
   { value: 'All', label: 'All' }, { value: 'Rent', label: 'To rent' }, { value: 'Sale', label: 'For sale' },
 ];
-const selectClass = 'min-h-11 rounded-full border border-navy/30 bg-white px-4 font-semibold';
+const selectClass = 'min-h-11 rounded-full border border-navy/30 bg-ivory px-4 font-semibold';
 
 const PropertyPage = () => {
   const { id } = useParams<{ id?: string }>();

@@ -26,9 +26,9 @@ const PhotosField = ({ field, value, onChange }: { field: FieldSpec; value: unkn
             <img src={show(photo)} alt={`Photo ${index + 1}`} className="aspect-[4/3] w-full rounded-xl object-cover" />
             {many && (
               <div className="absolute inset-x-2 top-2 flex gap-1">
-                {index > 0 && <button type="button" aria-label={`Move photo ${index + 1} earlier`} title="Move earlier" onClick={() => save(photos.map((item, at) => (at === index - 1 ? photo : at === index ? photos[index - 1] : item)))} className="grid h-11 w-11 place-items-center rounded-full bg-white text-navy shadow"><ArrowLeft size={18} /></button>}
-                {index < photos.length - 1 && <button type="button" aria-label={`Move photo ${index + 1} later`} title="Move later" onClick={() => save(photos.map((item, at) => (at === index + 1 ? photo : at === index ? photos[index + 1] : item)))} className="grid h-11 w-11 place-items-center rounded-full bg-white text-navy shadow"><ArrowRight size={18} /></button>}
-                <button type="button" aria-label={`Remove photo ${index + 1}`} title="Remove" onClick={() => save(photos.filter((_, at) => at !== index))} className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-white text-navy shadow"><X size={18} /></button>
+                {index > 0 && <button type="button" aria-label={`Move photo ${index + 1} earlier`} title="Move earlier" onClick={() => save(photos.map((item, at) => (at === index - 1 ? photo : at === index ? photos[index - 1] : item)))} className="grid h-11 w-11 place-items-center rounded-full bg-ivory text-navy shadow"><ArrowLeft size={18} /></button>}
+                {index < photos.length - 1 && <button type="button" aria-label={`Move photo ${index + 1} later`} title="Move later" onClick={() => save(photos.map((item, at) => (at === index + 1 ? photo : at === index ? photos[index + 1] : item)))} className="grid h-11 w-11 place-items-center rounded-full bg-ivory text-navy shadow"><ArrowRight size={18} /></button>}
+                <button type="button" aria-label={`Remove photo ${index + 1}`} title="Remove" onClick={() => save(photos.filter((_, at) => at !== index))} className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-ivory text-navy shadow"><X size={18} /></button>
               </div>
             )}
           </div>
@@ -53,7 +53,7 @@ const FieldInput = ({ field, value, onChange }: { field: FieldSpec; value: unkno
         <div className="flex flex-wrap gap-2">
           {field.options!.map(choice).map(([option, label]) => {
             const on = picked.includes(option);
-            return <button key={option} type="button" aria-pressed={on} onClick={() => onChange(on ? picked.filter((item) => item !== option) : [...picked, option])} className={`min-h-11 rounded-full border px-5 font-semibold ${on ? 'border-navy bg-navy text-white' : 'border-navy/30 bg-white hover:border-navy'}`}>{label}</button>;
+            return <button key={option} type="button" aria-pressed={on} onClick={() => onChange(on ? picked.filter((item) => item !== option) : [...picked, option])} className={`min-h-11 rounded-full border px-5 font-semibold ${on ? 'border-navy bg-navy text-white' : 'border-navy/30 bg-ivory hover:border-navy'}`}>{label}</button>;
           })}
         </div>
       </fieldset>

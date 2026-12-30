@@ -41,7 +41,7 @@ const BlogPage = () => (
           <img src={person.image} alt={person.name} loading="lazy" className={`aspect-[4/3] w-full rounded-2xl object-cover md:aspect-square ${index % 2 ? 'md:order-2' : ''}`} />
           <div>
             <h3 className="font-display text-4xl">{person.name}</h3>
-            <p className="font-semibold text-[#8A6118]">{person.role}</p>
+            <p className="font-semibold text-[#7A5410]">{person.role}</p>
             <p className="mt-4 text-lg leading-relaxed text-[#33505B]">{person.bio}</p>
             <blockquote className="font-display mt-6 text-balance text-2xl leading-snug sm:text-3xl">“{person.quote}”</blockquote>
           </div>

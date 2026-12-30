@@ -52,7 +52,7 @@ const RestaurantPage = ({ slug }: { slug: string }) => {
       <SitePage>
         <div className="py-20 text-center">
           <h1 className="font-display text-5xl">We don’t know that table</h1>
-          <Link to={PAGE} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-navy px-7 font-bold text-white">See all restaurants</Link>
+          <Link to={PAGE} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink">See all restaurants</Link>
         </div>
       </SitePage>
     );
@@ -68,13 +68,13 @@ const RestaurantPage = ({ slug }: { slug: string }) => {
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-12">
           <img src={venue.image} alt="" className="h-[300px] w-full rounded-2xl object-cover sm:h-[440px] lg:h-[520px]" />
           <div>
-            <p className="font-semibold text-[#8A6118]">{venue.filters.join(' · ')}</p>
+            <p className="font-semibold text-[#7A5410]">{venue.filters.join(' · ')}</p>
             <h1 className="font-display mt-1 text-balance text-[42px] leading-[1.05] sm:text-6xl">{venue.name}</h1>
             <p className="mt-4 text-xl leading-relaxed">{venue.description}</p>
             <p className="mt-5 text-lg"><strong>Known for:</strong> {venue.knownFor}</p>
-            <p className="mt-2 flex items-start gap-2 text-lg"><Clock size={20} className="mt-1 shrink-0 text-[#8A6118]" />{venue.hours}</p>
+            <p className="mt-2 flex items-start gap-2 text-lg"><Clock size={20} className="mt-1 shrink-0 text-[#7A5410]" />{venue.hours}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} Watamu`)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-7 font-bold text-[#06303E]"><MapPin size={19} /> Find on the map</a>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} Watamu`)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-7 font-bold text-ink"><MapPin size={19} /> Find on the map</a>
               <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(path)} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-navy/40 px-7 font-bold"><Heart size={19} className={isSaved ? 'fill-[#B8452B] text-[#B8452B]' : ''} />{isSaved ? 'Saved' : 'Save'}</button>
             </div>
             {!isUploaded(venue.image) && <p className="mt-4 text-sm text-[#4F6670]">The photo shows the style of food, not this restaurant.</p>}
@@ -105,7 +105,7 @@ const TastyPage = () => {
   return (
     <SitePage>
       <PageHero title="What are you hungry for?" text="Fish off the boat, coconut and spice, wood-fired pizza and proper gelato." image={tastyImage} imageAlt="Friends laughing around a dinner table">
-        <label className="flex h-14 max-w-xl items-center gap-3 rounded-full bg-white px-5 text-navy">
+        <label className="flex h-14 max-w-xl items-center gap-3 rounded-full bg-ivory px-5 text-navy">
           <Search size={20} className="shrink-0" />
           <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search restaurants and dishes" placeholder="Try pilau, crab or pizza" className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[#4F6670]" />
         </label>

@@ -6,11 +6,11 @@
 
 @layer base {
   :root {
-    --c-page: 251 244 230;
-    --c-panel: 243 233 211;
-    --c-sand: 235 221 189;
+    --c-page: 247 236 213;
+    --c-panel: 239 224 192;
+    --c-sand: 230 210 166;
     --c-navy: 7 59 76;
-    --c-gold: 226 168 59;
+    --c-gold: 184 130 7;
     --font-heading: Marcellus, Georgia, serif;
     --font-body: "Source Sans 3", sans-serif;
     --ocean: rgb(var(--c-navy));

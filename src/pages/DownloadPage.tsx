@@ -21,7 +21,7 @@ const DownloadPage = () => (
           </li>
         ))}
       </ul>
-      <Link to="/advertise" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-navy px-7 font-bold text-white">List your business</Link>
+      <Link to="/advertise" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink">List your business</Link>
     </section>
   </SitePage>
 );

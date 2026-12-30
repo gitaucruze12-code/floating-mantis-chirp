@@ -22,7 +22,7 @@ const DirectoryPage = () => (
           <h2 className="font-display text-4xl">In an emergency</h2>
           <p className="mt-2 text-lg">Kenya’s emergency lines for police, fire and ambulance.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            {['999', '112'].map((number) => <a key={number} href={`tel:${number}`} className="inline-flex min-h-14 items-center gap-3 rounded-full bg-white px-8 text-2xl font-bold text-[#8A2F20]"><Phone size={22} /> Call {number}</a>)}
+            {['999', '112'].map((number) => <a key={number} href={`tel:${number}`} className="inline-flex min-h-14 items-center gap-3 rounded-full bg-ivory px-8 text-2xl font-bold text-[#8A2F20]"><Phone size={22} /> Call {number}</a>)}
           </div>
         </div>
         <a href="https://www.google.com/search?q=Watamu+Kenya+tide+times+today" target="_blank" rel="noreferrer" className="group flex flex-col rounded-2xl bg-navy p-6 text-white sm:p-8">
@@ -37,13 +37,13 @@ const DirectoryPage = () => (
       <SectionHeading title="Find it nearby" text="Opens in Google Maps" />
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {nearby.map(([label, query]) => (
-          <li key={label}><a href={mapLink(query)} target="_blank" rel="noreferrer" className="flex min-h-16 items-center gap-3 rounded-xl bg-panel px-5 text-lg font-semibold hover:bg-sand"><MapPin size={20} className="text-[#8A6118]" /> {label}</a></li>
+          <li key={label}><a href={mapLink(query)} target="_blank" rel="noreferrer" className="flex min-h-16 items-center gap-3 rounded-xl bg-panel px-5 text-lg font-semibold hover:bg-sand"><MapPin size={20} className="text-[#7A5410]" /> {label}</a></li>
         ))}
       </ul>
     </section>
     <section>
       <SectionHeading title="Need a plumber, a ride or a repair?" text="Local services are listed in Shop Local." >
-        <Link to="/category/shops/services" className="inline-flex min-h-12 items-center rounded-full bg-navy px-7 font-bold text-white">See services</Link>
+        <Link to="/category/shops/services" className="inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink">See services</Link>
       </SectionHeading>
     </section>
   </SitePage>

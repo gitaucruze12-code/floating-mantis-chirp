@@ -64,7 +64,7 @@ html #adv-shop-local .shop-empty svg { display: block; margin-inline: auto; }
 }
 
 /* Shop Local in the same colours and type as the rest of the site. */
-html #adv-shop-local { --shop-bg: rgb(var(--c-page)); --shop-ink: rgb(var(--c-navy)); --shop-muted: #4F6670; --shop-coral: #8A6118; --shop-teal: rgb(var(--c-navy)); --shop-border: #E4DCCB; font-family: inherit; }
+html #adv-shop-local { --shop-bg: rgb(var(--c-page)); --shop-ink: rgb(var(--c-navy)); --shop-muted: #4F6670; --shop-coral: #7A5410; --shop-teal: rgb(var(--c-navy)); --shop-border: #E4DCCB; font-family: inherit; }
 html #adv-shop-local h1, html #adv-shop-local h2 { font-family: var(--font-heading); font-weight: 400; line-height: 1.1; }
 html #adv-shop-local .shop-eyebrow { display: none; }
 html #adv-shop-local .shop-hero { max-width: 1152px; min-height: 440px; margin: 24px auto 0; padding: 40px clamp(20px, 5vw, 48px); align-items: flex-end; position: relative; isolation: isolate; overflow: hidden; border-radius: 16px; background: none; }
@@ -83,3 +83,5 @@ html #adv-shop-local .shop-tabs button.active { color: rgb(var(--c-navy)); }
 /* Smaller pages (profile, terms, partner pages) share the heading style. */
 .site-plain h1 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0; text-transform: none; }
 .site-plain h1.summer-gradient { color: rgb(var(--c-navy)); }
+
+html #adv-shop-local .shop-search button { background: rgb(var(--c-gold)); color: #04222C; }

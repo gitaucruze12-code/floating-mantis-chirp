@@ -4,6 +4,7 @@ import { ArrowRight, User } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { isPreview } from '@/cms/content';
 import { editableText } from '@/cms/editable';
+import AccountMenu from '@/components/site/AccountMenu';
 import BrandLogo from '@/components/BrandLogo';
 import { siteConfig } from '@/config/site';
 import { getPageTagline } from '@/lib/pageTagline';
@@ -130,13 +131,13 @@ const LandingPage = () => {
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <SearchDialog className="grid h-11 w-11 place-items-center rounded-full border border-white/0 transition hover:border-white/40" />
-            <Link to="/auth" aria-label="Partner account" className="grid h-11 w-11 place-items-center rounded-full border border-white/0 transition hover:border-white/40"><User size={20} /></Link>
+            <AccountMenu><Link to="/auth" aria-label="Sign in" className="grid h-11 w-11 place-items-center rounded-full border border-white/0 transition hover:border-white/40"><User size={20} /></Link></AccountMenu>
           </div>
         </div>
       </header>
 
       <section className="landing-intro absolute left-5 right-5 top-[100px] z-20 max-w-[440px] origin-bottom-left md:bottom-[430px] md:left-10 md:right-auto md:top-auto md:scale-[1.35] lg:bottom-auto lg:left-[72px] lg:top-[282px] lg:scale-100">
-        <div className="mb-5 h-1 w-7 bg-white" />
+        <div className="mb-5 h-1 w-7 bg-ivory" />
         <p className="mb-2 text-[24px] leading-none">{current.area}</p>
         <div className="flex h-[124px] items-end">
         <AnimatePresence mode="wait">
@@ -200,7 +201,7 @@ const LandingPage = () => {
                 <img src={category.image} alt={`Explore ${category.name} in Watamu`} draggable={false} className="h-full w-full select-none object-cover transition duration-700 group-hover:scale-105" loading="eager" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5">
-                  <div className="mb-3 h-[3px] w-5 bg-[#E2A83B]" />
+                  <div className="mb-3 h-[3px] w-5 bg-[#B88207]" />
                   <p className="text-[12px] text-white/85">{category.area}</p>
                   <h2 className={`mt-1 uppercase ${titles[category.id].card}`}>
                     {titles[category.id].lines.map((line) => <CardLine key={line.words} line={line} />)}

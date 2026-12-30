@@ -1,29 +1,28 @@
 import React from 'react';
-import SitePage from '@/components/site/SitePage';
+import { Link } from 'react-router-dom';
+import { Avatar } from '@/components/site/AccountMenu';
+import AccountPage, { goldButton } from '@/components/site/AccountPage';
+import { useSavedPlaces } from '@/hooks/useSavedPlaces';
 
-const staff = [
-  { name: 'Amina Hassan', role: 'Guest Relations', team: 'Guest Experience' },
-  { name: 'Daniel Mwangi', role: 'Operations Lead', team: 'Logistics' },
-  { name: 'Sofia Otieno', role: 'Events & Tours', team: 'Local Adventures' },
-  { name: 'James Kariuki', role: 'Safety Supervisor', team: 'Beach Services' },
-];
-
-const ProfilePage = () => (
-  <SitePage>
-    <section className="pt-6 sm:pt-10">
-      <h1 className="font-display text-[42px] leading-none sm:text-6xl">Your team</h1>
-      <p className="mt-3 text-lg text-[#4F6670]">An example of how a partner’s staff list will look.</p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-        {staff.map((member) => (
-          <li key={member.name} className="rounded-2xl bg-panel p-6">
-            <h2 className="text-xl font-bold">{member.name}</h2>
-            <p className="text-lg">{member.role}</p>
-            <p className="font-semibold text-[#8A6118]">{member.team}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </SitePage>
-);
+const ProfilePage = () => {
+  const { saved } = useSavedPlaces();
+  return (
+    <AccountPage title="Profile">
+      {(visitor) => (
+        <section className="flex flex-wrap items-center gap-6 rounded-2xl bg-panel p-6 sm:p-10">
+          <Avatar visitor={visitor} className="h-28 w-28 text-5xl" />
+          <div className="min-w-0 flex-1 basis-56">
+            <h2 className="font-display break-words text-4xl">{visitor.name}</h2>
+            <p className="mt-1 text-lg">{`${saved.length} saved ${saved.length === 1 ? 'place' : 'places'}`}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/account" className={goldButton}>Edit your details</Link>
+              <Link to="/dashboard" className="inline-flex min-h-12 items-center rounded-full border border-navy/40 px-7 font-bold hover:border-navy">See your saves</Link>
+            </div>
+          </div>
+        </section>
+      )}
+    </AccountPage>
+  );
+};
 
 export default ProfilePage;

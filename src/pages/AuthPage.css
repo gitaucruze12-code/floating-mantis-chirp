@@ -21,7 +21,7 @@
 #adv-auth input::placeholder,#adv-auth textarea::placeholder{color:rgba(255,255,255,.48)}
 #adv-auth select option{color:rgb(var(--c-navy))}
 #adv-auth .adv-auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#adv-auth .adv-auth-primary{min-height:52px;border:0;border-radius:14px;background:var(--gold);color:rgb(var(--c-navy));font-weight:800;cursor:pointer}
+#adv-auth .adv-auth-primary{min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#04222C;font-weight:800;cursor:pointer}
 #adv-auth .adv-auth-secondary{display:flex;min-height:48px;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer}
 #adv-auth .adv-auth-status{margin:10px 0 0!important;padding:10px 12px;border-radius:12px;background:rgba(226,168,59,.16);color:#FFE7A6!important;font-size:.82rem!important;text-align:center}
 #adv-auth .adv-auth-legal{font-size:.72rem!important;line-height:1.5;color:rgba(255,255,255,.62)!important}

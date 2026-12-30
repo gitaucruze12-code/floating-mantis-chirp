@@ -38,7 +38,7 @@ const LookEditor = () => {
         <section className="space-y-4">
           <h2 className="font-display text-3xl">Colours</h2>
           {colourSettings.map((item) => <ColourInput key={item.key} label={item.label} help={item.help} value={theme[item.key]} standard={item.standard} onChange={(value) => set(item.key, value)} />)}
-          {hardToRead && <p role="status" className="rounded-lg bg-white p-3 font-semibold text-[#A33D2C]">The main colour is hard to read on one of these backgrounds. Make the backgrounds lighter or the main colour darker.</p>}
+          {hardToRead && <p role="status" className="rounded-lg bg-ivory p-3 font-semibold text-[#A33D2C]">The main colour is hard to read on one of these backgrounds. Make the backgrounds lighter or the main colour darker.</p>}
         </section>
       </div>
       <div className="h-[70vh] lg:h-auto lg:min-h-0"><SitePreview page="/home" device="computer" frameRef={frame} /></div>

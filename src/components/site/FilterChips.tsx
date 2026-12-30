@@ -15,7 +15,7 @@ const FilterChips = <T extends string>({ label, options, value, onChange }: Filt
         type="button"
         aria-pressed={option.value === value}
         onClick={() => onChange(option.value)}
-        className={`min-h-11 shrink-0 rounded-full border px-5 font-semibold ${option.value === value ? 'border-navy bg-navy text-white' : 'border-navy/30 bg-white hover:border-navy'}`}
+        className={`min-h-11 shrink-0 rounded-full border px-5 font-semibold ${option.value === value ? 'border-navy bg-navy text-white' : 'border-navy/30 bg-ivory hover:border-navy'}`}
       >
         {option.label}
       </button>

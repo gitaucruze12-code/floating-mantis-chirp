@@ -6,7 +6,7 @@ interface ScrollRowProps {
   children: React.ReactNode;
 }
 
-const arrowClass = 'absolute top-[calc(50%-4rem)] z-10 hidden h-11 w-11 place-items-center rounded-full border border-navy/30 bg-white text-navy shadow-md hover:bg-panel lg:grid';
+const arrowClass = 'absolute top-[calc(50%-4rem)] z-10 hidden h-11 w-11 place-items-center rounded-full border border-navy/30 bg-ivory text-navy shadow-md hover:bg-panel lg:grid';
 
 // A row of cards: swipe on phones, arrows on larger screens.
 const ScrollRow = ({ label, children }: ScrollRowProps) => {

@@ -25,7 +25,7 @@ const UserDashboard = () => {
         <h1 className="font-display text-[42px] leading-none sm:text-6xl">Your saved places</h1>
         <p className="mb-8 mt-3 text-lg text-[#4F6670]">Tap a heart anywhere on Adventra to keep it here. Your list stays on this device.</p>
         <ListingGrid listings={listings} savedPlaces={savedPlaces} empty="Nothing saved yet." />
-        {!listings.length && <div className="mt-6 text-center"><Link to="/home" className="inline-flex min-h-12 items-center rounded-full bg-navy px-7 font-bold text-white">Find places to save</Link></div>}
+        {!listings.length && <div className="mt-6 text-center"><Link to="/home" className="inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink">Find places to save</Link></div>}
       </div>
     </SitePage>
   );
