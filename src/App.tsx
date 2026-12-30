@@ -18,6 +18,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import BottomNav from "./components/BottomNav";
 import PrimaryNavigation from "./components/PrimaryNavigation";
 import { usePageTransition } from "./hooks/usePageTransition";
+import { useBackToLanding } from "./hooks/useBackToLanding";
 import SiteLayout from "./components/SiteLayout";
 import Index from "./pages/Index";
 import CategoryPage from "./pages/CategoryPage";
@@ -43,7 +44,9 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
 const queryClient = new QueryClient();
 
-const Pages = () => (
+const Pages = () => {
+  useBackToLanding();
+  return (
     <Routes location={usePageTransition()}>
       <Route path="/auth" element={<Auth />} />
       <Route path="/" element={<LandingPage />} />
@@ -84,7 +87,8 @@ const Pages = () => (
         <Route path="/category/:id" element={<CategoryPage />} />
       </Route>
     </Routes>
-);
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

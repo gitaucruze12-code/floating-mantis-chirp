@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { sendEnquiry } from '@/services/enquiries';
 import { useVisitor } from '@/hooks/useVisitor';
 import Footer from '@/components/Footer';
 import authBackground from "@/assets/images/coastal-effects/coastal-resort.png";
@@ -29,9 +30,10 @@ const Auth = () => {
     navigate('/home');
   };
 
-  const handleCollaboratorSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleCollaboratorSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const element = event.currentTarget;
+    const form = new FormData(element);
     const required = ['businessName', 'managerName', 'phone', 'email', 'category', 'location'];
     const missing = required.find((field) => !String(form.get(field) || '').trim());
     if (missing) {
@@ -39,28 +41,10 @@ const Auth = () => {
       return;
     }
 
-    const application = {
-      id: `${Date.now()}`,
-      businessName: String(form.get('businessName')),
-      managerName: String(form.get('managerName')),
-      phone: String(form.get('phone')),
-      email: String(form.get('email')),
-      category: String(form.get('category')),
-      location: String(form.get('location')),
-      registrationNumber: String(form.get('registrationNumber') || ''),
-      description: String(form.get('description') || ''),
-      status: 'Pending verification',
-      submittedAt: new Date().toISOString(),
-    };
-
-    try {
-      const existing = JSON.parse(localStorage.getItem('adventraPartnerApplications') || '[]');
-      localStorage.setItem('adventraPartnerApplications', JSON.stringify([application, ...existing]));
-      setAuthMessage('Submitted successfully. Your listing is pending Adventra verification.');
-      event.currentTarget.reset();
-    } catch {
-      setAuthMessage('Submission saved locally but could not be opened by the admin panel.');
-    }
+    form.delete('consent');
+    const result = await sendEnquiry('Partner request', form);
+    setAuthMessage(result.message);
+    if (result.sent) element.reset();
   };
 
   const handleGoogle = () => {

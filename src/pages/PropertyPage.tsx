@@ -6,7 +6,9 @@ import EnquiryForm, { Field, SelectField } from '@/components/site/EnquiryForm';
 import FilterChips from '@/components/site/FilterChips';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
+import LandShowcase from '@/components/site/LandShowcase';
 import PageHero from '@/components/site/PageHero';
+import Reviews from '@/components/site/Reviews';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
 import { getPropertyListing, propertyListings, type PropertyListing, type PropertyPurpose } from '@/data/propertyData';
@@ -27,16 +29,9 @@ const toListing = (item: PropertyListing): Listing => ({
   path: `${PAGE}/${item.id}`,
 });
 
-const buyingSteps = [
-  ['Search the title', 'Do an official title search before you pay anything.'],
-  ['Check the boundaries', 'Have a licensed surveyor confirm the plot on the ground.'],
-  ['Confirm the use', 'Ask the authorities what you’re allowed to build.'],
-  ['Use your own advocate', 'Never share a lawyer with the seller.'],
-];
-
-const enquiry = (property?: string) => (
+const enquiry = (property?: string, request?: string, onRequest?: (value: string) => void) => (
   <EnquiryForm title={property ? `Ask about ${property}` : 'Tell us what you need'} text={property ? 'Check dates, price or book a viewing.' : 'Book a viewing, find a villa or list a home of your own.'} action="Send enquiry" detailsLabel="Anything else?">
-    <SelectField label="I want to" options={property ? ['Ask about dates', 'Book a viewing'] : ['Rent a home', 'Buy a home', 'Buy land', 'List my home or land']} />
+    <SelectField label="I want to" options={property ? ['Ask about dates', 'Book a viewing'] : ['Rent a home', 'Buy a home', 'Buy land', 'Sell my land', 'Ask about land', 'List my home']} {...(onRequest && { value: request, onChange: (event: React.ChangeEvent<HTMLSelectElement>) => onRequest(event.target.value) })} />
     <Field label="Your name" name="name" required autoComplete="name" />
     <Field label="Phone or WhatsApp" name="phone" type="tel" required autoComplete="tel" />
     <Field label="Dates" name="dates" placeholder="For example, 10 to 17 August" />
@@ -90,6 +85,7 @@ const PropertyDetail = ({ id }: { id: string }) => {
           </aside>
         </div>
       </article>
+      <Reviews places={[{ subject: path, place: property.name }]} />
       {enquiry(property.name)}
     </SitePage>
   );
@@ -115,6 +111,7 @@ const PropertyPage = () => {
   const [type, setType] = useState('Any');
   const [bedrooms, setBedrooms] = useState(0);
   const [pool, setPool] = useState(false);
+  const [request, setRequest] = useState('Rent a home');
   const [seaView, setSeaView] = useState(false);
 
   if (id) return <PropertyDetail key={id} id={id} />;
@@ -141,15 +138,11 @@ const PropertyPage = () => {
         </div>
         <ListingGrid listings={listings} empty="No home matches all of that yet." onClear={clear} />
       </section>
-      <section className="rounded-2xl bg-navy p-6 text-white sm:p-10">
-        <h2 className="font-display text-4xl">Buying land? Go slowly.</h2>
-        <p className="mt-2 max-w-2xl text-lg text-white/90">We have no plots listed yet. Whoever you buy from, take these four steps, in this order.</p>
-        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {buyingSteps.map(([title, text], index) => <li key={title} className="border-t-2 border-gold pt-4"><h3 className="text-xl font-bold">{index + 1}. {title}</h3><p className="mt-1 leading-snug text-white/90">{text}</p></li>)}
-        </ol>
-        <p className="mt-8 max-w-3xl text-white/90">Not a Kenyan citizen? You can hold land on a lease of up to 99 years, but not freehold. Ask an advocate about the current law.</p>
+      <section>
+        <SectionHeading title="LANDS" text="Sell your plot or find the right one" />
+        <LandShowcase onAsk={setRequest} />
       </section>
-      {enquiry()}
+      {enquiry(undefined, request, setRequest)}
     </SitePage>
   );
 };

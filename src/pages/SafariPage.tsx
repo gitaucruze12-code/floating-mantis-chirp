@@ -6,6 +6,7 @@ import FilterChips from '@/components/site/FilterChips';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
 import PhotoSlideshow from '@/components/site/PhotoSlideshow';
+import Reviews from '@/components/site/Reviews';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
 import { type PhotoName, photoUrl } from '@/data/photos';
@@ -117,6 +118,8 @@ const DestinationPage = ({ slug }: { slug: string }) => {
           </aside>
         </div>
       </article>
+
+      <Reviews places={[{ subject: path, place: item.name }]} />
 
       <section>
         <SectionHeading title="You might also like" />

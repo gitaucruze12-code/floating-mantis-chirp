@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Search, ShoppingBag, Store, Heart, Minus, Plus, Trash2, MapPin, UserRound, Package, Wrench } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import PhotoSlideshow from '@/components/site/PhotoSlideshow';
+import Reviews from '@/components/site/Reviews';
 import shopImage from '@/assets/images/home/shop-large.jpg';
 import basketsImage from '@/assets/images/shop-local/baskets.jpg';
 import collarImage from '@/assets/images/shop-local/collar.jpg';
@@ -180,6 +181,7 @@ const ShopLocalPage = () => {
           <div className="shop-detail-image"><img src={listing.image} alt={listing.name} /><span>DEMO LISTING</span></div>
           <div className="shop-detail-info"><p className="shop-eyebrow">{listing.category}</p><h1>{listing.name}</h1><p className="shop-detail-seller"><Store size={16} /> {listing.seller}</p><p><MapPin size={16} /> {listing.location}</p><p className="shop-detail-description">{listing.description}</p>{listing.price ? <strong className="shop-detail-price">KES {listing.price}</strong> : <strong className="shop-detail-price">{listing.priceLabel}</strong>}<div className="shop-detail-actions">{listing.kind === 'product' ? <><button type="button" onClick={() => addToCart(listing)}><ShoppingBag size={18} /> Add to cart</button><button type="button" className="shop-wishlist" aria-label="Add to wishlist" onClick={() => toggleWishlist(listing.id)}><Heart size={18} fill={wishlist.includes(listing.id) ? 'currentColor' : 'none'} /></button></> : <button type="button" onClick={() => alert('Preview only: no real enquiry has been sent.')}>{listing.category === 'Transport' ? 'Request a ride' : listing.priceLabel === 'Request a quote' ? 'Request a quote' : listing.category === 'Logistics' ? 'Request delivery' : 'Contact provider'}</button>}</div></div>
         </section>
+        <Reviews className="px-[6vw] pb-16" places={[{ subject: `/category/shops/detail/${listing.id}`, place: listing.name }]} />
         <Footer />
       </main>
     );

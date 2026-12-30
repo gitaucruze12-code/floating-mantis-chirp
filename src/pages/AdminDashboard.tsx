@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, Inbox, LayoutList, Loader2, LogOut, Palette, PanelsTopLeft, Undo2 } from 'lucide-react';
+import { Database, ExternalLink, Inbox, LayoutList, Loader2, LogOut, Palette, PanelsTopLeft, Star, Undo2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { type Draft, normaliseContent, type SiteContent } from '@/cms/content';
 import { readDraft, saveDraft } from '@/cms/draftStore';
@@ -9,10 +9,12 @@ import { preparePicture } from '@/cms/pictures';
 import { colourSettings } from '@/cms/theme';
 import BrandLogo from '@/components/BrandLogo';
 import { inputClass, primaryButton, quietButton } from '@/components/admin/controls';
+import DatabaseView from '@/components/admin/DatabaseView';
 import ListingsEditor from '@/components/admin/ListingsEditor';
 import LookEditor from '@/components/admin/LookEditor';
 import PageEditor from '@/components/admin/PageEditor';
 import RequestsList from '@/components/admin/RequestsList';
+import ReviewsList from '@/components/admin/ReviewsList';
 import { AdminContext } from '@/components/admin/useAdmin';
 import { siteConfig } from '@/config/site';
 
@@ -32,7 +34,9 @@ const tabs = [
   { id: 'pages', label: 'Pages', icon: PanelsTopLeft, view: PageEditor },
   { id: 'listings', label: 'Listings', icon: LayoutList, view: ListingsEditor },
   { id: 'look', label: 'Look', icon: Palette, view: LookEditor },
+  { id: 'reviews', label: 'Reviews', icon: Star, view: ReviewsList },
   { id: 'requests', label: 'Requests', icon: Inbox, view: RequestsList },
+  { id: 'database', label: 'Database', icon: Database, view: DatabaseView },
 ];
 
 const SignIn = ({ onSignedIn }: { onSignedIn: (key: string) => void }) => {

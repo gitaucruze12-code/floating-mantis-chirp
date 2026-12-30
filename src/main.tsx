@@ -1,12 +1,14 @@
 import { createRoot } from "react-dom/client";
 import { getContent, isPreview, loadContent } from "@/cms/content";
 import { applyTheme } from "@/cms/theme";
+import { putLandingBeforeHome } from "@/hooks/useBackToLanding";
 import "./globals.css";
 import "./responsive.css";
 
 const root = createRoot(document.getElementById("root")!);
 
 const start = async () => {
+  putLandingBeforeHome();
   await loadContent();
   applyTheme(getContent().theme);
   // Loaded second, so listing data already includes the admin's changes.

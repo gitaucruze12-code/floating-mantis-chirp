@@ -62,7 +62,7 @@ const ItemEditor = ({ item, page, onClose }: { item: PageItem; page: string; onC
         <section className="space-y-3">
           <h2 className="font-display text-2xl">Picture</h2>
           <img src={show(replacement ?? item.shown ?? '')} alt="" className="max-h-56 w-full rounded-xl bg-navy/80 object-contain" />
-          <PictureButton label="Replace picture" onAdd={([path]) => set('images', item.image!, path)} />
+          <PictureButton label="Replace with a picture or GIF" onAdd={([path]) => set('images', item.image!, path)} />
           {item.alt && (
             <label className="block font-semibold">Description for blind visitors and Google
               <input className={`${inputClass} mt-1`} value={get(content.text, item.alt) ?? item.alt} onChange={(event) => set('text', item.alt!, event.target.value)} />

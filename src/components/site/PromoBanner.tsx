@@ -13,6 +13,7 @@ interface PromoBannerProps {
   tone?: 'navy' | 'sand';
 }
 
+// A link to a spot on the same page adds no step to the history, so going back still leaves the page.
 const PromoBanner = ({ title, text, action, to, image, imageAlt, moreImages, tone = 'navy' }: PromoBannerProps) => {
   const navy = tone === 'navy';
   const buttonClass = 'mt-6 inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink hover:bg-gold-light';
@@ -26,7 +27,7 @@ const PromoBanner = ({ title, text, action, to, image, imageAlt, moreImages, ton
         <h2 className="font-display text-4xl leading-[1.05] lg:text-5xl">{title}</h2>
         <p className={`mt-3 max-w-md text-lg leading-snug ${navy ? 'text-white/90' : 'text-[#33505B]'}`}>{text}</p>
         {to.startsWith('#')
-          ? <a href={to} className={buttonClass}>{action}</a>
+          ? <a href={to} onClick={(event) => { event.preventDefault(); document.querySelector(to)?.scrollIntoView({ behavior: 'smooth' }); }} className={buttonClass}>{action}</a>
           : <Link to={to} className={buttonClass}>{action}</Link>}
       </div>
     </section>

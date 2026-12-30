@@ -1,5 +1,4 @@
 import { defineConfig } from "vite";
-import dyadComponentTagger from "@dyad-sh/react-vite-component-tagger";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
@@ -9,7 +8,7 @@ export default defineConfig(() => ({
     port: 8080,
   },
   // Builds elements with src/cms/jsx-runtime.ts, so the admin can change any text or picture.
-  plugins: [dyadComponentTagger(), react({ jsxImportSource: "@/cms" })],
+  plugins: [react({ jsxImportSource: "@/cms" })],
   build: {
     rollupOptions: {
       output: {

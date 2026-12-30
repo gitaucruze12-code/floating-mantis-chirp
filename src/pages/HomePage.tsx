@@ -6,6 +6,7 @@ import SearchDialog from '@/components/SearchDialog';
 import ListingCard, { type Listing } from '@/components/site/ListingCard';
 import PhotoTile from '@/components/site/PhotoTile';
 import PromoBanner from '@/components/site/PromoBanner';
+import Reviews from '@/components/site/Reviews';
 import ScrollRow from '@/components/site/ScrollRow';
 import SiteHeader from '@/components/site/SiteHeader';
 import { photoUrl, smallPhotoUrl } from '@/data/photos';
@@ -77,6 +78,11 @@ const watamuPhotos = [
   { image: photoUrl('reef-fish'), alt: 'A bright fish on the reef' },
   { image: tastyImage, alt: 'Friends laughing around a dinner table' },
   { image: photoUrl('marafa'), alt: 'Orange canyon walls at Marafa' },
+];
+
+const reviewPlaces = [
+  { subject: '/home', place: 'Watamu' },
+  ...allListings.map((listing) => ({ subject: listing.path, place: listing.title })),
 ];
 
 const people = [
@@ -180,6 +186,8 @@ const HomePage = () => {
             image={photoUrl('dance')}
             imageAlt="Laughing dancers in beads and printed wraps"
           />
+
+          <Reviews everyPlace title="What visitors say" places={reviewPlaces} />
 
           <section>
             <div className="mb-5 flex items-end justify-between gap-4">

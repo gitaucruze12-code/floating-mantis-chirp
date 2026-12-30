@@ -34,6 +34,9 @@ export interface SiteContent {
   styles: Record<string, TextStyle>;
   theme: Theme;
   listings: Partial<Record<SectionId, ListingChanges>>;
+  contact: { whatsapp?: string }; // digits only, with country code
+  // The online database. The key is the public one, so it is safe in this file.
+  database: { url?: string; key?: string };
 }
 
 export interface Draft {
@@ -44,7 +47,7 @@ export interface Draft {
 
 export const CONTENT_PATH = 'public/content/site.json';
 
-export const emptyContent = (): SiteContent => ({ version: 1, text: {}, images: {}, styles: {}, theme: {}, listings: {} });
+export const emptyContent = (): SiteContent => ({ version: 1, text: {}, images: {}, styles: {}, theme: {}, listings: {}, contact: {}, database: {} });
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -53,7 +56,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 export const normaliseContent = (value: unknown): SiteContent => {
   const content = emptyContent();
   if (!isObject(value)) return content;
-  for (const part of ['text', 'images', 'styles', 'theme', 'listings'] as const) {
+  for (const part of ['text', 'images', 'styles', 'theme', 'listings', 'contact', 'database'] as const) {
     if (isObject(value[part])) (content as unknown as Record<string, unknown>)[part] = value[part];
   }
   return content;

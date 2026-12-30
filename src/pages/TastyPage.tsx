@@ -5,6 +5,7 @@ import EnquiryForm, { Field } from '@/components/site/EnquiryForm';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
 import PageHero from '@/components/site/PageHero';
+import Reviews from '@/components/site/Reviews';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
 import tastyImage from '@/assets/images/home/tasty.jpg';
@@ -81,6 +82,7 @@ const RestaurantPage = ({ slug }: { slug: string }) => {
           </div>
         </div>
       </article>
+      <Reviews places={[{ subject: path, place: venue.name }]} />
       <section>
         <SectionHeading title="In the same mood" />
         <ListingGrid listings={similar.map(toListing)} empty="Nothing similar yet." />

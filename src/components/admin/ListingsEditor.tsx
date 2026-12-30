@@ -33,7 +33,7 @@ const PhotosField = ({ field, value, onChange }: { field: FieldSpec; value: unkn
             )}
           </div>
         ))}
-        <PictureButton label={many ? 'Add photos' : photos.length ? 'Replace photo' : 'Add a photo'} multiple={many} onAdd={(paths) => save(many ? [...photos, ...paths] : paths)} className="aspect-[4/3] max-h-full flex-col" />
+        <PictureButton label={many ? 'Add photos or GIFs' : photos.length ? 'Replace with a photo or GIF' : 'Add a photo or GIF'} multiple={many} onAdd={(paths) => save(many ? [...photos, ...paths] : paths)} className="aspect-[4/3] max-h-full flex-col" />
       </div>
     </div>
   );
