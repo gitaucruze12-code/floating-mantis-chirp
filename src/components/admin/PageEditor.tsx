@@ -7,10 +7,10 @@ import SitePreview, { type Device } from '@/components/admin/SitePreview';
 import { useAdmin } from '@/components/admin/useAdmin';
 
 const pages = [
-  ['/', 'Landing page'], ['/home', 'Home'], ['/category/accommodation', 'Property'], ['/wageni', 'Wageni Stay'],
+  ['/', 'Landing page'], ['/home', 'Home'], ['/category/accommodation', 'Property & Stay'],
   ['/category/safari', 'Safari & Blue'], ['/category/bars', 'Vibe'], ['/category/restaurants', 'Tasty'],
   ['/category/shops', 'Shop Local'], ['/category/local', 'Heart'], ['/blog', 'Blog'], ['/about', 'About us'],
-  ['/directory', 'Directory'], ['/advertise', 'List your business'], ['/download', 'Partner downloads'], ['/auth', 'Sign in'],
+  ['/directory', 'Directory'], ['/contact', 'Contact us'], ['/advertise', 'List your business'], ['/download', 'Partner downloads'],
   ['/dashboard', 'Saved places'], ['/profile', 'Profile'], ['/pulse', 'Pulse'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
 ];
 

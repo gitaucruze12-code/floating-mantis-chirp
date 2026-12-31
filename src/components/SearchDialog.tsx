@@ -22,8 +22,7 @@ const entry = (name: string, section: string, path: string, ...extra: string[]):
 const venueSections: Record<string, string> = { bars: 'Vibe' };
 
 const entries: SearchEntry[] = [
-  entry('Property & Accommodation', 'Page', '/category/accommodation', 'villa house rent sale'),
-  entry('Wageni Stay', 'Page', '/wageni', 'villa apartment airbnb studio'),
+  entry('Property & Stay', 'Page', '/category/accommodation', 'villa house rent sale apartment airbnb studio accommodation budget'),
   entry('Safari & Blue', 'Page', '/category/safari', 'wildlife tours excursions ocean water sports fishing diving'),
   entry('Vibe', 'Page', '/category/bars', 'bars nightlife music'),
   entry('Tasty', 'Page', '/category/restaurants', 'restaurants food dining'),
@@ -35,8 +34,6 @@ const entries: SearchEntry[] = [
   ...safariDestinations.map((item) => entry(item.name, item.type === 'ocean' ? 'Ocean' : item.type === 'safari' ? 'Safari' : 'Day trip', `/category/safari/${item.slug}`, item.overview, ...item.highlights)),
   ...tastyVenues.map((item) => entry(item.name, 'Tasty', `/category/restaurants/${item.slug}`, item.knownFor, ...item.filters)),
   ...shopListings.map((item) => entry(item.name, 'Shop Local', `/category/shops/detail/${item.id}`, item.seller, item.category, item.location)),
-  ...venues.filter((item) => item.category === 'realestate')
-    .map((item) => entry(item.name, 'Wageni Stay', '/wageni', item.subCategory ?? '', item.description)),
   ...venues.filter((item) => item.category in venueSections)
     .map((item) => entry(item.name, venueSections[item.category], `/venue/${item.id}`, item.vibe ?? '', item.description)),
 ];

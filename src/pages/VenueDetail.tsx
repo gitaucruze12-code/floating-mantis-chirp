@@ -1,16 +1,23 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { Heart, MapPin, MessageCircle } from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { Heart, MapPin } from 'lucide-react';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
+import RequestForm from '@/components/site/RequestForm';
 import Reviews from '@/components/site/Reviews';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
 import { venues, type Venue } from '@/data/watamuData';
+import { getPropertyListing } from '@/data/propertyData';
+import type { RequestType } from '@/data/requestTypes';
 import { isUploaded } from '@/cms/content';
 import { useSavedPlaces } from '@/hooks/useSavedPlaces';
 
-const budgets = { Budget: 'Budget-friendly', Mid: 'Mid-range', Premium: 'Premium' };
+const budgets = { Budget: 'Budget-friendly', Mid: 'Mid-range', Premium: 'High-end' };
+
+const requestsFor: Partial<Record<Venue['category'], RequestType[]>> = {
+  accommodation: ['stay', 'question'], bars: ['table', 'question'], restaurants: ['table', 'question'], shops: ['service', 'question'],
+};
 
 const toListing = (item: Venue): Listing => ({
   title: item.name, label: item.subCategory ?? budgets[item.priceRange], detail: item.description, image: item.image ?? '', path: `/venue/${item.id}`,
@@ -20,6 +27,9 @@ const VenueDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { saved, toggleSaved } = useSavedPlaces();
   const venue = venues.find((item) => item.id === id);
+
+  // Short stays used to live here. Old links go to the home's new page.
+  if (!venue && id && getPropertyListing(id)) return <Navigate to={`/category/accommodation/${id}`} replace />;
 
   if (!venue) {
     return (
@@ -46,13 +56,14 @@ const VenueDetail = () => {
           <p className="mt-4 text-xl leading-relaxed">{venue.description}</p>
           <p className="mt-4 text-lg font-semibold">Price on request</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`https://wa.me/${venue.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-7 font-bold text-ink"><MessageCircle size={19} /> Ask on WhatsApp</a>
+            <a href="#enquire" className="inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink">Send a request</a>
             <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(path)} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-navy/40 px-7 font-bold"><Heart size={19} className={isSaved ? 'fill-[#B8452B] text-[#B8452B]' : ''} />{isSaved ? 'Saved' : 'Save'}</button>
             <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue.name} Watamu`)}`} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-navy/40 px-7 font-bold"><MapPin size={19} /> Map</a>
           </div>
           {!isUploaded(venue.image) && <p className="mt-4 text-sm text-[#4F6670]">The photo is an illustration, not this exact place.</p>}
         </div>
       </article>
+      <RequestForm title={`Ask about ${venue.name}`} text="We’ll check with them and come back to you." types={requestsFor[venue.category] ?? ['question']} about={{ path, name: venue.name }} />
       <Reviews places={[{ subject: path, place: venue.name }]} />
       {similar.length > 0 && <section><SectionHeading title="Similar places" /><ListingGrid listings={similar.map(toListing)} empty="" /></section>}
     </SitePage>

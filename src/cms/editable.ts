@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { isPreview, imageKey, replacementImage, replacementText, showAsset, styleFor, type TextStyle } from '@/cms/content';
+import { translate } from '@/i18n';
 import { fontFamily } from '@/cms/fonts';
 import { isColour } from '@/cms/theme';
 
@@ -25,13 +26,13 @@ const isWording = (value: unknown): value is string => typeof value === 'string'
 
 const changeText = (value: string) => {
   const original = value.trim();
-  const changed = replacementText(original);
-  return changed === undefined ? value : value.replace(original, () => changed);
+  const changed = replacementText(original) ?? translate(original);
+  return changed === original ? value : value.replace(original, () => changed);
 };
 
 // For words that a page splits up itself, such as the animated titles on the landing page.
 export const editableText = (original: string, withSize = true) => ({
-  text: replacementText(original) ?? original,
+  text: replacementText(original) ?? translate(original),
   style: cssFor(styleFor(original), withSize),
   marker: { 'data-cms-text': JSON.stringify([original]) },
 });
@@ -67,7 +68,7 @@ const editImage = (props: Props): Props => {
 
 // Runs for every element on the site, which is what makes all wording and pictures editable.
 export const editElement = (type: unknown, props: Props): Props => {
-  if (!props || skipped.has(type as string) || window.location.pathname.startsWith('/admin')) return props;
+  if (!props || skipped.has(type as string) || window.location.pathname.toLowerCase().startsWith('/admin')) return props;
   let next = type === 'img' ? editImage(props) : props;
   if (isWording(next.placeholder)) {
     const original = next.placeholder.trim();

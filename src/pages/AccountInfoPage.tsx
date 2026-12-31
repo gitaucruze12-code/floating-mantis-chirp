@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Avatar } from '@/components/site/AccountMenu';
 import AccountPage, { goldButton } from '@/components/site/AccountPage';
-import { Field } from '@/components/site/EnquiryForm';
+import { Field } from '@/components/site/RequestForm';
 import { useVisitor, type Visitor } from '@/hooks/useVisitor';
 
 const PHOTO_SIZE = 256;

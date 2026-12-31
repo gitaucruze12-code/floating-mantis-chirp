@@ -15,16 +15,14 @@ const TopNav = () => {
 
   const menuItems = [
     { label: 'Home', path: '/explore', icon: Hotel },
-    { label: 'Property & Accommodation', path: '/category/accommodation', icon: Hotel },
+    { label: 'Property & Stay', path: '/category/accommodation', icon: Hotel },
     { label: 'Water Sports & Fishing', path: '/category/sports', icon: Waves },
     { label: 'Bars & Restaurants', path: '/category/bars', icon: Utensils },
     { label: 'SHOP LOCAL', path: '/category/shops', icon: ShoppingBag },
-    { label: 'Wageni Stay', path: '/wageni', icon: Hotel },
     { label: 'Directory', path: '/directory', icon: Info },
     { label: 'About', path: '/about', icon: Heart },
     { label: 'Terms', path: '/terms', icon: Info },
     { label: 'Privacy', path: '/privacy', icon: Info },
-    { label: 'Partner Sign In', path: '/auth', icon: User },
   ];
 
   return (
@@ -52,14 +50,6 @@ const TopNav = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link 
-              to="/auth" 
-              className="glass p-2.5 rounded-full hover:bg-orange-500 hover:text-white transition-all text-[#FF7F50] group"
-              title="Partner Sign In"
-            >
-              <User size={20} className="group-hover:scale-110 transition-transform" />
-            </Link>
-
             <button 
               onClick={() => setIsJournalOpen(true)}
               className="glass p-2.5 rounded-full hover:bg-white/60 transition-colors text-[#FF0080]"

@@ -1,6 +1,8 @@
 import React from 'react';
 import { primaryButton, quietButton } from '@/components/admin/controls';
+import AddReview from '@/components/admin/AddReview';
 import DatabaseGate, { type Call, RowsStatus, useRows } from '@/components/admin/DatabaseGate';
+import { Avatar } from '@/components/site/AccountMenu';
 import { Stars } from '@/components/site/Reviews';
 import type { Review } from '@/services/reviews';
 
@@ -9,6 +11,7 @@ const List = ({ call }: { call: Call }) => {
   const sorted = [...(rows ?? [])].sort((a, b) => Number(b.status === 'pending') - Number(a.status === 'pending'));
   return (
     <>
+      <AddReview call={call} onAdded={load} />
       <RowsStatus problem={problem} loading={!rows} onRetry={load} />
       {rows && (
         <ul className="divide-y divide-navy/15 border-y border-navy/15">
@@ -17,7 +20,7 @@ const List = ({ call }: { call: Call }) => {
               <div className="min-w-0 flex-1 basis-72">
                 <p className="flex flex-wrap items-center gap-3 font-bold"><Stars rating={review.rating} />{review.place}{review.status === 'pending' && <span className="rounded-full bg-gold px-3 py-0.5 text-sm text-ink">Waiting for you</span>}</p>
                 <p className="mt-2 whitespace-pre-line break-words text-lg leading-snug">{review.body}</p>
-                <p className="mt-1 text-[#4F6670]">{review.name}, {new Date(review.created_at).toLocaleDateString('en-GB', { dateStyle: 'medium' })}</p>
+                <p className="mt-2 flex items-center gap-3 text-[#4F6670]"><Avatar visitor={{ name: review.name, email: '', photo: review.photo }} />{review.name}, {new Date(review.created_at).toLocaleDateString('en-GB', { dateStyle: 'medium' })}</p>
               </div>
               <div className="flex gap-2">
                 {review.status === 'pending'

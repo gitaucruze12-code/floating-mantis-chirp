@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, Pencil, Plus, Trash2, X } from 'luc
 import { toast } from 'sonner';
 import { getBaseListings, type ListingRecord, type SectionId } from '@/cms/content';
 import { type FieldSpec, sections, type SectionSpec } from '@/cms/listingFields';
+import { amenityIcon, amenityNames } from '@/data/amenities';
 import { slugify } from '@/cms/pictures';
 import { inputClass, PictureButton, primaryButton, quietButton } from '@/components/admin/controls';
 import { useAdmin } from '@/components/admin/useAdmin';
@@ -45,6 +46,21 @@ const FieldInput = ({ field, value, onChange }: { field: FieldSpec; value: unkno
   if (field.kind === 'switch') {
     return <label className="flex min-h-11 items-center gap-3 font-semibold"><input type="checkbox" checked={Boolean(value)} onChange={(event) => onChange(event.target.checked)} className="h-5 w-5 accent-[#073B4C]" />{field.label}</label>;
   }
+  if (field.kind === 'amenities') {
+    const picked = (value as string[] | undefined) ?? [];
+    return (
+      <fieldset className="sm:col-span-2">
+        <legend className="mb-2 font-semibold">{field.label}<span className="block text-sm font-normal text-[#4F6670]">{field.help}</span></legend>
+        <div className="flex flex-wrap gap-2">
+          {[...new Set([...amenityNames, ...picked])].map((name) => {
+            const on = picked.includes(name);
+            const Icon = amenityIcon(name);
+            return <button key={name} type="button" aria-pressed={on} onClick={() => onChange(on ? picked.filter((item) => item !== name) : [...picked, name])} className={`flex min-h-11 items-center gap-2 rounded-full border px-4 font-semibold ${on ? 'border-navy bg-navy text-white' : 'border-navy/30 bg-ivory hover:border-navy'}`}><Icon size={18} aria-hidden="true" />{name}</button>;
+          })}
+        </div>
+      </fieldset>
+    );
+  }
   if (field.kind === 'choices') {
     const picked = (value as string[] | undefined) ?? [];
     return (
@@ -83,13 +99,12 @@ const missingField = (section: SectionSpec, record: ListingRecord) => {
   if (missing) return `Add ${missing.label.toLowerCase()} before saving.`;
   if (section.id === 'shop' && record.kind === 'product' && !record.price) return 'Add a price in KES before saving a product.';
   if (section.id === 'shop' && record.kind === 'service' && !record.priceLabel) return 'Add the price wording before saving a service.';
-  if ('whatsapp' in record && !/^\d{9,15}$/.test(String(record.whatsapp))) return 'Write the WhatsApp number with digits only, starting with the country code.';
   return '';
 };
 
 const ListingForm = ({ section, row, onSave, onClose }: { section: SectionSpec; row?: Row; onSave: (record: ListingRecord) => void; onClose: () => void }) => {
   const [record, setRecord] = useState<ListingRecord>(() => row?.record
-    ?? Object.fromEntries(section.fields.map((field) => [field.name, field.start ?? (/photos|lines|choices/.test(field.kind) ? [] : undefined)])));
+    ?? Object.fromEntries(section.fields.map((field) => [field.name, field.start ?? (/photos|lines|choices|amenities/.test(field.kind) ? [] : undefined)])));
   const [error, setError] = useState('');
 
   const save = (event: React.FormEvent) => {
@@ -97,7 +112,6 @@ const ListingForm = ({ section, row, onSave, onClose }: { section: SectionSpec; 
     const tidy = Object.fromEntries(Object.entries(record).map(([key, value]) => [
       key, typeof value === 'string' ? value.trim() : Array.isArray(value) ? value.map((item) => String(item).trim()).filter(Boolean) : value,
     ]));
-    if (typeof tidy.whatsapp === 'string') tidy.whatsapp = tidy.whatsapp.replace(/[+\s()-]/g, '');
     const problem = missingField(section, tidy);
     setError(problem);
     if (!problem) onSave(tidy);
@@ -141,6 +155,15 @@ const ListingsEditor = () => {
       action(part);
       content.listings[sectionId] = part;
     });
+
+  // Changes one thing from the list, without opening the whole home.
+  const quickSet = (row: Row, name: string, value: unknown) => edit((part) => {
+    if (row.isNew) { part.added[row.id] = { ...part.added[row.id], [name]: value }; return; }
+    const original = builtIn.find((item) => String(item[section.idKey]) === row.id)!;
+    const differences = { ...part.changed[row.id], [name]: value };
+    if (value === (original[name] ?? (name === 'status' ? 'Open' : false))) delete differences[name];
+    if (Object.keys(differences).length) part.changed[row.id] = differences; else delete part.changed[row.id];
+  });
 
   const save = (record: ListingRecord) => {
     if (editing === 'new') {
@@ -186,6 +209,14 @@ const ListingsEditor = () => {
                 <p className="truncate text-lg font-bold">{name}</p>
                 <p className="text-sm text-[#4F6670]">{row.isHidden ? 'Hidden from the site' : row.isNew ? 'Added by you' : row.isChanged ? 'Edited by you' : 'On the site'}</p>
               </div>
+              {sectionId === 'property' && (
+                <>
+                  <select aria-label={`Availability of ${name}`} value={String(row.record.status ?? 'Open')} onChange={(event) => quickSet(row, 'status', event.target.value)} className="min-h-11 rounded-full border border-navy/30 bg-ivory px-3 font-semibold">
+                    <option value="Open">{row.record.purpose === 'Sale' ? 'Available' : 'Open for booking'}</option><option value="Booked">Booked</option><option value="Sold">Sold</option>
+                  </select>
+                  <label className="flex min-h-11 items-center gap-2 font-semibold"><input type="checkbox" checked={Boolean(row.record.onOffer)} onChange={(event) => quickSet(row, 'onOffer', event.target.checked)} className="h-5 w-5 accent-[#073B4C]" />On offer</label>
+                </>
+              )}
               <button type="button" onClick={() => setEditing(row)} aria-label={`Edit ${name}`} className={quietButton}><Pencil size={17} aria-hidden="true" /> Edit</button>
               <button type="button" onClick={() => edit((part) => { if (row.isHidden) delete part.hidden[row.id]; else part.hidden[row.id] = true; })} aria-label={`${row.isHidden ? 'Show' : 'Hide'} ${name}`} className={`${quietButton} min-w-28`}>{row.isHidden ? <Eye size={17} aria-hidden="true" /> : <EyeOff size={17} aria-hidden="true" />}{row.isHidden ? 'Show' : 'Hide'}</button>
               {row.isNew && <button type="button" aria-label={`Delete ${name}`} title="Delete" onClick={() => { edit((part) => { delete part.added[row.id]; delete part.hidden[row.id]; }); toast(`${name} deleted. Use Undo to bring it back.`); }} className="grid h-11 w-11 place-items-center rounded-full hover:bg-sand"><Trash2 size={18} /></button>}

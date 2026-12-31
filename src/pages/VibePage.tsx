@@ -1,63 +1,65 @@
 import React, { useState } from 'react';
-import { photoUrl } from '@/data/photos';
+import { CalendarDays, MapPin } from 'lucide-react';
 import FilterChips from '@/components/site/FilterChips';
-import { type Listing } from '@/components/site/ListingCard';
-import ListingGrid from '@/components/site/ListingGrid';
 import PageHero from '@/components/site/PageHero';
-import SectionHeading from '@/components/site/SectionHeading';
+import RequestForm from '@/components/site/RequestForm';
 import SitePage from '@/components/site/SitePage';
-import vibeImage from '@/assets/images/home/vibe.jpg';
-import { tastyVenues } from '@/data/tastyData';
-import { venues } from '@/data/watamuData';
+import { party, type VibeNight, vibeNights } from '@/data/vibeData';
 
-type Mood = 'all' | 'beach' | 'dinner' | 'cocktails';
-const moods: ReadonlyArray<{ value: Mood; label: string }> = [
-  { value: 'all', label: 'All places' },
-  { value: 'beach', label: 'Beach and sunset' },
-  { value: 'cocktails', label: 'Cocktails' },
-  { value: 'dinner', label: 'Dinner and drinks' },
-];
+const today = new Date();
+const todayDate = today.toLocaleDateString('en-CA');
+const current = vibeNights.filter((night) => !night.until || night.until >= todayDate);
+const tonight = current.filter((night) => night.days?.includes(today.getDay()) || (night.until && night.when.startsWith(String(today.getDate()))));
 
-const places = [
-  ...venues.filter((item) => item.category === 'bars').map((item) => ({
-    listing: { title: item.name, label: 'Bar', detail: item.vibe ?? item.description, image: item.image ?? '', path: `/venue/${item.id}` } as Listing,
-    text: `${item.vibe} ${item.description}`.toLowerCase(),
-  })),
-  ...tastyVenues.filter((item) => item.filters.includes('Drinks')).map((item) => ({
-    listing: { title: item.name, label: 'Food and drinks', detail: item.knownFor, note: item.hours, image: item.image, path: `/category/restaurants/${item.slug}` } as Listing,
-    text: `${item.knownFor} ${item.description}`.toLowerCase(),
-  })),
-];
+const views = [
+  { value: 'all', label: 'Everything' },
+  { value: 'weekly', label: 'Every week' },
+  { value: 'big', label: 'Festivals and big nights' },
+] as const;
 
-const matches: Record<Mood, RegExp> = { all: /./, beach: /beach|sunset|creek/, cocktails: /cocktail/, dinner: /pizza|pasta|seafood|mezze|curr|dinner/ };
-
-// Shown after the first picture at the top of the page.
-const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=1600`;
-const heroPhotos = [
-  { image: photoUrl('dhow-sunset'), alt: 'A dhow sailing at sunset' },
-  { image: unsplash('1559339352-11d035aa65de'), alt: 'Restaurant terrace beside the water' },
-  { image: unsplash('1517248135467-4c7edcad34c4'), alt: 'Dark, warmly lit dining room' },
-];
+const Poster = ({ night, large }: { night: VibeNight; large?: boolean }) => (
+  <article className={`group relative flex overflow-hidden rounded-2xl bg-navy text-white ${large ? 'min-h-[420px] md:col-span-2' : 'min-h-[360px]'}`}>
+    <img src={night.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none" />
+    <div className="relative mt-auto w-full bg-gradient-to-t from-[#050B1F] via-[#050B1F]/85 to-transparent p-5 pt-20">
+      <p className="flex items-center gap-2 font-bold text-[#FFC857]"><CalendarDays size={17} aria-hidden="true" />{night.when}</p>
+      <h3 className="font-display mt-1 text-3xl leading-tight">{night.name}</h3>
+      <p className="mt-1 leading-snug text-white/90">{night.description}</p>
+      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${night.venue} ${night.area} Kenya`)}`} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"><MapPin size={17} aria-hidden="true" />{night.venue}, {night.area}</a>
+    </div>
+  </article>
+);
 
 const VibePage = () => {
-  const [mood, setMood] = useState<Mood>('all');
-  const listings = places.filter((item) => matches[mood].test(item.text)).map((item) => item.listing);
+  const [view, setView] = useState<typeof views[number]['value']>('all');
+  const shown = current.filter((night) => view === 'all' || (view === 'weekly') === Boolean(night.days));
 
   return (
     <SitePage>
-      <PageHero title="When the sun goes down" text="Sunset drinks, long dinners and music by the water." image={vibeImage} imageAlt="A crowd dancing under stage lights" moreImages={heroPhotos} />
+      <PageHero title="The coast after dark" text="Beach parties, Bango nights, sunset sessions and festivals in Watamu and along the Kenyan coast." image={party('1711743658461-38c875d37c8e', 1600)} imageAlt="Friends dancing together at night" moreImages={[
+        { image: party('1669437959848-911956487cea', 1600), alt: 'Dancing at a beach party' },
+        { image: party('1758599669457-ba85102558a1', 1600), alt: 'Friends celebrating by the water at sunset' },
+        { image: party('1768244016470-271b210a8407', 1600), alt: 'Three friends laughing together' },
+      ]} />
+      {tonight.length > 0 && (
+        <section className="rounded-2xl bg-navy p-5 text-white sm:p-8">
+          <h2 className="font-display text-4xl">Tonight</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{tonight.map((night) => <li key={night.id} className="rounded-xl bg-white/10 px-4 py-3"><strong className="block text-lg">{night.name}</strong><span className="text-white/80">{night.area}</span></li>)}</ul>
+        </section>
+      )}
       <section>
-        <SectionHeading title="Where to go tonight" text="Call ahead, because hours change with the season" />
-        <div className="mb-7"><FilterChips label="Kind of evening" options={moods} value={mood} onChange={(value) => setMood(value)} /></div>
-        <ListingGrid listings={listings} empty="Nothing matches that yet." onClear={() => setMood('all')} />
+        <h2 className="font-display text-4xl">Nights on the coast</h2>
+        <p className="mb-5 text-[#4F6670]">Times and entry fees change, so check before you go. Photos show the mood, not these events.</p>
+        <div className="mb-6"><FilterChips label="Kind of night" options={views} value={view} onChange={(value) => setView(value)} /></div>
+        <div className="grid gap-4 md:grid-cols-3">{shown.map((night, at) => <Poster key={night.id} night={night} large={at % 5 === 0} />)}</div>
       </section>
-      <section className="grid gap-8 rounded-2xl bg-navy p-6 text-white sm:p-10 md:grid-cols-3">
+      <section className="grid gap-8 rounded-2xl bg-sand p-6 sm:p-10 md:grid-cols-3">
         {[
           ['Agree the fare first', 'Settle the tuk-tuk price before you get in, and save the driver’s number for the ride home.'],
           ['Skip the dark beach', 'Take a tuk-tuk after dark instead of walking back along the sand.'],
           ['Keep it neighbourly', 'People live beside these bars. Leave quietly and cover up away from the beach.'],
-        ].map(([title, text]) => <div key={title}><h3 className="text-xl font-bold">{title}</h3><p className="mt-1 text-lg leading-snug text-white/90">{text}</p></div>)}
+        ].map(([title, text]) => <div key={title}><h3 className="text-xl font-bold">{title}</h3><p className="mt-1 text-lg leading-snug">{text}</p></div>)}
       </section>
+      <RequestForm title="Save a table for tonight" text="Tell us where and how many. We’ll check with them and confirm." types={['table']} />
     </SitePage>
   );
 };

@@ -16,8 +16,7 @@ const Footer = () => {
 
         <div className="grid content-start lg:gap-3">
           <p className="text-sm font-semibold text-white">Explore</p>
-          <Link to="/category/accommodation" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Property</Link>
-          <Link to="/wageni" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Wageni Stay</Link>
+          <Link to="/category/accommodation" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Property & Stay</Link>
           <Link to="/category/safari" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Safari & Blue</Link>
           <Link to="/category/bars" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Vibe</Link>
           <Link to="/category/restaurants" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Tasty</Link>
@@ -28,18 +27,20 @@ const Footer = () => {
         <div className="grid content-start lg:gap-3">
           <p className="text-sm font-semibold text-white">About Adventra</p>
           <Link to="/about" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">About us</Link>
+          <Link to="/contact" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Contact us</Link>
           <Link to="/blog" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Blog</Link>
           <Link to="/directory" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Directory</Link>
           <Link to="/terms" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Terms & Conditions</Link>
           <Link to="/photo-credits" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Photo credits</Link>
           <Link to="/privacy" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Privacy Policy</Link>
+          <Link to="/cookies" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Cookies</Link>
+          <Link to="/security" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Security</Link>
         </div>
 
         <div className="grid content-start lg:gap-3">
           <p className="text-sm font-semibold text-white">For business</p>
           <Link to="/advertise" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">List your business</Link>
           <Link to="/download" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Partner downloads</Link>
-          <Link to="/auth" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Sign in</Link>
         </div>
 
         <div className="grid content-start lg:gap-3">

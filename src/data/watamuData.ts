@@ -8,7 +8,7 @@ export interface Venue {
   subCategory?: string;
   description: string;
   priceRange: 'Budget' | 'Mid' | 'Premium';
-  whatsapp: string;
+  whatsapp?: string; // not shown on the site
   vibe?: string;
   special?: string;
   actionLabel?: string;
@@ -29,12 +29,6 @@ const builtInVenues: Venue[] = [
   { id: 'h3', name: 'Ocean Sports Resort', category: 'accommodation', subCategory: 'Luxury Hotel', description: 'The heart of Watamu social life and classic coastal luxury.', priceRange: 'Premium', whatsapp: '254700000003', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1571900670723-a317a66e3fb7?auto=format&fit=crop&q=80&w=800' },
   { id: 'h4', name: 'Watamu Treehouse', category: 'accommodation', subCategory: 'Luxury Hotel', description: 'Unique architecture and spiritual wellness with 360° views.', priceRange: 'Premium', whatsapp: '254700000004', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&q=80&w=800', isHiddenGem: true },
 
-  // WAGENI - Villas, Apartments, AirBNBs, Studios
-  { id: 'w1', name: 'Ocean View Villa', category: 'realestate', subCategory: 'Villas', description: 'Stunning 4-bedroom villa with private pool.', priceRange: 'Premium', whatsapp: '254700000005', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800' },
-  { id: 'w2', name: 'Creek Side Apartment', category: 'realestate', subCategory: 'Apartments', description: 'Modern living overlooking Mida Creek.', priceRange: 'Mid', whatsapp: '254700000006', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800' },
-  { id: 'w3', name: 'The Palms Airbnb', category: 'realestate', subCategory: 'AirBNBs', description: 'Charming garden cottage for solo travelers.', priceRange: 'Budget', whatsapp: '254700000007', status: 'Standard', isOpen: true, image: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=800' },
-  { id: 'w4', name: 'Village Studio', category: 'realestate', subCategory: 'Studios', description: 'Compact and stylish studio in the heart of Watamu.', priceRange: 'Budget', whatsapp: '254700000008', status: 'Standard', isOpen: true, image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800' },
-
   // SOUK - Online Store Style (Amazon/Jumia)
   { id: 'sh1', name: 'Watamu Woodworks', category: 'shops', subCategory: 'Artisan', description: 'Hand-carved mahogany ornaments.', priceRange: 'Budget', whatsapp: '254700000011', status: 'Standard', isOpen: true, image: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=800' },
   { id: 'sh2', name: 'Coast Hardware', category: 'shops', subCategory: 'Hardware', description: 'Premium building materials.', priceRange: 'Premium', whatsapp: '254700000012', status: 'Verified', isOpen: true, image: 'https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&q=80&w=800' },
@@ -53,9 +47,8 @@ const builtInVenues: Venue[] = [
 const venuesIn = (category: Category) => builtInVenues.filter((venue) => venue.category === category);
 
 export const venues: Venue[] = [
-  ...withAdminListings('stay', 'id', venuesIn('realestate')),
   ...withAdminListings('bars', 'id', venuesIn('bars')),
-  ...builtInVenues.filter((venue) => venue.category !== 'realestate' && venue.category !== 'bars'),
+  ...builtInVenues.filter((venue) => venue.category !== 'bars'),
 ];
 
 export const blogPosts = [

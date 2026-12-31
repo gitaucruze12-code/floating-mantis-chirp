@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
 import CreditedPhoto from '@/components/site/CreditedPhoto';
 import PageHero from '@/components/site/PageHero';
@@ -188,7 +189,7 @@ const HeartPage = () => (
       <ul className="mt-2 space-y-1">
         {sources.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noreferrer" className="inline-block py-1.5 underline underline-offset-2">{label}</a></li>)}
       </ul>
-      <p className="mt-3">Is something wrong or missing about your community? We’d like to correct it.</p>
+      <p className="mt-3">Is something wrong or missing about your community? We’d like to correct it. <Link to="/contact" className="font-semibold underline underline-offset-4">Tell us</Link></p>
     </details>
   </SitePage>
 );

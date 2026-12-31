@@ -1,35 +1,34 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
 import { isPreview } from '@/cms/content';
 import { editableText } from '@/cms/editable';
-import { whatsappLink } from '@/services/enquiries';
+import type { RequestType } from '@/data/requestTypes';
 import plotsImage from '@/assets/images/land/plots.jpg';
 import oceanPlotImage from '@/assets/images/land/ocean-plot.jpg';
 import creekImage from '@/assets/images/land/creek.jpg';
 
 const READING_TIME = 10000;
 
-interface Message { id: string; tab: string; title: string; text: string; points: string[]; action: string; request: string; image: string; alt: string; focus: string }
+interface Message { id: string; tab: string; title: string; text: string; points: string[]; action: string; request: RequestType; image: string; alt: string; focus: string }
 
 const messages: Message[] = [
   {
     id: 'sell', tab: 'Sell your land', title: 'Own land here? Put it in front of buyers.',
     text: 'Contact us and we’ll talk through listing your plot on Adventra. Have these ready:',
     points: ['Your title deed and ID', 'A recent land search', 'The plot’s size and location', 'Your price, with clear photos'],
-    action: 'Sell my land', request: 'Sell my land', image: plotsImage, alt: 'Plots with new access roads, seen from above', focus: 'object-center',
+    action: 'Sell my land', request: 'sell-land', image: plotsImage, alt: 'Plots with new access roads, seen from above', focus: 'object-center',
   },
   {
     id: 'buy', tab: 'Buy land', title: 'Imagine waking up to this view.',
     text: 'A home by the ocean starts with the right piece of ground. Tell us what you’re looking for:',
     points: ['How close to the water', 'The size you need', 'Your budget', 'When you can visit'],
-    action: 'Find my plot', request: 'Buy land', image: oceanPlotImage, alt: 'A plot marked out beside the ocean, seen from above', focus: 'object-[62%_center]',
+    action: 'Find my plot', request: 'buy-land', image: oceanPlotImage, alt: 'A plot marked out beside the ocean, seen from above', focus: 'object-[62%_center]',
   },
   {
     id: 'check', tab: 'Before you pay', title: 'Walk\u00a0it. Search\u00a0it. Then\u00a0pay.',
     text: 'Whoever you buy from, do these four things first. If you’re not a Kenyan citizen, you can lease land for up to 99 years, but not own it freehold.',
     points: ['Do an official title search', 'Have a surveyor confirm the boundaries', 'Ask what you’re allowed to build', 'Use your own advocate, not the seller’s'],
-    action: 'Ask us a question', request: 'Ask about land', image: creekImage, alt: 'Palms and mangroves beside a creek', focus: 'object-center',
+    action: 'Ask us a question', request: 'land-question', image: creekImage, alt: 'Palms and mangroves beside a creek', focus: 'object-center',
   },
 ];
 
@@ -80,9 +79,7 @@ const Title = ({ words }: { words: string }) => {
   );
 };
 
-const Words = ({ message, onAsk }: { message: Message; onAsk: (request: string) => void }) => {
-  const whatsapp = whatsappLink(`Hello Adventra. ${message.request}.`);
-  return (
+const Words = ({ message, onAsk }: { message: Message; onAsk: (request: RequestType) => void }) => (
     <>
       <Title words={message.title} />
       <motion.span aria-hidden="true" variants={line} className="mt-4 block h-[3px] w-full max-w-md origin-left bg-gold" />
@@ -93,12 +90,10 @@ const Words = ({ message, onAsk }: { message: Message; onAsk: (request: string) 
         </ul>
         <motion.div variants={floor} className="mt-7 flex flex-wrap gap-3">
           <a href="#enquire" onClick={() => onAsk(message.request)} className="inline-flex min-h-12 items-center rounded-full bg-gold px-7 font-bold text-ink hover:bg-gold-light">{message.action}</a>
-          {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/70 px-6 font-bold hover:bg-white/10"><MessageCircle size={19} aria-hidden="true" /> WhatsApp us</a>}
         </motion.div>
       </motion.div>
     </>
-  );
-};
+);
 
 const shade = 'absolute inset-0 z-[3] bg-[linear-gradient(to_top,rgba(4,34,44,.95)_50%,rgba(4,34,44,.72)_70%,rgba(4,34,44,.1)_92%)] lg:bg-[linear-gradient(to_right,rgb(4,34,44)_32%,rgba(4,34,44,.8)_50%,rgba(4,34,44,0)_72%)]';
 // On a wide screen the picture fills the side the words don't use.
@@ -106,7 +101,7 @@ const photo = 'absolute inset-0 h-full w-full object-cover lg:left-[30%] lg:w-[7
 const frame = 'relative isolate overflow-hidden rounded-2xl bg-navy text-white';
 const inside = 'relative z-[4] px-5 pb-6 pt-44 sm:px-10 lg:pt-14';
 
-interface LandShowcaseProps { onAsk: (request: string) => void }
+interface LandShowcaseProps { onAsk: (request: RequestType) => void }
 
 // One box that stays in place while its picture and words change: selling, buying, then staying safe.
 const LandShowcase = ({ onAsk }: LandShowcaseProps) => {

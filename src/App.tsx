@@ -1,5 +1,4 @@
 import { lazy, Suspense } from "react";
-import Auth from "./pages/Auth";
 import UserDashboard from "./pages/UserDashboard";
 import ProfilePage from "@/pages/ProfilePage";
 import BookingsPage from "@/pages/BookingsPage";
@@ -24,13 +23,17 @@ import Index from "./pages/Index";
 import CategoryPage from "./pages/CategoryPage";
 import VenueDetail from "./pages/VenueDetail";
 import PulsePage from "./pages/PulsePage";
+import CookieNotice from "./components/CookieNotice";
+import CookiesPage from "./pages/CookiesPage";
+import SecurityPage from "./pages/SecurityPage";
+import DemoBanner from "./components/DemoBanner";
+import ContactPage from "./pages/ContactPage";
 import DirectoryPage from "./pages/DirectoryPage";
 import AdvertisePage from "./pages/AdvertisePage";
 import BlogPage from "./pages/BlogPage";
 import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 import DynamicBackground from "./components/DynamicBackground";
-import WageniPage from "./pages/WageniPage";
 import TastyPage from "./pages/TastyPage";
 import PropertyPage from "./pages/PropertyPage";
 import SafariPage from "./pages/SafariPage";
@@ -48,15 +51,15 @@ const Pages = () => {
   useBackToLanding();
   return (
     <Routes location={usePageTransition()}>
-      <Route path="/auth" element={<Auth />} />
+      <Route path="/auth" element={<Navigate to="/admin" replace />} />
       <Route path="/" element={<LandingPage />} />
       <Route path="/home" element={<HomePage />} />
       <Route path="/explore" element={<Navigate to="/home" replace />} />
-      <Route path="/wageni" element={<WageniPage />} />
+      <Route path="/wageni" element={<Navigate to="/category/accommodation" replace />} />
       <Route path="/category/safari" element={<SafariPage />} />
       <Route path="/category/safari/:slug" element={<SafariPage />} />
       <Route path="/category/sports" element={<Navigate to="/category/safari?show=ocean" replace />} />
-      <Route path="/category/realestate" element={<Navigate to="/wageni" replace />} />
+      <Route path="/category/realestate" element={<Navigate to="/category/accommodation" replace />} />
       <Route path="/category/bars" element={<VibePage />} />
       <Route path="/category/local" element={<HeartPage />} />
       <Route path="/photo-credits" element={<PhotoCreditsPage />} />
@@ -67,6 +70,7 @@ const Pages = () => {
       <Route path="/category/shops" element={<ShopLocalPage />} />
       <Route path="/category/shops/:view" element={<ShopLocalPage />} />
       <Route path="/category/shops/:view/:slug" element={<ShopLocalPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/directory" element={<DirectoryPage />} />
       <Route path="/blog" element={<BlogPage />} />
       <Route path="/about" element={<AboutPage />} />
@@ -81,6 +85,8 @@ const Pages = () => {
       <Route path="/advertise" element={<AdvertisePage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/cookies" element={<CookiesPage />} />
+      <Route path="/security" element={<SecurityPage />} />
       <Route path="/admin" element={<Suspense fallback={null}><AdminDashboard /></Suspense>} />
       <Route path="*" element={<NotFound />} />
       <Route element={<SiteLayout />}>
@@ -100,6 +106,8 @@ const App = () => (
         <Pages />
         <PrimaryNavigation />
         <BottomNav />
+        <DemoBanner />
+        <CookieNotice />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

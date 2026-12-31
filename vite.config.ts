@@ -1,14 +1,15 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { localDatabase } from "./scripts/local-database.mjs";
 
-export default defineConfig(() => ({
+export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
   },
   // Builds elements with src/cms/jsx-runtime.ts, so the admin can change any text or picture.
-  plugins: [react({ jsxImportSource: "@/cms" })],
+  plugins: [react({ jsxImportSource: "@/cms" }), mode === "localdb" && localDatabase()],
   build: {
     rollupOptions: {
       output: {

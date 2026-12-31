@@ -1,6 +1,7 @@
+import { isPreview } from '@/cms/content';
 import React, { useState } from 'react';
 import {
-  Beer, Compass, Heart, Home, Hotel, House, Info, LogIn, Menu, Newspaper, ShoppingBag, User, Users, Utensils,
+  Beer, Compass, Heart, Home, Hotel, Info, Menu, Newspaper, ShoppingBag, User, Users, Utensils,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useVisitor } from '@/hooks/useVisitor';
@@ -14,7 +15,6 @@ const mainItems = [
 ];
 
 const sectionItems = [
-  { icon: House, label: 'Wageni Stay', path: '/wageni' },
   { icon: Beer, label: 'Vibe', path: '/category/bars' },
   { icon: ShoppingBag, label: 'Shop Local', path: '/category/shops' },
   { icon: Heart, label: 'Heart', path: '/category/local' },
@@ -24,7 +24,6 @@ const sectionItems = [
 ];
 
 const accountItem = { icon: User, label: 'Profile', path: '/profile' };
-const signInItem = { icon: LogIn, label: 'Sign in', path: '/auth' };
 
 const itemClass = (active: boolean) =>
   `flex h-16 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? 'text-[#D9A62E]' : 'text-white/85'}`;
@@ -34,12 +33,12 @@ const BottomNav = () => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const { visitor } = useVisitor();
-  const moreItems = [...sectionItems, visitor ? accountItem : signInItem];
+  const moreItems = visitor ? [...sectionItems, accountItem] : sectionItems;
   const isActive = (path: string) =>
     pathname === path || pathname.startsWith(`${path}/`);
 
   // The landing page is a full-screen welcome with no menu, and the admin has its own.
-  if (pathname === '/' || pathname.startsWith('/admin')) return null;
+  if (isPreview || pathname === '/' || pathname.toLowerCase().startsWith('/admin')) return null;
 
   return (
     <div className="lg:hidden">

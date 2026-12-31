@@ -8,6 +8,9 @@ export interface Admin {
   // Prepares a picture, keeps it with the draft and returns its future address.
   addPicture: (file: File) => Promise<string | undefined>;
   show: (src: string) => string;
+  // Opens another tab. "focus" tells it what to show first.
+  goTo: (tab: string, focus?: string) => void;
+  focus: string;
 }
 
 export const AdminContext = createContext<Admin | null>(null);

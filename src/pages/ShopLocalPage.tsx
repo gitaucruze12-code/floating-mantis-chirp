@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Search, ShoppingBag, Store, Heart, Minus, Plus, Trash2, MapPin, UserRound, Package, Wrench } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import PhotoSlideshow from '@/components/site/PhotoSlideshow';
+import RequestForm from '@/components/site/RequestForm';
 import Reviews from '@/components/site/Reviews';
 import shopImage from '@/assets/images/home/shop-large.jpg';
 import basketsImage from '@/assets/images/shop-local/baskets.jpg';
@@ -41,8 +42,7 @@ const ShopLocalPage = () => {
     try { return JSON.parse(localStorage.getItem('adventra-shop-wishlist') || '[]'); }
     catch { return []; }
   });
-  const [onboardingMessage, setOnboardingMessage] = useState('');
-  const [checkoutMessage, setCheckoutMessage] = useState('');
+  const [ordered, setOrdered] = useState(false);
 
   useEffect(() => {
     if (view === 'products') setTab('Products');
@@ -87,26 +87,22 @@ const ShopLocalPage = () => {
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const subtotal = cart.reduce((total, item) => total + (item.listing.price || 0) * item.quantity, 0);
 
+  const order = { Items: cart.map((item) => `${item.quantity} × ${item.listing.name} (${item.listing.seller})`).join('; '), Subtotal: `KES ${subtotal}` };
+
   if (view === 'checkout') {
     return (
       <main id="adv-shop-local">
         <SiteHeader><Link to="/category/shops/cart" aria-label={`Cart, ${cartCount} items`} className="shop-cart"><ShoppingBag size={21} /><b>{cartCount}</b></Link></SiteHeader>
         <section className="shop-checkout">
-          <h1>Checkout preview</h1>
-          <p>This interface does not process payments or place a real order.</p>
-          <div className="shop-checkout-grid">
-            <form onSubmit={(event) => { event.preventDefault(); setCheckoutMessage('Payment processing is not connected. No order was placed.'); }}>
-              <h2>Delivery details</h2>
-              <input name="name" required placeholder="Full name" />
-              <input name="phone" required type="tel" placeholder="Phone or WhatsApp" />
-              <input name="area" required placeholder="Delivery area" />
-              <textarea name="notes" rows={3} placeholder="Delivery notes" />
-              <button type="submit">Continue without payment</button>
-              {checkoutMessage && <p role="status">{checkoutMessage}</p>}
-            </form>
+          <h1>Send your order</h1>
+          <p>No payment is taken here. We confirm the price and delivery with you first.</p>
+          {cart.length === 0 ? !ordered && <div className="shop-empty"><ShoppingBag size={36} /><h2>Your cart is empty</h2><Link to="/category/shops">Continue shopping</Link></div> : <div className="mt-7 max-w-xl">
             <aside><h2>Order summary</h2>{cart.map((item) => <div key={item.listing.id}><span>{item.quantity} × {item.listing.name}</span><b>KES {(item.listing.price || 0) * item.quantity}</b></div>)}<p><span>Subtotal</span><b>KES {subtotal}</b></p></aside>
-          </div>
+          </div>}
         </section>
+        <div className="px-[6vw] pb-16">
+          {(cart.length > 0 || ordered) && <RequestForm title="Where should it go?" text="We’ll contact the sellers and come back with the full price." types={['order']} extra={order} once onSent={() => { setOrdered(true); saveCart([]); }} />}
+        </div>
         <Footer />
       </main>
     );
@@ -140,19 +136,10 @@ const ShopLocalPage = () => {
     return (
       <main id="adv-shop-local">
         <SiteHeader><Link to="/category/shops/cart" aria-label={`Cart, ${cartCount} items`} className="shop-cart"><ShoppingBag size={21} /><b>{cartCount}</b></Link></SiteHeader>
-        <section className="shop-onboarding">
-          <p className="shop-eyebrow">Adventra partner entry</p><h1>List your business</h1><p>Tell us what you sell or provide. This guided form is a frontend preview and will not publish a live listing yet.</p>
-          <form onSubmit={(event) => { event.preventDefault(); setOnboardingMessage('Business form submitted for review in preview only. No live listing was created.'); }}>
-            <label>Business name<input name="business" required placeholder="Business or maker name" /></label>
-            <label>Business type<select name="type" required><option>Product seller</option><option>Service provider</option><option>Artisan / maker</option><option>Products and services</option></select></label>
-            <label>Main category<input name="category" required placeholder="For example: Art & Crafts" /></label>
-            <label>Description<textarea name="description" required rows={4} placeholder="Describe products or services" /></label>
-            <label>Contact<input name="contact" required placeholder="Phone, WhatsApp or email" /></label>
-            <label>Location or service area<input name="location" required placeholder="Watamu, Kilifi, etc." /></label>
-            <button type="submit">Submit preview</button>
-            {onboardingMessage && <p role="status">{onboardingMessage}</p>}
-          </form>
-        </section>
+        <div className="px-[6vw] py-12">
+          <h1 className="font-display mb-8 text-[42px] leading-none sm:text-6xl">Sell with Shop Local</h1>
+          <RequestForm title="List your business" text="Tell us what you sell or do, and we’ll help you set up its page." types={['business']} />
+        </div>
         <Footer />
       </main>
     );
@@ -179,8 +166,9 @@ const ShopLocalPage = () => {
         <SiteHeader><Link to="/category/shops/cart" aria-label={`Cart, ${cartCount} items`} className="shop-cart"><ShoppingBag size={21} /><b>{cartCount}</b></Link></SiteHeader>
         <section className="shop-detail">
           <div className="shop-detail-image"><img src={listing.image} alt={listing.name} /><span>DEMO LISTING</span></div>
-          <div className="shop-detail-info"><p className="shop-eyebrow">{listing.category}</p><h1>{listing.name}</h1><p className="shop-detail-seller"><Store size={16} /> {listing.seller}</p><p><MapPin size={16} /> {listing.location}</p><p className="shop-detail-description">{listing.description}</p>{listing.price ? <strong className="shop-detail-price">KES {listing.price}</strong> : <strong className="shop-detail-price">{listing.priceLabel}</strong>}<div className="shop-detail-actions">{listing.kind === 'product' ? <><button type="button" onClick={() => addToCart(listing)}><ShoppingBag size={18} /> Add to cart</button><button type="button" className="shop-wishlist" aria-label="Add to wishlist" onClick={() => toggleWishlist(listing.id)}><Heart size={18} fill={wishlist.includes(listing.id) ? 'currentColor' : 'none'} /></button></> : <button type="button" onClick={() => alert('Preview only: no real enquiry has been sent.')}>{listing.category === 'Transport' ? 'Request a ride' : listing.priceLabel === 'Request a quote' ? 'Request a quote' : listing.category === 'Logistics' ? 'Request delivery' : 'Contact provider'}</button>}</div></div>
+          <div className="shop-detail-info"><p className="shop-eyebrow">{listing.category}</p><h1>{listing.name}</h1><p className="shop-detail-seller"><Store size={16} /> {listing.seller}</p><p><MapPin size={16} /> {listing.location}</p><p className="shop-detail-description">{listing.description}</p>{listing.price ? <strong className="shop-detail-price">KES {listing.price}</strong> : <strong className="shop-detail-price">{listing.priceLabel}</strong>}<div className="shop-detail-actions">{listing.kind === 'product' ? <><button type="button" onClick={() => addToCart(listing)}><ShoppingBag size={18} /> Add to cart</button><button type="button" className="shop-wishlist" aria-label="Add to wishlist" onClick={() => toggleWishlist(listing.id)}><Heart size={18} fill={wishlist.includes(listing.id) ? 'currentColor' : 'none'} /></button></> : <button type="button" onClick={() => document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' })}>{listing.category === 'Transport' ? 'Request a ride' : listing.priceLabel === 'Request a quote' ? 'Request a quote' : listing.category === 'Logistics' ? 'Request delivery' : 'Contact provider'}</button>}</div></div>
         </section>
+        <div className="px-[6vw] pb-16"><RequestForm title={`Ask about ${listing.name}`} text="We’ll check with the seller and come back to you." types={listing.kind === 'product' ? ['question'] : ['service', 'question']} about={{ path: `/category/shops/detail/${listing.id}`, name: listing.name }} /></div>
         <Reviews className="px-[6vw] pb-16" places={[{ subject: `/category/shops/detail/${listing.id}`, place: listing.name }]} />
         <Footer />
       </main>

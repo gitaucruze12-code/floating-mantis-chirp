@@ -1,4 +1,5 @@
 import { getContent } from '@/cms/content';
+import { DEMO, isDemo, isLocal, LOCAL } from '@/services/demoState';
 
 // Talks to the Supabase database set up with supabase/schema.sql.
 // The rules inside the database decide what each person may read or change.
@@ -10,6 +11,8 @@ export class DatabaseError extends Error {
 export interface Connection { url: string; key: string }
 
 export const connection = (): Connection | null => {
+  if (isDemo) return DEMO;
+  if (isLocal) return LOCAL;
   const { url, key } = getContent().database;
   return url && key ? { url, key } : null;
 };
@@ -19,6 +22,7 @@ const TIME_LIMIT = 12000;
 export const request = async <T>(to: Connection, path: string, { method = 'GET', body, token, prefer }: {
   method?: string; body?: unknown; token?: string; prefer?: string;
 } = {}): Promise<T> => {
+  if (isDemo) return await (await import('@/services/demo')).answerDemo(path, method, body) as T;
   let response: Response;
   try {
     response = await fetch(`${to.url}${path}`, {
@@ -46,7 +50,7 @@ export const request = async <T>(to: Connection, path: string, { method = 'GET',
 };
 
 // Visitors can't read back what they send, so nothing is returned.
-export const insert = (to: Connection, table: 'reviews' | 'enquiries', row: object) =>
+export const insert = (to: Connection, table: 'reviews', row: object) =>
   request<null>(to, `/rest/v1/${table}`, { method: 'POST', body: row, prefer: 'return=minimal' });
 
 // Checks what the owner pasted. Returns the problem, or an empty string.

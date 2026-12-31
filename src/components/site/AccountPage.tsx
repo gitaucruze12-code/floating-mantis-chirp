@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import SitePage from '@/components/site/SitePage';
 import { useVisitor, type Visitor } from '@/hooks/useVisitor';
 
@@ -10,19 +10,16 @@ interface AccountPageProps {
   children: (visitor: Visitor) => React.ReactNode;
 }
 
-// The frame for pages in the account menu. Asks people to sign in first.
+// The frame for pages in the account menu. Visitors no longer sign in, so anyone
+// without saved details is sent to their saved places.
 const AccountPage = ({ title, children }: AccountPageProps) => {
   const { visitor } = useVisitor();
+  if (!visitor) return <Navigate to="/dashboard" replace />;
   return (
     <SitePage>
       <div className="mx-auto min-h-[50vh] max-w-3xl pt-6 sm:pt-10">
         <h1 className="font-display mb-8 text-[42px] leading-none sm:text-6xl">{title}</h1>
-        {visitor ? children(visitor) : (
-          <div className="rounded-2xl bg-panel px-6 py-10 text-center">
-            <p className="mb-5 text-lg">Sign in to see this page.</p>
-            <Link to="/auth" className={goldButton}>Sign in</Link>
-          </div>
-        )}
+        {children(visitor)}
       </div>
     </SitePage>
   );

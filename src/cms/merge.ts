@@ -27,7 +27,7 @@ const countTree = (before: Tree = {}, after: Tree = {}) =>
 
 export const countChanges = (before: SiteContent, after: SiteContent) => {
   let total = 0;
-  for (const part of ['text', 'images', 'styles', 'theme', 'contact', 'database'] as const) {
+  for (const part of ['text', 'images', 'styles', 'theme', 'database', 'contact'] as const) {
     total += countTree(before[part] as Tree, after[part] as Tree);
   }
   for (const section of new Set([...Object.keys(before.listings), ...Object.keys(after.listings)])) {

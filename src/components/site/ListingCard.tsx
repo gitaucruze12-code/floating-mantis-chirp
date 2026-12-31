@@ -9,6 +9,7 @@ export interface Listing {
   note?: string;
   image: string;
   path: string;
+  badges?: string[];
 }
 
 interface ListingCardProps {
@@ -20,7 +21,12 @@ interface ListingCardProps {
 const ListingCard = ({ listing, saved, onToggleSaved }: ListingCardProps) => (
   <article className="relative">
     <Link to={listing.path} className="group block">
-      <span className="block aspect-square overflow-hidden rounded-xl bg-[#E4DCCB]">
+      <span className="relative block aspect-square overflow-hidden rounded-xl bg-[#E4DCCB]">
+        {listing.badges && (
+          <span className="absolute bottom-2 left-2 z-10 flex flex-wrap gap-1">
+            {listing.badges.map((badge) => <span key={badge} className={`rounded-full px-3 py-1 text-xs font-bold shadow ${badge === 'On offer' ? 'bg-gold text-ink' : badge === 'Sold' || badge === 'Booked' ? 'bg-navy text-white' : 'bg-ivory text-navy'}`}>{badge}</span>)}
+          </span>
+        )}
         <img src={listing.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
       </span>
       <span className="mt-3 block text-sm font-semibold text-[#7A5410]">{listing.label}</span>

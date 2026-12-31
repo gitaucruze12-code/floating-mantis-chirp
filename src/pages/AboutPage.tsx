@@ -10,7 +10,7 @@ import shopImage from '@/assets/images/home/shop.jpg';
 const criteria = [
   ['Registered business', 'Legally registered to operate in Kenya.'],
   ['Honest photos', 'Clear pictures that show the real place.'],
-  ['Someone who answers', 'A working WhatsApp Business number.'],
+  ['Someone who answers', 'A working phone number and quick replies.'],
   ['Good for Watamu', 'Local jobs, local suppliers or care for nature.'],
   ['A good name', 'A fair record with past guests.'],
 ];

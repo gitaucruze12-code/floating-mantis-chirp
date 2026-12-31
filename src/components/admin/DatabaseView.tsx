@@ -4,8 +4,9 @@ import { getBaseListings, type ListingRecord } from '@/cms/content';
 import { sections } from '@/cms/listingFields';
 import { inputClass, primaryButton, quietButton } from '@/components/admin/controls';
 import DatabaseGate, { type Call, RowsStatus, useRows } from '@/components/admin/DatabaseGate';
-import type { Enquiry } from '@/components/admin/RequestsList';
+import { requestQuery, type VisitorRequest } from '@/components/admin/requestStats';
 import { useAdmin } from '@/components/admin/useAdmin';
+import { isLocal } from '@/services/demoState';
 import { connectionProblem } from '@/services/database';
 import type { Review } from '@/services/reviews';
 import schema from '../../../supabase/schema.sql?raw';
@@ -33,9 +34,28 @@ const Table = ({ name, rows }: { name: string; rows: Cells[] }) => {
   );
 };
 
-const OnlineTable = ({ call, table }: { call: Call; table: 'reviews' | 'enquiries' }) => {
-  const { rows, problem, load } = useRows<Review | Enquiry>(call, table);
+const OnlineTable = ({ call, table }: { call: Call; table: 'reviews' | 'requests' }) => {
+  const { rows, problem, load } = useRows<Review | VisitorRequest>(call, table, table === 'requests' ? requestQuery : undefined);
   return <><RowsStatus problem={problem} loading={!rows} onRetry={load} />{rows && <Table name={table} rows={rows as unknown as Cells[]} />}</>;
+};
+
+// Turns the test data into one file that Supabase can run.
+const Export = ({ call }: { call: Call }) => {
+  const [problem, setProblem] = useState('');
+  const download = async () => {
+    setProblem('');
+    try {
+      const address = URL.createObjectURL(new Blob([await call<string>('/rest/v1/export')], { type: 'application/sql' }));
+      Object.assign(document.createElement('a'), { href: address, download: 'adventra-test-data.sql' }).click();
+      window.setTimeout(() => URL.revokeObjectURL(address), 1000);
+    } catch (error) { setProblem((error as Error).message); }
+  };
+  return (
+    <div>
+      <button type="button" onClick={download} className={primaryButton}>Export for Supabase</button>
+      {problem && <p role="alert" className="mt-2 font-semibold text-[#A33D2C]">{problem}</p>}
+    </div>
+  );
 };
 
 const Setup = () => {
@@ -109,7 +129,7 @@ const DatabaseView = () => {
     return { id: section.id as string, label: section.label, rows };
   });
   const [open, setOpen] = useState<string>(listingTables[0].id);
-  const tables = [...listingTables.map(({ id, label, rows }) => ({ id, label, count: rows.length })), { id: 'reviews', label: 'Reviews', count: null }, { id: 'enquiries', label: 'Requests', count: null }];
+  const tables = [...listingTables.map(({ id, label, rows }) => ({ id, label, count: rows.length })), { id: 'reviews', label: 'Reviews', count: null }, { id: 'requests', label: 'Requests', count: null }];
   const listing = listingTables.find((table) => table.id === open);
 
   return (
@@ -118,13 +138,19 @@ const DatabaseView = () => {
         <h1 className="font-display text-4xl">Database</h1>
         <p className="mt-2 max-w-3xl text-lg leading-snug">Listings are kept in your GitHub repository and change when you publish. Reviews and requests from visitors are kept in the online database{content.database.url ? '.' : ', which isn’t set up yet.'}</p>
       </div>
+      {isLocal && (
+        <div className="space-y-4 rounded-xl bg-sand p-5 sm:p-6">
+          <p className="max-w-3xl text-lg leading-snug">You are using the test database on this computer. To move its reviews, requests and notes later, run the Supabase setup code first, then run the exported file in Supabase’s SQL Editor.</p>
+          <DatabaseGate offline={null}>{(call) => <Export call={call} />}</DatabaseGate>
+        </div>
+      )}
       <Setup />
       <div role="group" aria-label="Table" className="flex flex-wrap gap-2">
         {tables.map(({ id, label, count }) => <button key={id} type="button" aria-pressed={open === id} onClick={() => setOpen(id)} className={`min-h-11 rounded-full border px-5 font-semibold ${open === id ? 'border-navy bg-navy text-white' : 'border-navy/30 hover:border-navy'}`}>{label}{count !== null && ` (${count})`}</button>)}
       </div>
       {listing
         ? <Table name={listing.label} rows={listing.rows} />
-        : <DatabaseGate offline={<p className="text-lg">This table opens once the online database is set up.</p>}>{(call) => <OnlineTable key={open} call={call} table={open as 'reviews' | 'enquiries'} />}</DatabaseGate>}
+        : <DatabaseGate offline={<p className="text-lg">This table opens once the online database is set up.</p>}>{(call) => <OnlineTable key={open} call={call} table={open as 'reviews' | 'requests'} />}</DatabaseGate>}
     </div>
   );
 };

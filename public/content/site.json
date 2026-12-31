@@ -4,5 +4,9 @@
   "images": {},
   "styles": {},
   "theme": {},
-  "listings": {}
+  "listings": {},
+  "database": {
+    "url": "https://mqdbbfbvlqxrcjrvrspk.supabase.co",
+    "key": "sb_publishable_VydARgVjGr44UBhXWBMlNg_w1A2HV4J"
+  }
 }

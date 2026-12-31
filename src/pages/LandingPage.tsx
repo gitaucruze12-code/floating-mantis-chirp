@@ -1,6 +1,7 @@
+import LanguagePicker from '@/components/site/LanguagePicker';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, User } from 'lucide-react';
+import { ArrowRight, } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { isPreview } from '@/cms/content';
 import { editableText } from '@/cms/editable';
@@ -10,7 +11,6 @@ import { siteConfig } from '@/config/site';
 import { getPageTagline } from '@/lib/pageTagline';
 import SearchDialog from '@/components/SearchDialog';
 import { useEndlessRail } from '@/hooks/useEndlessRail';
-import wageniCover from '@/assets/images/home/wageni.jpg';
 import { photoUrl } from '@/data/photos';
 import tastyCover from '@/assets/images/home/tasty.jpg';
 import blueCover from '@/assets/images/home/blue.jpg';
@@ -19,9 +19,8 @@ import heartCover from '@/assets/images/home/heart.jpg';
 import shopCover from '@/assets/images/home/shop-large.jpg';
 
 const categories = [
-  { id: 'accommodation', area: 'Watamu coast', name: 'Property & Accommodation', image: photoUrl('watamu-beach') },
+  { id: 'accommodation', area: 'Watamu coast', name: 'Property & Stay', image: photoUrl('watamu-beach') },
   { id: 'safari', area: 'Wild land, blue ocean', name: 'Safari & Blue', image: blueCover },
-  { id: 'realestate', area: 'Watamu homes', name: 'Wageni Stay', image: wageniCover },
   { id: 'bars', area: 'Sunset spots', name: 'Vibe', image: vibeCover },
   { id: 'restaurants', area: 'Local tables', name: 'Tasty', image: tastyCover },
   { id: 'shops', area: 'Watamu market', name: 'SHOP LOCAL', image: shopCover },
@@ -40,11 +39,7 @@ const SLAB = '"Alfa Slab One", serif';
 const titles: Record<string, { heading: string; card: string; lines: TitleLine[] }> = {
   accommodation: { heading: 'text-[52px] leading-[.92] sm:text-[58px]', card: 'text-[18px] leading-[1.05]', lines: [
     { words: 'Property &', font: MARCELLUS, color: '#A8BDA8', big: '', small: '' },
-    { words: 'Accommodation', font: CORMORANT, color: '#E8DDC7', italic: true, big: 'text-[35px] sm:text-[42px]', small: 'text-[13px] normal-case' },
-  ] },
-  realestate: { heading: 'text-[92px] leading-[.82]', card: 'text-[26px] leading-[.95]', lines: [
-    { words: 'Wageni', font: BEBAS, color: '#FFF9F0', big: '', small: '' },
-    { words: 'Stay', font: CORMORANT, color: '#FFF9F0', italic: true, big: 'text-[35px] sm:text-[42px]', small: '' },
+    { words: 'Stay', font: CORMORANT, color: '#E8DDC7', italic: true, big: 'text-[35px] sm:text-[42px]', small: 'text-[13px] normal-case' },
   ] },
   safari: { heading: 'text-[44px] leading-[.88] sm:text-[66px]', card: 'text-[20px] leading-[.95]', lines: [
     { words: 'Safari &', font: SLAB, color: '#F06445', big: '', small: '' },
@@ -131,7 +126,8 @@ const LandingPage = () => {
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <SearchDialog className="grid h-11 w-11 place-items-center rounded-full border border-white/0 transition hover:border-white/40" />
-            <AccountMenu><Link to="/auth" aria-label="Sign in" className="grid h-11 w-11 place-items-center rounded-full border border-white/0 transition hover:border-white/40"><User size={20} /></Link></AccountMenu>
+            <LanguagePicker className="text-white" />
+            <AccountMenu>{null}</AccountMenu>
           </div>
         </div>
       </header>
@@ -157,7 +153,7 @@ const LandingPage = () => {
         </p>
         <div className="mt-7 flex items-center gap-4">
           <Link
-            to={current.id === 'realestate' ? '/wageni' : `/category/${current.id}`}
+            to={`/category/${current.id}`}
             aria-label={`Open ${current.name}`}
             style={{
               backgroundColor: buttonColour,
@@ -165,7 +161,7 @@ const LandingPage = () => {
             }}
             className="grid h-12 w-12 place-items-center rounded-full text-white shadow-[0_12px_30px_rgba(0,0,0,.22)] transition-[transform,background-color] duration-500 hover:scale-105"
           ><ArrowRight size={20} /></Link>
-          <Link to="/home" className="grid h-12 w-[180px] place-items-center rounded-full border border-white/80 text-sm font-semibold">Open</Link>
+          <Link to="/home" className="shine-button grid h-12 w-[180px] place-items-center rounded-full border border-white/40 text-sm font-semibold">Open</Link>
         </div>
       </section>
 
@@ -186,7 +182,7 @@ const LandingPage = () => {
             return (
               <Link
                 key={`${category.id}-${index}`}
-                to={category.id === 'realestate' ? '/wageni' : `/category/${category.id}`}
+                to={`/category/${category.id}`}
                 draggable={false}
                 aria-hidden={isCopy || undefined}
                 tabIndex={isCopy ? -1 : undefined}

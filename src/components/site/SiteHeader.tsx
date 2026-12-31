@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
+import LanguagePicker from '@/components/site/LanguagePicker';
 import AccountMenu from '@/components/site/AccountMenu';
 import BrandLogo from '@/components/BrandLogo';
 
@@ -10,12 +11,9 @@ const SiteHeader = ({ children }: { children?: React.ReactNode }) => (
       <Link to="/home" aria-label="Adventra home"><BrandLogo /></Link>
       <div className="ml-auto flex items-center gap-2">
         {children}
+        <LanguagePicker />
         <Link to="/dashboard" aria-label="Saved places" className="grid h-11 w-11 place-items-center rounded-full hover:bg-panel"><Heart size={21} /></Link>
-        <AccountMenu>
-          <Link to="/auth" className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-gold px-5 text-sm font-semibold text-ink hover:bg-gold-light">
-            Sign in
-          </Link>
-        </AccountMenu>
+        <AccountMenu>{null}</AccountMenu>
       </div>
     </div>
   </header>

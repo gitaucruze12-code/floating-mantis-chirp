@@ -6,6 +6,7 @@ import FilterChips from '@/components/site/FilterChips';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
 import PhotoSlideshow from '@/components/site/PhotoSlideshow';
+import RequestForm from '@/components/site/RequestForm';
 import Reviews from '@/components/site/Reviews';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
@@ -119,6 +120,7 @@ const DestinationPage = ({ slug }: { slug: string }) => {
         </div>
       </article>
 
+      <RequestForm title={`Plan ${item.name}`} text="Give us a date and we’ll come back with guides, times and prices." types={['trip']} about={{ path, name: item.name }} />
       <Reviews places={[{ subject: path, place: item.name }]} />
 
       <section>
@@ -198,6 +200,8 @@ const SafariPage = () => {
           </div>
         ))}
       </section>
+
+      <RequestForm title="Let us plan your trip" text="Tell us where and when, and we’ll come back with guides, times and prices." types={['trip']} />
 
       <section className="rounded-2xl bg-panel p-5 sm:p-8">
         <SectionHeading title="What’s in season" text={`It’s ${months[thisMonth - 1]} now. Nature keeps its own calendar, so treat these as the likely months.`} />

@@ -10,7 +10,7 @@ import Reviews from '@/components/site/Reviews';
 import ScrollRow from '@/components/site/ScrollRow';
 import SiteHeader from '@/components/site/SiteHeader';
 import { photoUrl, smallPhotoUrl } from '@/data/photos';
-import { propertyListings } from '@/data/propertyData';
+import { propertyListings, toPropertyCard } from '@/data/propertyData';
 import { getSafariDestination } from '@/data/safariDestinations';
 import { tastyVenues } from '@/data/tastyData';
 import { useSavedPlaces } from '@/hooks/useSavedPlaces';
@@ -26,27 +26,14 @@ const smaller = (url: string) => url.replace(/w=\d+/, 'w=700');
 
 const sections = [
   { title: 'Safari & Blue', note: 'Wildlife, reefs and day trips', image: photoUrl('dhow'), path: '/category/safari', wide: true },
-  { title: 'Property', note: 'Villas to rent or buy', image: photoUrl('watamu-beach'), path: '/category/accommodation' },
-  { title: 'Wageni Stay', note: 'Homes and apartments', image: wageniImage, path: '/wageni' },
+  { title: 'Property & Stay', note: 'Stay, rent or buy a home', image: wageniImage, path: '/category/accommodation', wide: true },
   { title: 'Vibe', note: 'Bars and nightlife', image: vibeImage, path: '/category/bars' },
   { title: 'Tasty', note: 'Places to eat', image: tastyImage, path: '/category/restaurants' },
   { title: 'Shop Local', note: 'Crafts and services', image: shopImage, path: '/category/shops' },
   { title: 'Heart', note: 'People and culture', image: smallPhotoUrl('hando'), path: '/category/local' },
 ];
 
-const stays: Listing[] = propertyListings.map((item) => ({
-  title: item.name,
-  label: item.purpose === 'Rent' ? `${item.type} to rent` : `${item.type} for sale`,
-  detail: [
-    `${item.bedrooms} ${item.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`,
-    item.pool && 'Pool',
-    item.seaView && 'Sea view',
-    item.area,
-  ].filter(Boolean).join(' · '),
-  note: item.price,
-  image: smaller(item.photos[0] ?? ''),
-  path: `/category/accommodation/${item.id}`,
-}));
+const stays: Listing[] = propertyListings.map(toPropertyCard);
 
 const tripSlugs = ['safari-blue', 'amboseli', 'turtle-conservation-visit', 'gede-ruins', 'scuba-diving', 'marafa-hell-s-kitchen', 'whale-watching', 'maasai-mara'];
 
@@ -86,8 +73,8 @@ const reviewPlaces = [
 ];
 
 const people = [
-  { name: 'Emmanuel Gitau', role: 'Founder and developer', text: 'Building one welcoming place for travellers, local businesses and creators.', image: emmanuelImage },
-  { name: 'Director Kelly', role: 'Photography and film', text: 'Creating the pictures that make people want to visit.', image: kellyImage },
+  { name: 'Emmanuel Gitau', role: 'Founder and Director', text: '“I started Adventra because the best of Watamu shouldn’t depend on who you happen to know. Come as a visitor, and leave feeling you belong.”', image: emmanuelImage },
+  { name: 'Director Kelly', role: 'Director of Photography and Film', text: '“I want you to feel the salt air before you’ve even packed. Every frame is an invitation: come and see it for yourself.”', image: kellyImage },
 ];
 
 interface RowProps {
@@ -163,7 +150,7 @@ const HomePage = () => {
             </div>
           </section>
 
-          <ListingRow title="Places to stay" text="Villas and apartments around Watamu" listings={stays} more={{ label: 'See all', path: '/category/accommodation' }} {...rowProps} />
+          <ListingRow title="Places to stay" text="Villas, apartments and studios around Watamu" listings={stays} more={{ label: 'See all', path: '/category/accommodation' }} {...rowProps} />
 
           <PromoBanner
             tone="sand"

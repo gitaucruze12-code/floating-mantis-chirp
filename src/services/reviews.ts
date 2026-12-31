@@ -1,6 +1,6 @@
 import { connection, insert, request } from '@/services/database';
 
-export interface NewReview { subject: string; place: string; name: string; rating: number; body: string }
+export interface NewReview { subject: string; place: string; name: string; rating: number; body: string; photo?: string }
 export interface Review extends NewReview { id: string; created_at: string; status: 'pending' | 'approved' }
 
 const STORAGE_KEY = 'adventra-my-reviews';

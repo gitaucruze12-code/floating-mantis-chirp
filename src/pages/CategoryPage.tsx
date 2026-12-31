@@ -22,7 +22,7 @@ const categoryTitles: Record<string, string> = {
   bars: 'Vibe',
   local: 'Heart',
   shops: 'The Souk',
-  realestate: 'Wageni',
+  realestate: 'Property & Stay',
 };
 
 const CategoryPage = () => {
@@ -169,7 +169,7 @@ const CategoryPage = () => {
                         <div><span className="text-xs text-navy uppercase tracking-widest block mb-1">Starting from</span><p className="text-2xl font-black text-navy">{isResident ? 'KES 5,000' : '$50'}</p></div>
                         <div className="w-full md:w-auto bg-[#25D366]/90 backdrop-blur-md text-white font-black px-5 sm:px-8 py-4 whitespace-nowrap rounded-full flex items-center justify-center gap-2 shadow-lg border border-white/20 group/btn relative overflow-hidden">
                           <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
-                          <WhatsAppIcon className="w-5 h-5" /> BOOK VIA WHATSAPP
+                          SEND A REQUEST
                         </div>
                       </div>
                     </div>

@@ -4,11 +4,15 @@ import TextPage from '@/components/site/TextPage';
 const PrivacyPage = () => (
   <TextPage
     title="Privacy Policy"
-    intro="ADVENTRA respects your privacy. This policy explains what data we collect, how it is used, and how your information is protected."
+    intro="This explains what ADVENTRA collects, why, and your rights under Kenya’s Data Protection Act, 2019. Last updated 31 December 2026."
     sections={[
-      ['Data Collection', 'We collect only the details needed for sign-in, partner registration, and content management on the dashboard, plus what you choose to send us in a form or a review. Approved reviews show your name to everyone.'],
-      ['How We Use Data', 'User credentials are used for secure access. Business listings and contact details are displayed to site visitors as part of the directory experience.'],
-      ['Security', 'We use standard security practices to protect site data and prevent unauthorized access.'],
+      ['What we collect', 'Only what you send: your name, phone number, email if you give it, the home or service you asked about, your dates and your message. A review includes the name you choose and your words, which everyone can see once approved.'],
+      ['Why we use it', 'To answer your request, arrange what you asked for, and keep a record of it. We do not sell your details or use them for advertising.'],
+      ['Who sees it', 'Our team, and the owner or provider of what you asked about when that is needed to arrange it. Requests are stored with Supabase, our database provider, which may process them outside Kenya.'],
+      ['WhatsApp', 'If you tap WhatsApp, a chat opens in that app with a short message you can change before sending. WhatsApp’s own privacy policy applies there.'],
+      ['Other services', 'Some pictures load from Unsplash and the site is delivered by our hosting provider. Like any website, they receive your IP address when your browser asks for a file.'],
+      ['How long', 'We keep requests as long as needed to serve you and to meet legal and accounting duties, then delete them.'],
+      ['Your rights', 'You may ask to see, correct or delete your information, or object to how we use it, through the Contact us page. You may also complain to the Office of the Data Protection Commissioner.'],
     ]}
   />
 );

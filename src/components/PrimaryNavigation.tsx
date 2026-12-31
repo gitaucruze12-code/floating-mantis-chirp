@@ -1,11 +1,11 @@
+import { isPreview } from '@/cms/content';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const navigationItems = [
   { label: 'Home', path: '/home' },
-  { label: 'Property', path: '/category/accommodation' },
-  { label: 'Wageni Stay', path: '/wageni' },
+  { label: 'Property & Stay', path: '/category/accommodation' },
   { label: 'Safari & Blue', path: '/category/safari' },
   { label: 'Vibe', path: '/category/bars' },
   { label: 'Tasty', path: '/category/restaurants' },
@@ -13,20 +13,17 @@ const navigationItems = [
   { label: 'Heart', path: '/category/local' },
 ];
 
-// Sign in is a full-screen photo; every other page has a light header.
-const hasLightHeader = (pathname: string) => pathname !== '/auth';
-
 // The one top menu, shared by every page so it stays still while pages change.
 const PrimaryNavigation = () => {
   const { pathname } = useLocation();
 
   // The landing page is a full-screen welcome with no menu, and the admin has its own.
-  if (pathname === '/' || pathname.startsWith('/admin')) return null;
+  if (isPreview || pathname === '/' || pathname.toLowerCase().startsWith('/admin')) return null;
 
   return (
     <nav
       aria-label="Primary"
-      className={`absolute left-1/2 top-0 z-[75] hidden h-20 -translate-x-1/2 items-center gap-5 whitespace-nowrap transition-colors duration-500 [view-transition-name:primary-menu] lg:flex xl:gap-7 ${hasLightHeader(pathname) ? 'text-navy' : 'text-white'}`}
+      className={`absolute left-1/2 top-0 z-[75] hidden h-20 -translate-x-1/2 items-center gap-5 whitespace-nowrap transition-colors duration-500 [view-transition-name:primary-menu] lg:flex xl:gap-7 text-navy`}
     >
       {navigationItems.map((item) => {
         const active = pathname === item.path || pathname.startsWith(`${item.path}/`);

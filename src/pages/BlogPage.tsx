@@ -8,8 +8,8 @@ import emmanuelImage from '@/assets/images/blog/emmanuel.png';
 import kellyImage from '@/assets/images/blog/kelly.png';
 
 const profiles = [
-  { name: 'Emmanuel Gitau', role: 'Founder and developer', bio: 'Emmanuel built Adventra to be one welcoming place where travellers, local businesses and creators grow together.', quote: 'Every journey deserves a door that opens for everyone. We build that door.', image: emmanuelImage },
-  { name: 'Director Kelly', role: 'Photography and film', bio: 'Kelly photographs and films the businesses on Adventra, making clear, honest pictures that make people want to visit.', quote: 'We don’t just take pictures. We frame the feeling that makes someone say, take me there.', image: kellyImage },
+  { name: 'Emmanuel Gitau', role: 'Founder and Director', bio: 'I built Adventra so that a guest can find a home, a boat, a good meal and a great night in one place, and so that the local people behind them are seen and paid for their work.', quote: 'Watamu opened its doors to us. My job is to hold them open for everyone who comes next.', image: emmanuelImage },
+  { name: 'Director Kelly', role: 'Director of Photography and Film', bio: 'I photograph and film the places and people on Adventra honestly, so what you see on your screen is what greets you when you arrive.', quote: 'A good picture doesn’t sell you a place. It makes you miss it before you’ve been.', image: kellyImage },
 ];
 
 const stories = [

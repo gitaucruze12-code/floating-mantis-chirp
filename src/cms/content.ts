@@ -1,7 +1,7 @@
 // Everything the admin can change lives in one file, public/content/site.json.
 // It is loaded before the site starts, so pages and listing data can read it directly.
 
-export type SectionId = 'property' | 'stay' | 'tasty' | 'safari' | 'bars' | 'shop';
+export type SectionId = 'events' | 'property' | 'tasty' | 'safari' | 'bars' | 'shop';
 export type ListingRecord = Record<string, unknown>;
 
 export interface TextStyle {
@@ -34,9 +34,10 @@ export interface SiteContent {
   styles: Record<string, TextStyle>;
   theme: Theme;
   listings: Partial<Record<SectionId, ListingChanges>>;
-  contact: { whatsapp?: string }; // digits only, with country code
   // The online database. The key is the public one, so it is safe in this file.
   database: { url?: string; key?: string };
+  // How visitors reach the owner.
+  contact: { whatsapp?: string; phone?: string; email?: string };
 }
 
 export interface Draft {
@@ -47,7 +48,7 @@ export interface Draft {
 
 export const CONTENT_PATH = 'public/content/site.json';
 
-export const emptyContent = (): SiteContent => ({ version: 1, text: {}, images: {}, styles: {}, theme: {}, listings: {}, contact: {}, database: {} });
+export const emptyContent = (): SiteContent => ({ version: 1, text: {}, images: {}, styles: {}, theme: {}, listings: {}, database: {}, contact: {} });
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -56,7 +57,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 export const normaliseContent = (value: unknown): SiteContent => {
   const content = emptyContent();
   if (!isObject(value)) return content;
-  for (const part of ['text', 'images', 'styles', 'theme', 'listings', 'contact', 'database'] as const) {
+  for (const part of ['text', 'images', 'styles', 'theme', 'listings', 'database', 'contact'] as const) {
     if (isObject(value[part])) (content as unknown as Record<string, unknown>)[part] = value[part];
   }
   return content;

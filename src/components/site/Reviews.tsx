@@ -3,6 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { isPreview } from '@/cms/content';
+import { Avatar } from '@/components/site/AccountMenu';
+import PhotoInput from '@/components/site/PhotoInput';
 import SectionHeading from '@/components/site/SectionHeading';
 import { useVisitor } from '@/hooks/useVisitor';
 import { deleteOwnReview, ownReviews, publishedReviews, sendReview } from '@/services/reviews';
@@ -48,6 +50,7 @@ const Reviews = ({ places, everyPlace = false, title = 'Reviews', className = ''
   const [writing, setWriting] = useState(false);
   const [rating, setRating] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [photo, setPhoto] = useState('');
   const [error, setError] = useState('');
   const [thanks, setThanks] = useState('');
 
@@ -62,7 +65,8 @@ const Reviews = ({ places, everyPlace = false, title = 'Reviews', className = ''
     setBusy(true);
     setError('');
     try {
-      const where = await sendReview({ subject: about.subject, place: about.place, name, rating, body });
+      const where = await sendReview({ subject: about.subject, place: about.place, name, rating, body, ...(photo && { photo }) });
+      setPhoto('');
       setThanks(where === 'database' ? 'Thank you. Your review will appear once Adventra has approved it.' : 'Your review is saved on this device. Only you can see it until reviews go online.');
       setOwn(ownReviews(subject));
       setWriting(false);
@@ -90,6 +94,7 @@ const Reviews = ({ places, everyPlace = false, title = 'Reviews', className = ''
           <div className="sm:col-span-2"><RatingInput value={rating} onChange={(value) => { setRating(value); setError(''); }} /></div>
           {places.length > 1 && <label className="font-semibold">What is it about?<select name="subject" className={field}>{places.map((item) => <option key={item.subject} value={item.subject}>{item.place}</option>)}</select></label>}
           <label className="font-semibold">Your name, as others will see it<input name="name" maxLength={60} defaultValue={visitor?.name} autoComplete="name" className={field} /></label>
+          <PhotoInput value={photo} onChange={setPhoto} />
           <label className="font-semibold sm:col-span-2">Your review<textarea name="body" rows={4} maxLength={1500} className={field} /></label>
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
             <button type="submit" disabled={busy} className="min-h-12 rounded-full bg-navy px-7 font-bold text-white disabled:opacity-60">Post review</button>
@@ -105,7 +110,7 @@ const Reviews = ({ places, everyPlace = false, title = 'Reviews', className = ''
             <li key={review.id} className="flex flex-col rounded-2xl bg-panel p-6">
               <Stars rating={review.rating} />
               <p className="mt-3 whitespace-pre-line break-words text-lg leading-snug">{review.body}</p>
-              <p className="mt-auto pt-5 font-bold">{review.name}</p>
+              <div className="mt-auto flex items-center gap-3 pt-5"><Avatar visitor={{ name: review.name, email: '', photo: review.photo }} /><p className="font-bold">{review.name}</p></div>
               <p className="text-[#4F6670]">
                 {everyPlace && <><Link to={review.subject} className="underline underline-offset-4">{review.place}</Link>, </>}
                 <time dateTime={review.created_at}>{new Date(review.created_at).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</time>

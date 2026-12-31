@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Clock, Heart, MapPin, Search } from 'lucide-react';
-import EnquiryForm, { Field } from '@/components/site/EnquiryForm';
 import { type Listing } from '@/components/site/ListingCard';
 import ListingGrid from '@/components/site/ListingGrid';
 import PageHero from '@/components/site/PageHero';
+import RequestForm from '@/components/site/RequestForm';
 import Reviews from '@/components/site/Reviews';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
@@ -82,6 +82,7 @@ const RestaurantPage = ({ slug }: { slug: string }) => {
           </div>
         </div>
       </article>
+      <RequestForm title={`Book a table at ${venue.name}`} text="We’ll check with the restaurant and confirm with you." types={['table']} about={{ path, name: venue.name }} />
       <Reviews places={[{ subject: path, place: venue.name }]} />
       <section>
         <SectionHeading title="In the same mood" />
@@ -143,13 +144,7 @@ const TastyPage = () => {
         </dl>
       </section>
 
-      <EnquiryForm title="A chef in your kitchen" text="Dinner at your villa, a birthday, or a table by the sea." action="Ask for a chef" detailsLabel="Food you love, allergies, the occasion">
-        <Field label="Your name" name="name" required autoComplete="name" />
-        <Field label="Phone or WhatsApp" name="phone" type="tel" required autoComplete="tel" />
-        <Field label="Date" name="date" type="date" required />
-        <Field label="Guests" name="guests" type="number" min="1" required />
-        <Field label="Where in Watamu?" name="location" required wide />
-      </EnquiryForm>
+      <RequestForm title="A table, or a chef in your kitchen" text="Dinner by the sea, or cooked for you at your villa. Tell us which and when." types={['table', 'chef']} />
     </SitePage>
   );
 };
