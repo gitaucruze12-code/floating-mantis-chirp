@@ -4,7 +4,17 @@
   "images": {},
   "styles": {},
   "theme": {},
-  "listings": {},
+  "listings": {
+    "property": {
+      "added": {},
+      "changed": {
+        "white-house": {
+          "onOffer": true
+        }
+      },
+      "hidden": {}
+    }
+  },
   "database": {
     "url": "https://mqdbbfbvlqxrcjrvrspk.supabase.co",
     "key": "sb_publishable_VydARgVjGr44UBhXWBMlNg_w1A2HV4J"
