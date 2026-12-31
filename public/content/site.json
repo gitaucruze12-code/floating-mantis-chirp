@@ -4,5 +4,16 @@
   "images": {},
   "styles": {},
   "theme": {},
-  "listings": {}
+  "listings": {
+    "property": {
+      "added": {},
+      "changed": {
+        "white-house": {
+          "onOffer": true
+        }
+      },
+      "hidden": {}
+    }
+  },
+  "database": {}
 }
