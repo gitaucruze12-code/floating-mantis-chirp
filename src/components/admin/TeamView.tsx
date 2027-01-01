@@ -16,7 +16,7 @@ const Contact = () => {
   return (
     <section className="space-y-3 rounded-xl bg-panel p-5">
       <h2 className="font-display text-2xl">How visitors reach you</h2>
-      <p>Used by the WhatsApp and call buttons on each home. Press Publish afterwards.</p>
+      <p>The WhatsApp number is for the round button on every page, and the phone number for the call link on each home. Press Publish afterwards.</p>
       <div className="grid gap-4 sm:grid-cols-3">
         {([['whatsapp', 'WhatsApp number', '+254712345678'], ['phone', 'Phone number', '+254712345678'], ['email', 'Email', 'hello@example.com']] as const).map(([key, label, hint]) => (
           <label key={key} className="font-semibold">{label}<input value={contact[key] ?? ''} placeholder={hint} onChange={(event) => set(key, event.target.value)} className={`${inputClass} mt-1`} /></label>

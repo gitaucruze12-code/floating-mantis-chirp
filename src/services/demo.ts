@@ -87,6 +87,11 @@ export const answerDemo = async (path: string, method: string, body: unknown): P
   const stamp = { id: crypto.randomUUID(), created_at: new Date().toISOString() };
   if (url.pathname.endsWith('/rpc/list_team')) return [{ user_id: 'demo', email: 'you@example.com', role: 'owner', permissions: [] }];
   if (url.pathname.endsWith('/rpc/save_staff')) return false;
+  if (url.pathname.endsWith('/rpc/visit_stats')) return {
+    online: 3, today: { visitors: 24, views: 81 }, week: { visitors: 140, views: 512 }, month: { visitors: 590, views: 2240 },
+    pages: [['/', 590, 430], ['/home', 470, 360], ['/category/accommodation', 390, 240], ['/category/safari', 260, 170], ['/category/restaurants', 180, 130]]
+      .map(([page, views, visitors]) => ({ path: page, views, visitors })),
+  };
   (store as unknown as Record<string, unknown[]>).bookings ??= [];
 
   if (target === 'send_request') {

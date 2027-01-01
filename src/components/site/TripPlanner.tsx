@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import SafariBanner from '@/components/site/SafariBanner';
 import RequestForm from '@/components/site/RequestForm';
-import { currency, money } from '@/lib/money';
 import { beachStays, excursions, safariExcludes, safariIncludes, safariPackages, transfers } from '@/data/safariPackages';
 
 const field = 'mt-1 block min-h-12 w-full rounded-xl border border-navy/30 bg-ivory px-4 py-3 text-base font-normal text-navy';
-const euro = (amount: number) => money(amount, 'EUR');
-// What the admin receives stays in euros, whatever the visitor looks at.
-const inEuros = (amount: number) => `€${amount.toLocaleString('en-GB')}`;
+// Safari prices stay in euros, whatever currency the visitor chose.
+const euro = (amount: number) => `€${amount.toLocaleString('en-GB')}`;
 const count = (value: string, min: number, max: number) => Math.min(max, Math.max(min, Math.floor(Number(value)) || min));
 
 interface Line { label: string; amount: number | null; each?: number } // null: quoted by hand
@@ -48,15 +46,14 @@ const TripPlanner = () => {
 
   const total = lines.reduce((sum, line) => sum + (line.amount ?? 0), 0);
   const unpriced = lines.some((line) => line.amount === null);
-  const totalText = `${inEuros(total)}${unpriced ? ' plus items to be quoted' : ''}`;
+  const totalText = `${euro(total)}${unpriced ? ' plus items to be quoted' : ''}`;
 
   const summary: Record<string, string> = {
     Date: date || 'Not chosen yet',
     People: `${adults} adult${adults === 1 ? '' : 's'}${children ? `, ${children} child${children === 1 ? '' : 'ren'}` : ''}`,
     ...(safari && stay ? { Safari: `${safari.name}, ${safari.nights} night${safari.nights === 1 ? '' : 's'}`, Lodges: stay.lodges } : {}),
-    'Price breakdown': lines.map((line) => `${line.label} = ${line.amount === null ? 'to be quoted' : inEuros(line.amount)}`).join('; '),
+    'Price breakdown': lines.map((line) => `${line.label} = ${line.amount === null ? 'to be quoted' : euro(line.amount)}`).join('; '),
     Estimate: totalText,
-    ...(currency !== 'EUR' ? { 'Visitor saw the total as': euro(total) } : {}),
   };
 
   return (
@@ -139,7 +136,6 @@ const TripPlanner = () => {
             )}
             <p className="mt-5 flex items-baseline justify-between gap-4 border-t border-white/30 pt-4"><span>Total</span><strong className="text-3xl text-gold">{euro(total)}</strong></p>
             {unpriced && <p className="mt-1 text-sm">Plus the items marked “To quote”.</p>}
-            {currency !== 'EUR' && <p className="mt-2 text-sm">Converted at an approximate rate. We quote in euros. {currency !== 'KES' && <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer" className="underline">Rates by Exchange Rate API</a>}</p>}
             <p className="mt-3 text-sm text-white/90">An estimate, not a booking. Rates change with season, park fees and availability, and we confirm the price before you pay.</p>
             {lines.length > 0 && <a href="#enquire" className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-gold font-bold text-ink">Request this quote</a>}
           </aside>

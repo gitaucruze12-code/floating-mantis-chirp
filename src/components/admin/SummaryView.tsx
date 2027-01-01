@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { getBaseListings } from '@/cms/content';
 import { sections } from '@/cms/listingFields';
 import { primaryButton, quietButton } from '@/components/admin/controls';
 import DatabaseGate, { type Call, RowsStatus, useRows } from '@/components/admin/DatabaseGate';
 import { heading, inWords, reference, requestQuery, statusNames, summarise, type VisitorRequest } from '@/components/admin/requestStats';
+import type { DatabaseError } from '@/services/database';
 import { startDemo } from '@/services/demoState';
 import { useAdmin } from '@/components/admin/useAdmin';
 import type { Review } from '@/services/reviews';
@@ -49,6 +50,49 @@ const Figure = ({ value, label, note }: { value: string; label: string; note?: s
 const compare = (now: number, before: number) => {
   if (now === before) return 'Same as this point last month';
   return `${Math.abs(now - before)} ${now > before ? 'more' : 'fewer'} than this point last month`;
+};
+
+interface Count { visitors: number; views: number }
+interface VisitStats { online: number; today: Count; week: Count; month: Count; pages: Array<Count & { path: string }> }
+
+// Has its own loading, so the rest of the summary still shows if the database is not updated yet.
+const Visitors = ({ call }: { call: Call }) => {
+  const { goTo } = useAdmin();
+  const [stats, setStats] = useState<VisitStats | null>(null);
+  const [problem, setProblem] = useState<{ status?: number; message: string } | null>(null);
+  const load = useCallback(async () => {
+    try {
+      setStats(await call<VisitStats>('/rest/v1/rpc/visit_stats', { method: 'POST', body: {} }));
+      setProblem(null);
+    } catch (error) { setProblem(error as DatabaseError); }
+  }, [call]);
+  useEffect(() => {
+    load();
+    const timer = window.setInterval(load, 60_000);
+    return () => window.clearInterval(timer);
+  }, [load]);
+
+  return (
+    <section>
+      <h2 className="font-display mb-4 text-3xl">Visitors</h2>
+      {problem?.status === 404 ? (
+        <div className="rounded-xl bg-sand p-5">
+          <p className="max-w-2xl text-lg leading-snug">Visitor counting needs one update to your database. In the Database tab, copy the setup code and run it again in Supabase.</p>
+          <button type="button" onClick={() => goTo('database')} className={`${primaryButton} mt-4`}>Open the Database tab</button>
+        </div>
+      ) : !stats ? <RowsStatus problem={problem?.message ?? ''} loading onRetry={load} /> : (
+        <>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <Figure label="On the site now" value={String(stats.online)} note="In the last 5 minutes" />
+            {([['Today', stats.today], ['Last 7 days', stats.week], ['Last 30 days', stats.month]] as const).map(([label, count]) => (
+              <Figure key={label} label={label} value={String(count.visitors)} note={`${count.visitors === 1 ? 'visitor' : 'visitors'}, ${count.views} ${count.views === 1 ? 'page view' : 'page views'}`} />
+            ))}
+          </div>
+          <div className="mt-8"><Bars title="Most viewed pages, last 30 days" rows={stats.pages.map((page) => ({ name: page.path, total: page.views }))} empty="No visits counted yet." /></div>
+        </>
+      )}
+    </section>
+  );
 };
 
 const Online = ({ call }: { call: Call }) => {
@@ -121,7 +165,7 @@ const SummaryView = () => {
           <button type="button" onClick={startDemo} className={`${quietButton} ml-3 max-sm:ml-0 max-sm:mt-3`}>See it with example data</button>
         </div>
       )}>
-        {(call) => <Online call={call} />}
+        {(call) => <div className="space-y-12"><Visitors call={call} /><Online call={call} /></div>}
       </DatabaseGate>
       <section>
         <h2 className="font-display text-3xl">Your listings</h2>

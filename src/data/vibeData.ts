@@ -1,4 +1,5 @@
 import { withAdminListings } from '@/cms/content';
+import vibraLounge from '@/assets/images/vibe/vibra-lounge.jpg';
 
 export interface VibeNight {
   id: string;
@@ -17,6 +18,8 @@ export const party = (id: string, width = 800) => `https://images.unsplash.com/p
 
 // Gathered from public guides and organisers in December 2026. The owner can edit these in the admin.
 export const vibeNights = withAdminListings<VibeNight>('events', 'id', [
+  { id: 'vibra-lounge', name: 'Vibra Lounge', venue: 'Vibra Lounge', area: 'Watamu', when: 'Ask for opening nights', description: 'A busy dance floor under blue neon lights.', image: vibraLounge },
+  { id: 'klub-kalahari', name: 'Klub Kalahari', venue: 'Klub Kalahari', area: 'Watamu', when: 'Evenings until late, check before you go', description: 'A bar and nightclub on Turtle Bay Road, with Bango music and a DJ.', image: party('1768244016470-271b210a8407') },
   { id: 'sunset-lab', name: 'Friday at Sunset Lab', venue: 'Sunset Lab', area: 'Watamu', when: 'Fridays, come by 6pm', days: [5], description: 'Low cushions, candles and pizza by the ocean, with DJs playing Afrobeats and house.', image: party('1758599669457-ba85102558a1') },
   { id: 'papa-remo', name: 'Papa Remo Beach Party', venue: 'Papa Remo Beach', area: 'Watamu', when: 'Saturdays, until about 3am', days: [6], description: 'The big Saturday: dancing on the sand to amapiano, Afrobeats and Kenyan classics. There is an entry fee at the gate.', image: party('1669437959848-911956487cea') },
   { id: 'speedys', name: 'Speedy’s Backyard', venue: 'Speedy’s Backyard', area: 'Watamu', when: 'Thursday to Sunday', days: [4, 5, 6, 0], description: 'A proper Kenyan night out where locals and visitors mix. Good music, cold drinks, small entry fee.', image: party('1711743658461-38c875d37c8e') },

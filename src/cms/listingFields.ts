@@ -43,6 +43,7 @@ export const sections: SectionSpec[] = [
       budget,
       { name: 'area', label: 'Area', kind: 'text', required: true, start: 'Watamu' },
       { name: 'bedrooms', label: 'Bedrooms', kind: 'number', start: 2 },
+      { name: 'beds', label: 'Number of beds', kind: 'number' },
       { name: 'guests', label: 'Guests', kind: 'number', start: 4 },
       description,
       { name: 'amenities', label: 'What it offers', kind: 'amenities', help: 'Tap everything this home has' },

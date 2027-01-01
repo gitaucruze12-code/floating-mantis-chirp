@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Backpack, CalendarDays, Heart, Share2 } from 'lucide-react';
+import { ArrowRight, Backpack, CalendarDays, Heart,  } from 'lucide-react';
 import CreditedPhoto from '@/components/site/CreditedPhoto';
 import FilterChips from '@/components/site/FilterChips';
 import { type Listing } from '@/components/site/ListingCard';
@@ -59,9 +59,6 @@ const care = [
   ['Take everything home', 'Leave shells, coral and litter-free beaches behind you.'],
 ];
 
-const shareTrip = (items: Listing[]) =>
-  `https://wa.me/?text=${encodeURIComponent(`My Watamu trip ideas:\n${items.map((item) => `• ${item.title}`).join('\n')}`)}`;
-
 const DestinationPage = ({ slug }: { slug: string }) => {
   const { saved, toggleSaved } = useSavedPlaces();
   const item = getSafariDestination(slug);
@@ -115,7 +112,6 @@ const DestinationPage = ({ slug }: { slug: string }) => {
               <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(path)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold font-bold text-ink">
                 <Heart size={19} className={isSaved ? 'fill-current' : ''} /> {isSaved ? 'Saved to my trip' : 'Save to my trip'}
               </button>
-              <a href={shareTrip([toListing(item)])} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/50 font-bold"><Share2 size={18} /> Share on WhatsApp</a>
             </div>
           </aside>
         </div>
@@ -184,9 +180,7 @@ const SafariPage = () => {
 
       {trip.length > 0 && (
         <section className="rounded-2xl bg-sand p-5 sm:p-8">
-          <SectionHeading title="My trip" text={`${trip.length} ${trip.length === 1 ? 'idea' : 'ideas'} saved on this device`}>
-            <a href={shareTrip(trip)} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-6 font-bold text-ink"><Share2 size={18} /> Share on WhatsApp</a>
-          </SectionHeading>
+          <SectionHeading title="My trip" text={`${trip.length} ${trip.length === 1 ? 'idea' : 'ideas'} saved on this device`} />
           <ul className="flex flex-wrap gap-2">
             {trip.map((item) => <li key={item.path}><Link to={item.path} className="inline-flex min-h-11 items-center rounded-full bg-ivory px-5 font-semibold hover:underline">{item.title}</Link></li>)}
           </ul>

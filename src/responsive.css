@@ -86,3 +86,20 @@ html #adv-shop-local .shop-tabs button.active { color: rgb(var(--c-navy)); }
 
 html #adv-shop-local .shop-search button { background: rgb(var(--c-gold)); color: #04222C; }
 html #adv-shop-local .shop-search input { background: transparent; }
+
+/* The booking calendar drifts gently, and holds still while someone is using it. */
+@media (prefers-reduced-motion: no-preference) {
+  .booking-float { animation: booking-float 5s ease-in-out infinite; }
+  .booking-float:hover, .booking-float:focus-within { animation-play-state: paused; }
+}
+@keyframes booking-float { 50% { transform: translateY(-8px); } }
+
+/* Vibe "Tonight": slow moving club lights behind a shifting title. */
+.tonight-glow { background: radial-gradient(circle at 15% 10%, rgba(255,61,129,.55), transparent 40%), radial-gradient(circle at 85% 20%, rgba(123,77,255,.55), transparent 45%), radial-gradient(circle at 55% 100%, rgba(0,209,255,.35), transparent 45%); }
+.tonight-title { background: linear-gradient(90deg, #FF6FA0, #FFC857, #6FE3FF, #FF6FA0) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .tonight-glow { animation: tonight-lights 6s ease-in-out infinite alternate; }
+  .tonight-title { animation: tonight-shine 8s linear infinite; }
+}
+@keyframes tonight-lights { to { transform: scale(1.25) translateY(-4%); opacity: .7; } }
+@keyframes tonight-shine { to { background-position: 150% 0; } }

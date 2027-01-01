@@ -51,7 +51,7 @@ const AccountForm = ({ visitor }: { visitor: Visitor }) => {
       </div>
       <Field label="Name" required autoComplete="name" value={details.name} onChange={(event) => set({ name: event.target.value })} />
       <Field label="Email" type="email" required autoComplete="email" value={details.email} onChange={(event) => set({ email: event.target.value })} />
-      <Field label="Phone or WhatsApp" type="tel" autoComplete="tel" value={details.phone ?? ''} onChange={(event) => set({ phone: event.target.value })} />
+      <Field label="Phone" type="tel" autoComplete="tel" value={details.phone ?? ''} onChange={(event) => set({ phone: event.target.value })} />
       <p className="text-[#33505B] sm:col-span-2">Your details stay on this device. Signing out removes them.</p>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button type="submit" className={goldButton}>Save details</button>

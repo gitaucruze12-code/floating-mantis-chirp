@@ -37,7 +37,7 @@ interface RequestFormProps {
 const RequestForm = ({ title, text, types, type, onType, about, extra, once = false, onSent }: RequestFormProps) => {
   const { visitor } = useVisitor();
   const [ownType, setOwnType] = useState<RequestType>(types[0]);
-  const [replyBy, setReplyBy] = useState<ReplyWay>('WhatsApp');
+  const [replyBy, setReplyBy] = useState<ReplyWay>('Phone call');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [reference, setReference] = useState('');
@@ -88,7 +88,7 @@ const RequestForm = ({ title, text, types, type, onType, about, extra, once = fa
         <div ref={done} tabIndex={-1} role="status" className="self-center outline-none">
           <Check size={36} strokeWidth={3} className="text-[#7A5410]" aria-hidden="true" />
           <h3 className="font-display mt-3 text-3xl">We have your request</h3>
-          <p className="mt-2 text-lg leading-snug">Your reference is <strong className="whitespace-nowrap">{reference}</strong>. We’ll reply by {replyBy === 'WhatsApp' ? 'WhatsApp' : replyBy.toLowerCase()}. You can find this number later under Bookings.</p>
+          <p className="mt-2 text-lg leading-snug">Your reference is <strong className="whitespace-nowrap">{reference}</strong>. We’ll reply by {replyBy.toLowerCase()}. You can find this number later under Bookings.</p>
           {!once && <button type="button" onClick={() => setReference('')} className="mt-5 min-h-12 rounded-full border border-navy/40 px-7 font-bold hover:border-navy">Send another request</button>}
         </div>
       ) : (

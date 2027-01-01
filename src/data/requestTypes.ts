@@ -85,5 +85,5 @@ export type RequestType = keyof typeof requestTypes;
 
 export const requestSpec = (type: string): RequestSpec | undefined => (requestTypes as Record<string, RequestSpec>)[type];
 export const requestLabel = (type: string) => requestSpec(type)?.label ?? type;
-export const replyWays = ['WhatsApp', 'Phone call', 'Email'] as const;
+export const replyWays = ['Phone call', 'Email'] as const;
 export type ReplyWay = typeof replyWays[number] | 'Any'; // "Any" when the form doesn't ask

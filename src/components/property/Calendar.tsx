@@ -42,13 +42,18 @@ const Calendar = ({ taken, from, to, onPick }: CalendarProps) => {
           const booked = isTaken(day, taken);
           const chosen = day === from || day === to || (from && to && day > from && day < to);
           const canLeave = Boolean(from && !to && day > from && free(from, day));
+          const end = day === from || day === to;
+          const label = day === from ? 'Check in' : day === to ? 'Check out' : '';
           return (
-            <button key={day} type="button" disabled={day < today || (booked && !canLeave)} aria-pressed={Boolean(chosen)} aria-label={`${day}${booked ? ', booked' : ''}`} onClick={() => pick(day)}
-              className={`h-9 rounded-md ${chosen ? 'bg-navy font-bold text-white' : booked ? 'bg-[#E9B8AE] line-through' : 'bg-ivory text-navy'} disabled:cursor-default ${day < today ? 'opacity-30' : ''}`}>{Number(day.slice(8))}</button>
+            <button key={day} type="button" disabled={day < today || (booked && !canLeave)} aria-pressed={Boolean(chosen)} aria-label={`${day}${booked ? ', booked' : ''}${label ? `, ${label.toLowerCase()}` : ''}`} onClick={() => pick(day)}
+              className={`flex min-h-[3.25rem] flex-col items-center rounded-lg disabled:cursor-default ${day < today ? 'opacity-30' : ''}`}>
+              <span className={`grid h-9 w-9 place-items-center rounded-full ${end ? 'bg-navy font-bold text-white' : chosen ? 'bg-sand font-bold text-navy' : booked ? 'bg-[#E9B8AE] line-through' : 'bg-ivory text-navy'}`}>{Number(day.slice(8))}</span>
+              {label && <span className="mt-0.5 whitespace-nowrap text-[10px] font-bold leading-tight text-navy">{label}</span>}
+            </button>
           );
         })}
       </div>
-      <p className="mt-2 flex items-center gap-2 text-sm"><span className="h-3 w-3 rounded-sm bg-[#E9B8AE]" />Booked</p>
+      <p className="mt-2 flex items-center gap-2 text-sm"><span className="h-3 w-3 rounded-full bg-[#E9B8AE]" />Booked</p>
     </div>
   );
 };

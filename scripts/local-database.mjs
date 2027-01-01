@@ -116,6 +116,8 @@ export const createHandler = (root) => {
       await tx.exec(`set local role ${signedIn ? 'authenticated' : 'anon'}`);
       await tx.query("select set_config('app.uid', $1, true)", [signedIn ? OWNER_ID : '']);
       const target = url.pathname.replace('/rest/v1/', '');
+      if (target === 'rpc/track_view') { await tx.query('select public.track_view($1, $2)', [body.p_visitor, body.p_path]); return null; }
+      if (target === 'rpc/visit_stats') return (await tx.query('select public.visit_stats() as value')).rows[0].value;
       if (target === 'rpc/is_admin') return (await tx.query('select public.is_admin() as yes')).rows[0].yes;
       if (target === 'rpc/my_access') return (await tx.query('select public.my_access() as value')).rows[0].value;
       if (target === 'rpc/list_team') return (await tx.query('select public.list_team() as value')).rows[0].value;

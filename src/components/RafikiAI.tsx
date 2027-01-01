@@ -17,7 +17,7 @@ const RafikiAI = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: "Jambo! I'm Rafiki, your ADVENTRA concierge. Looking for the best sunset spot, a kite lesson, or maybe the freshest gelato in town?",
+      text: "Jambo! I'm Rafiki, your Adventra concierge. Looking for the best sunset spot, a kite lesson, or maybe the freshest gelato in town?",
       sender: 'rafiki',
       timestamp: new Date()
     }

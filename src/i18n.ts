@@ -18,6 +18,17 @@ export const locale = () => ({ en: 'en-GB', sw: 'sw-KE', it: 'it-IT', de: 'de-DE
 
 // English | Kiswahili | Italiano | Deutsch | Français
 const rows = `
+Local Services|Huduma za mtaani|Servizi locali|Lokale Dienste|Services locaux
+Show more|Onyesha zaidi|Mostra altro|Mehr anzeigen|Voir plus
+Show less|Onyesha kidogo|Mostra meno|Weniger anzeigen|Voir moins
+Check in|Kuingia|Arrivo|Anreise|Arrivée
+Check out|Kuondoka|Partenza|Abreise|Départ
+Book this house|Weka nyumba hii|Prenota questa casa|Dieses Haus buchen|Réserver cette maison
+View this house|Tembelea nyumba hii|Visita questa casa|Dieses Haus besichtigen|Visiter cette maison
+Check dates & availability|Angalia tarehe na nafasi|Controlla date e disponibilità|Termine und Verfügbarkeit prüfen|Vérifier les dates et disponibilités
+Held 24 hrs, no payment|Inashikiliwa saa 24, bila malipo|Bloccata 24 ore, senza pagamento|24 Std. reserviert, ohne Zahlung|Réservé 24 h, sans paiement
+Dates are held for 24 hrs pending confirmation.|Tarehe zinashikiliwa kwa saa 24 zikisubiri uthibitisho.|Le date sono bloccate per 24 ore in attesa di conferma.|Die Termine werden 24 Stunden bis zur Bestätigung reserviert.|Les dates sont réservées 24 h en attente de confirmation.
+Number of guests|Idadi ya wageni|Numero di ospiti|Anzahl der Gäste|Nombre de voyageurs
 Home|Nyumbani|Home|Start|Accueil
 Property & Stay|Nyumba na Malazi|Immobili e soggiorni|Immobilien & Unterkunft|Immobilier et séjours
 Property|Nyumba|Immobili|Immobilien|Immobilier

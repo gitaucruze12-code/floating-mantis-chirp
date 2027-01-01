@@ -20,6 +20,7 @@ import PrimaryNavigation from "./components/PrimaryNavigation";
 import { usePageTransition } from "./hooks/usePageTransition";
 import { useScrollToHash } from "./hooks/useScrollToHash";
 import { useBackToLanding } from "./hooks/useBackToLanding";
+import { useVisitCount } from "./hooks/useVisitCount";
 import SiteLayout from "./components/SiteLayout";
 import Index from "./pages/Index";
 import CategoryPage from "./pages/CategoryPage";
@@ -29,6 +30,7 @@ import CookieNotice from "./components/CookieNotice";
 import CookiesPage from "./pages/CookiesPage";
 import SecurityPage from "./pages/SecurityPage";
 import DemoBanner from "./components/DemoBanner";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import ContactPage from "./pages/ContactPage";
 import DirectoryPage from "./pages/DirectoryPage";
 import AdvertisePage from "./pages/AdvertisePage";
@@ -53,6 +55,7 @@ const Pages = () => {
   useBackToLanding();
   const location = usePageTransition();
   useScrollToHash(location);
+  useVisitCount(location.pathname);
   return (
     <Routes location={location}>
       <Route path="/auth" element={<Navigate to="/admin" replace />} />
@@ -112,6 +115,7 @@ const App = () => (
         <BottomNav />
         <ScrollHint />
         <DemoBanner />
+        <FloatingWhatsApp />
         <CookieNotice />
       </BrowserRouter>
     </TooltipProvider>

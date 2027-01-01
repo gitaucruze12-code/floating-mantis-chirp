@@ -228,6 +228,52 @@ create policy "Owner manages notes" on public.request_notes for all to authentic
 alter table public.reviews add column if not exists photo text check (photo is null or (length(photo) <= 60000 and photo like 'data:image/jpeg;base64,%'));
 grant insert (photo) on public.reviews to anon, authenticated;
 
+-- Visitor counts. A visitor is a random number kept in their browser, with no name or address.
+create table if not exists public.page_views (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  visitor uuid not null,
+  path text not null check (path ~ '^/' and length(path) <= 200)
+);
+create index if not exists page_views_newest on public.page_views (created_at desc);
+alter table public.page_views enable row level security;
+revoke all on public.page_views from anon, authenticated;
+
+create or replace function public.track_view(p_visitor uuid, p_path text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  -- Slows down anyone trying to inflate the numbers or fill the database.
+  if (select count(*) from public.page_views where created_at > now() - interval '1 minute') >= 600
+    or (select count(*) from public.page_views where visitor = p_visitor and created_at > now() - interval '1 minute') >= 60 then
+    return;
+  end if;
+  insert into public.page_views (visitor, path) values (p_visitor, p_path);
+end $$;
+
+-- Days are counted in Kenya time.
+create or replace function public.visit_stats() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare today timestamptz := date_trunc('day', now() at time zone 'Africa/Nairobi') at time zone 'Africa/Nairobi';
+begin
+  if not public.has_permission('requests') then
+    raise exception 'Not allowed' using errcode = '42501';
+  end if;
+  return (
+    with recent as (select * from public.page_views where created_at >= today - interval '29 days')
+    select jsonb_build_object(
+      'online', (select count(distinct visitor) from recent where created_at > now() - interval '5 minutes'),
+      'today', (select jsonb_build_object('visitors', count(distinct visitor), 'views', count(*)) from recent where created_at >= today),
+      'week', (select jsonb_build_object('visitors', count(distinct visitor), 'views', count(*)) from recent where created_at >= today - interval '6 days'),
+      'month', (select jsonb_build_object('visitors', count(distinct visitor), 'views', count(*)) from recent),
+      'pages', (select coalesce(jsonb_agg(p order by p.views desc, p.path), '[]') from
+        (select path, count(*) as views, count(distinct visitor) as visitors from recent group by path order by count(*) desc, path limit 10) p)
+    )
+  );
+end $$;
+revoke all on function public.track_view(uuid, text), public.visit_stats() from public, anon;
+grant execute on function public.track_view(uuid, text) to anon, authenticated;
+grant execute on function public.visit_stats() to authenticated;
+
 -- Makes you the owner.
 do $$
 begin

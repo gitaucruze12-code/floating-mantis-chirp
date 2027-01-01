@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { photoUrl } from '@/data/photos';
 import { Link, useParams } from 'react-router-dom';
-import { BedDouble, Heart, MapPin, Users } from 'lucide-react';
+import { Bed, BedDouble, Heart, MapPin, Users } from 'lucide-react';
 import FilterChips from '@/components/site/FilterChips';
 import ListingGrid from '@/components/site/ListingGrid';
 import LandShowcase from '@/components/site/LandShowcase';
@@ -15,7 +15,6 @@ import ContactCard from '@/components/property/ContactCard';
 import { amenityIcon } from '@/data/amenities';
 import type { RequestType } from '@/data/requestTypes';
 import { isUploaded } from '@/cms/content';
-import { convertPrices } from '@/lib/money';
 import { useSavedPlaces } from '@/hooks/useSavedPlaces';
 
 const PAGE = '/category/accommodation';
@@ -68,6 +67,7 @@ const PropertyDetail = ({ id }: { id: string }) => {
           <div>
             <p className="flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
               {Boolean(property.bedrooms) && <span className="flex items-center gap-2"><BedDouble size={20} className="text-[#7A5410]" />{rooms(property.bedrooms!)}</span>}
+              {Boolean(property.beds) && <span className="flex items-center gap-2"><Bed size={20} className="text-[#7A5410]" />{property.beds} {Number(property.beds) === 1 ? 'bed' : 'beds'}</span>}
               {Boolean(property.guests) && <span className="flex items-center gap-2"><Users size={20} className="text-[#7A5410]" />Up to {property.guests} guests</span>}
               <span className="flex items-center gap-2"><MapPin size={20} className="text-[#7A5410]" />{property.area}</span>
             </p>
@@ -76,9 +76,6 @@ const PropertyDetail = ({ id }: { id: string }) => {
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{property.amenities.map((item) => { const Icon = amenityIcon(item); return <li key={item} className="flex items-center gap-3 rounded-xl bg-panel px-4 py-3 font-semibold"><Icon size={22} className="shrink-0 text-[#7A5410]" aria-hidden="true" />{item}</li>; })}</ul>
           </div>
           <aside id="contact" className="h-max space-y-4 rounded-2xl bg-sand p-5 sm:p-6">
-            {offer && property.offerText
-              ? <><p className="text-[#4F6670] line-through">{convertPrices(property.price)}</p><p className="font-display text-3xl">{convertPrices(property.offerText)}</p></>
-              : <p className="font-display text-3xl">{convertPrices(property.price)}</p>}
             {property.status === 'Booked' && <p className="font-semibold">Booked at the moment. Ask about other dates.</p>}
             {sold
               ? <p className="font-semibold">This home has been sold.</p>
@@ -87,7 +84,7 @@ const PropertyDetail = ({ id }: { id: string }) => {
           </aside>
         </div>
       </article>
-      <Reviews places={[{ subject: path, place: property.name }]} />
+      <Reviews title="Guest reviews" places={[{ subject: path, place: property.name }]} />
     </SitePage>
   );
 };

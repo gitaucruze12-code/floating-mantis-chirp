@@ -58,7 +58,7 @@ const Index = () => {
           className="text-center mb-16 sm:mb-20"
         >
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-[1.0] sm:leading-[0.95] mb-5 text-gray-900 drop-shadow-sm">
-            ADVENTRA <br />
+            Adventra <br />
             <span className="summer-gradient">WATAMU</span>
           </h1>
           <p className="text-gray-700 text-base sm:text-lg max-w-xl mx-auto font-medium bg-white/10 backdrop-blur-sm rounded-full py-3 px-5 inline-block">
@@ -254,7 +254,7 @@ const Index = () => {
                 <Megaphone className="mx-auto mb-6 text-[#FF7F50] group-hover:scale-125 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(255,127,80,0.5)]" size={64} />
                 <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-gray-900">Advertise Your Business</h2>
                 <p className="text-gray-800 text-xl max-w-2xl mx-auto mb-8 font-bold">
-                  Join the most premium digital directory on the coast. Reach thoughtful travelers and grow your brand with ADVENTRA.
+                  Join the most premium digital directory on the coast. Reach thoughtful travelers and grow your brand with Adventra.
                 </p>
                 <div className="inline-flex items-center gap-3 bg-black text-white px-12 py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl relative overflow-hidden group/btn">
                   <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000" />

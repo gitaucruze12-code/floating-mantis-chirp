@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { convertPrices, money } from '@/lib/money';
-import { ArrowLeft, Search, ShoppingBag, Store, Heart, Minus, Plus, Trash2, MapPin, UserRound, Package, Wrench, Car, Carrot, Hammer, Palette, Scissors, Shirt, Smartphone, Truck, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, Search, ShoppingBag, Store, Heart, Minus, Plus, Trash2, MapPin, UserRound, Package, Wrench, Car, Carrot, Hammer, Palette, Scissors, Shirt, Smartphone, Truck, type LucideIcon, ChevronDown, ChevronUp } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import PhotoSlideshow from '@/components/site/PhotoSlideshow';
 import RequestForm from '@/components/site/RequestForm';
@@ -12,6 +12,8 @@ import collarImage from '@/assets/images/shop-local/collar.jpg';
 import Footer from '@/components/Footer';
 import { getShopListing, shopCategories, shopListings, type ShopListing } from '@/data/shopLocalData';
 import './ShopLocalPage.css';
+
+const PICKS = 8; // listings shown before "Show more"
 
 interface CartItem { listing: ShopListing; quantity: number }
 
@@ -49,7 +51,7 @@ const ShopLocalPage = () => {
       return JSON.parse(saved).map((item: { id: string; quantity: number }) => ({
         listing: shopListings.find((listing) => listing.id === item.id),
         quantity: item.quantity,
-      })).filter((item: CartItem) => item.listing);
+      })).filter((item: CartItem) => item.listing?.kind === 'product');
     } catch { return []; }
   });
   const [wishlist, setWishlist] = useState<string[]>(() => {
@@ -57,6 +59,10 @@ const ShopLocalPage = () => {
     catch { return []; }
   });
   const [ordered, setOrdered] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [allServices, setAllServices] = useState(false);
+  // A new search or category starts short again.
+  useEffect(() => { setShowAll(false); setAllServices(false); }, [category, query, tab]);
 
   useEffect(() => {
     if (view === 'products') setTab('Products');
@@ -101,7 +107,9 @@ const ShopLocalPage = () => {
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const subtotal = cart.reduce((total, item) => total + (item.listing.price || 0) * item.quantity, 0);
 
-  const order = { Items: cart.map((item) => `${item.quantity} × ${item.listing.name} (${item.listing.seller})`).join('; '), Subtotal: `KES ${subtotal}` };
+  const unpriced = cart.some((item) => !item.listing.price);
+
+  const order = { Items: cart.map((item) => `${item.quantity} × ${item.listing.name} (${item.listing.seller})`).join('; '), Subtotal: `KES ${subtotal}${unpriced ? ' plus items to be priced' : ''}` };
 
   if (view === 'checkout') {
     return (
@@ -111,7 +119,7 @@ const ShopLocalPage = () => {
           <h1>Send your order</h1>
           <p>No payment is taken here. We confirm the price and delivery with you first.</p>
           {cart.length === 0 ? !ordered && <div className="shop-empty"><ShoppingBag size={36} /><h2>Your cart is empty</h2><Link to="/category/shops">Continue shopping</Link></div> : <div className="mt-7 max-w-xl">
-            <aside><h2>Order summary</h2>{cart.map((item) => <div key={item.listing.id}><span>{item.quantity} × {item.listing.name}</span><b>{money((item.listing.price || 0) * item.quantity, 'KES')}</b></div>)}<p><span>Subtotal</span><b>{money(subtotal, 'KES')}</b></p></aside>
+            <aside><h2>Order summary</h2>{cart.map((item) => <div key={item.listing.id}><span>{item.quantity} × {item.listing.name}</span><b>{item.listing.price ? money(item.listing.price * item.quantity, 'KES') : 'Price on request'}</b></div>)}<p><span>Subtotal</span><b>{money(subtotal, 'KES')}</b></p>{unpriced && <p>Items without a price are not in this total.</p>}</aside>
           </div>}
         </section>
         <div className="px-[6vw] pb-16">
@@ -133,11 +141,11 @@ const ShopLocalPage = () => {
               <div className="shop-cart-items">
                 {Array.from(new Set(cart.map((item) => item.listing.seller))).map((seller) => (
                   <section key={seller}><h2>{seller}</h2>{cart.filter((item) => item.listing.seller === seller).map((item) => (
-                    <article className="shop-cart-item" key={item.listing.id}><img src={item.listing.image} alt={item.listing.name} /><div><h3>{item.listing.name}</h3><p>{item.listing.kind === 'product' ? 'Product' : 'Service'}{item.listing.demo ? ' · Demo listing' : ''}</p><b>{money(item.listing.price || 0, 'KES')}</b></div><div className="shop-quantity"><button type="button" aria-label="Decrease quantity" onClick={() => changeQuantity(item.listing.id, -1)}><Minus size={16} /></button><span>{item.quantity}</span><button type="button" aria-label="Increase quantity" onClick={() => changeQuantity(item.listing.id, 1)}><Plus size={16} /></button></div><button type="button" className="shop-remove" aria-label={`Remove ${item.listing.name}`} onClick={() => removeItem(item.listing.id)}><Trash2 size={18} /></button></article>
+                    <article className="shop-cart-item" key={item.listing.id}><img src={item.listing.image} alt={item.listing.name} /><div><h3>{item.listing.name}</h3><p>{item.listing.kind === 'product' ? 'Product' : 'Service'}{item.listing.demo ? ' · Demo listing' : ''}</p><b>{item.listing.price ? money(item.listing.price, 'KES') : convertPrices(item.listing.priceLabel || 'Price on request')}</b></div><div className="shop-quantity"><button type="button" aria-label="Decrease quantity" onClick={() => changeQuantity(item.listing.id, -1)}><Minus size={16} /></button><span>{item.quantity}</span><button type="button" aria-label="Increase quantity" onClick={() => changeQuantity(item.listing.id, 1)}><Plus size={16} /></button></div><button type="button" className="shop-remove" aria-label={`Remove ${item.listing.name}`} onClick={() => removeItem(item.listing.id)}><Trash2 size={18} /></button></article>
                   ))}</section>
                 ))}
               </div>
-              <aside className="shop-cart-summary"><p>Subtotal</p><strong>{money(subtotal, 'KES')}</strong><span>Delivery fees and taxes are not calculated.</span><Link to="/category/shops/checkout">Continue to checkout</Link></aside>
+              <aside className="shop-cart-summary"><p>Subtotal</p><strong>{money(subtotal, 'KES')}</strong><span>Delivery fees and taxes are not calculated.{unpriced ? ' Items without a price are not in this total.' : ''}</span><Link to="/category/shops/checkout">Continue to checkout</Link></aside>
             </div>
           )}
         </section>
@@ -166,7 +174,7 @@ const ShopLocalPage = () => {
     return (
       <main id="adv-shop-local">
         <SiteHeader><Link to="/category/shops/cart" aria-label={`Cart, ${cartCount} items`} className="shop-cart"><ShoppingBag size={21} /><b>{cartCount}</b></Link></SiteHeader>
-        <section className="shop-storefront"><p className="shop-eyebrow">Local business storefront · Demo</p><h1>{seller}</h1><p>{listings[0].location}</p><div className="shop-storefront-grid">{listings.map((listing) => <article key={listing.id}><img src={listing.image} alt={listing.name} /><h3>{listing.name}</h3><p>{listing.kind === 'product' ? money(listing.price || 0, 'KES') : convertPrices(listing.priceLabel ?? '')}</p><Link to={`/category/shops/detail/${listing.id}`}>View listing</Link></article>)}</div></section>
+        <section className="shop-storefront"><p className="shop-eyebrow">Local business storefront · Demo</p><h1>{seller}</h1><p>{listings[0].location}</p><div className="shop-storefront-grid">{listings.map((listing) => <article key={listing.id}><img src={listing.image} alt={listing.name} /><h3>{listing.name}</h3><p>{listing.price ? money(listing.price, 'KES') : convertPrices(listing.priceLabel ?? '')}</p><Link to={`/category/shops/detail/${listing.id}`}>View listing</Link></article>)}</div></section>
         <Footer />
       </main>
     );
@@ -189,7 +197,17 @@ const ShopLocalPage = () => {
     );
   }
 
-  const popular = filteredListings.slice(0, 8);
+  const picker = <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}><option>All</option>{shopCategories.map((item) => <option key={item.name}>{item.name}</option>)}</select></label>;
+  const card = (listing: ShopListing) => listing.kind === 'service' ? <article className="shop-service-card" key={listing.id}><img src={listing.image} alt={listing.name} /><div><p>{listing.category}</p><h3>{listing.name}</h3><p>{listing.description}</p><span><MapPin size={14} /> {listing.location}</span><strong>{convertPrices(listing.priceLabel ?? '')}</strong><Link to={`/category/shops/detail/${listing.id}`}>{listing.category === 'Food & Groceries' ? 'Order' : listing.id === 'car-rental' ? 'Rent a car' : listing.category === 'Transport' ? 'Request ride' : listing.category === 'Logistics' ? 'Request delivery' : listing.priceLabel === 'Request a quote' ? 'Request quote' : 'Contact'}</Link></div></article> : <article className="shop-product-card" key={listing.id}><button type="button" className="shop-heart" aria-label="Toggle wishlist" onClick={() => toggleWishlist(listing.id)}><Heart size={17} fill={wishlist.includes(listing.id) ? 'currentColor' : 'none'} /></button><Link to={`/category/shops/detail/${listing.id}`}><img src={listing.image} alt={listing.name} /></Link><div><p>{listing.category}</p><h3>{listing.name}</h3><span><Store size={14} /> {listing.seller}</span><strong>{listing.price ? money(listing.price, 'KES') : convertPrices(listing.priceLabel ?? '')}</strong><button type="button" onClick={() => addToCart(listing)}><ShoppingBag size={17} /> Add to cart</button></div></article>;
+  const shelf = (id: string, title: string, items: ShopListing[], all: boolean, setAll: (value: boolean) => void, choose: boolean, empty: string, first = PICKS) => (
+    <section id={id} className="shop-results">
+      <div className="shop-section-heading"><div><p className="shop-eyebrow">{category === 'All' ? 'Around Watamu' : category}</p><h2>{title}</h2></div>{choose && picker}</div>
+      {items.length ? <div className="shop-product-grid">{(all ? items : items.slice(0, first)).map(card)}</div> : <p>{empty}</p>}
+      {items.length > first && <button type="button" aria-expanded={all} onClick={() => { if (all) document.getElementById(id)?.scrollIntoView(); setAll(!all); }} className="mx-auto mt-8 flex min-h-12 items-center gap-2 rounded-full border border-navy/40 px-7 font-bold text-navy hover:border-navy">{all ? 'Show less' : 'Show more'}{all ? <ChevronUp size={20} aria-hidden="true" /> : <ChevronDown size={20} aria-hidden="true" />}</button>}
+    </section>
+  );
+  const products = filteredListings.filter((listing) => listing.kind === 'product');
+  const services = filteredListings.filter((listing) => listing.kind === 'service');
   const businesses = Array.from(new Set(shopListings.map((listing) => listing.seller))).map((seller) => {
     const listing = shopListings.find((item) => item.seller === seller)!;
     return { seller, listing };
@@ -208,7 +226,10 @@ const ShopLocalPage = () => {
         return <button type="button" key={item.name} aria-pressed={category === item.name} style={{ background: colour }} onClick={() => { setCategory(item.name); setTab(item.kind === 'service' ? 'Services' : item.kind === 'product' ? 'Products' : 'Businesses'); document.getElementById('shop-results')?.scrollIntoView({ behavior: 'smooth' }); }}><Icon className="shop-category-mark" aria-hidden="true" /><span><Icon size={26} aria-hidden="true" /></span><h3>{item.name}</h3><p>{item.description}</p><b>{count ? `${count} ${count === 1 ? 'listing' : 'listings'}` : 'Coming soon'} →</b></button>;
       })}</div></section>
 
-      <section id="shop-results" className="shop-results"><div className="shop-section-heading"><div><p className="shop-eyebrow">Local picks</p><h2>{category === 'All' ? 'Local picks' : category}</h2></div><label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}><option>All</option>{shopCategories.map((item) => <option key={item.name}>{item.name}</option>)}</select></label></div>{tab === 'Businesses' ? <div className="shop-business-grid">{businesses.map(({ seller, listing }) => { const sellerSlug = seller.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return <article className="shop-business-card" key={seller}><img src={listing.image} alt={`${seller} storefront`} /><div><p>{listing.category}</p><h3>{seller}</h3><span><MapPin size={14} /> {listing.location}</span><Link to={`/category/shops/store/${sellerSlug}`}>View storefront</Link></div></article>; })}</div> : <div className={tab === 'Services' ? 'shop-service-grid' : 'shop-product-grid'}>{popular.map((listing) => listing.kind === 'service' ? <article className="shop-service-card" key={listing.id}><img src={listing.image} alt={listing.name} /><div><p>{listing.category}</p><h3>{listing.name}</h3><p>{listing.description}</p><span><MapPin size={14} /> {listing.location}</span><strong>{convertPrices(listing.priceLabel ?? '')}</strong><Link to={`/category/shops/detail/${listing.id}`}>{listing.category === 'Food & Groceries' ? 'Order' : listing.id === 'car-rental' ? 'Rent a car' : listing.category === 'Transport' ? 'Request ride' : listing.category === 'Logistics' ? 'Request delivery' : listing.priceLabel === 'Request a quote' ? 'Request quote' : 'Contact'}</Link></div></article> : <article className="shop-product-card" key={listing.id}><button type="button" className="shop-heart" aria-label="Toggle wishlist" onClick={() => toggleWishlist(listing.id)}><Heart size={17} fill={wishlist.includes(listing.id) ? 'currentColor' : 'none'} /></button><Link to={`/category/shops/detail/${listing.id}`}><img src={listing.image} alt={listing.name} /></Link><div><p>{listing.category}</p><h3>{listing.name}</h3><span><Store size={14} /> {listing.seller}</span><strong>{money(listing.price || 0, 'KES')}</strong><button type="button" onClick={() => addToCart(listing)}><ShoppingBag size={17} /> Add to cart</button></div></article>)}</div>}</section>
+      {tab === 'Businesses' ? <section id="shop-results" className="shop-results"><div className="shop-section-heading"><div><p className="shop-eyebrow">Around Watamu</p><h2>Businesses</h2></div>{picker}</div><div className="shop-business-grid">{businesses.map(({ seller, listing }) => { const sellerSlug = seller.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return <article className="shop-business-card" key={seller}><img src={listing.image} alt={`${seller} storefront`} /><div><p>{listing.category}</p><h3>{seller}</h3><span><MapPin size={14} /> {listing.location}</span><Link to={`/category/shops/store/${sellerSlug}`}>View storefront</Link></div></article>; })}</div></section> : <>
+        {tab !== 'Services' && shelf('shop-results', 'Local picks', products, showAll, setShowAll, true, services.length ? 'No products here. See Local Services below.' : 'No products match. Try another search or category.')}
+        {tab !== 'Products' && (services.length > 0 || tab === 'Services') && shelf(tab === 'Services' ? 'shop-results' : 'shop-services', 'Local Services', services, allServices, setAllServices, tab === 'Services', 'No services match. Try another search or category.', 4)}
+      </>}
 
 
       <section className="shop-maker"><div><p className="shop-eyebrow">Featured local makers</p><h2>Made by the coast</h2><p>Discover wood carvings, beadwork, paintings and handcrafted pieces rooted in Kenyan coastal and heritage craft.</p><button type="button" onClick={() => { setCategory('Art & Crafts'); setTab('Products'); document.getElementById('shop-results')?.scrollIntoView({ behavior: 'smooth' }); }}>Explore crafts</button></div><div className="shop-maker-images"><img src={shopListings.find((item) => item.id === 'wooden-elephant')?.image} alt="Wooden elephant craft demonstration" /><img src={shopListings.find((item) => item.id === 'maasai-collar')?.image} alt="Maasai beaded craft demonstration" /></div></section>

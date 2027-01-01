@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Twitter, Youtube } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
+import { siteConfig } from '@/config/site';
 
 const Footer = () => {
   return (
@@ -29,6 +30,7 @@ const Footer = () => {
           <Link to="/about" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">About us</Link>
           <Link to="/contact" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Contact us</Link>
           <Link to="/blog" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Blog</Link>
+          <a href={`mailto:${siteConfig.email}`} className="flex min-h-11 items-center break-all text-sm text-white/80 lg:min-h-0 hover:text-white">{siteConfig.email}</a>
           <Link to="/directory" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Directory</Link>
           <Link to="/terms" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Terms & Conditions</Link>
           <Link to="/photo-credits" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Photo credits</Link>
@@ -62,7 +64,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/70">
-        © 2026 ADVENTRA. All rights reserved.
+        © 2026 Adventra. All rights reserved.
       </div>
     </footer>
   );
