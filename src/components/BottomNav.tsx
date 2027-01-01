@@ -17,7 +17,7 @@ const mainItems = [
 const sectionItems = [
   { icon: Beer, label: 'Vibe', path: '/category/bars' },
   { icon: ShoppingBag, label: 'Shop Local', path: '/category/shops' },
-  { icon: Heart, label: 'Heart', path: '/category/local' },
+  { icon: Heart, label: 'Heart & Culture', path: '/category/local' },
   { icon: Info, label: 'Directory', path: '/directory' },
   { icon: Newspaper, label: 'Blog', path: '/blog' },
   { icon: Users, label: 'About us', path: '/about' },

@@ -10,7 +10,7 @@ const navigationItems = [
   { label: 'Vibe', path: '/category/bars' },
   { label: 'Tasty', path: '/category/restaurants' },
   { label: 'Shop Local', path: '/category/shops' },
-  { label: 'Heart', path: '/category/local' },
+  { label: 'Heart & Culture', path: '/category/local' },
 ];
 
 // The one top menu, shared by every page so it stays still while pages change.
@@ -23,7 +23,7 @@ const PrimaryNavigation = () => {
   return (
     <nav
       aria-label="Primary"
-      className={`absolute left-1/2 top-0 z-[75] hidden h-20 -translate-x-1/2 items-center gap-5 whitespace-nowrap transition-colors duration-500 [view-transition-name:primary-menu] lg:flex xl:gap-7 text-navy`}
+      className={`absolute left-1/2 top-[4.5rem] z-[75] hidden h-12 -translate-x-1/2 items-center gap-5 whitespace-nowrap transition-colors duration-500 [view-transition-name:primary-menu] lg:flex xl:gap-7 text-navy`}
     >
       {navigationItems.map((item) => {
         const active = pathname === item.path || pathname.startsWith(`${item.path}/`);

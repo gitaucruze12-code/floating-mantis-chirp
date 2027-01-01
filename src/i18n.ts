@@ -27,6 +27,7 @@ Vibe|Burudani|Vita notturna|Nachtleben|Ambiance
 Tasty|Vyakula|Sapori|Essen|Saveurs
 Shop Local|Nunua Nyumbani|Negozi locali|Lokal einkaufen|Achetez local
 Heart|Utamaduni|Cuore|Herz|Cœur
+Heart & Culture|Moyo na Utamaduni|Cuore e cultura|Herz & Kultur|Cœur et culture
 Directory|Orodha|Guida|Verzeichnis|Annuaire
 Blog|Blogu|Blog|Blog|Blog
 About us|Kutuhusu|Chi siamo|Über uns|À propos

@@ -43,23 +43,23 @@ const brick: Variants = {
   gone: (index: number) => ({ opacity: 0, y: -26, rotate: index % 2 ? -8 : 8, transition: { duration: 0.18, ease: 'easeIn' } }),
 };
 // The rest goes up floor by floor, under the finished title.
-const floors: Variants = {
+export const floors: Variants = {
   built: { transition: { staggerChildren: 0.11, delayChildren: 1 } },
   gone: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
 };
-const floor: Variants = {
+export const floor: Variants = {
   waiting: { opacity: 0, y: 30, clipPath: 'inset(0 0 100% 0)' },
   built: { opacity: 1, y: 0, clipPath: 'inset(-10% -5% -10% -5%)', transition: { duration: 0.5, ease: [0.2, 0.9, 0.3, 1] } },
   gone: { opacity: 0, y: 14, transition: { duration: 0.16 } },
 };
 // The builder's string line that the title stands on.
-const line: Variants = {
+export const line: Variants = {
   waiting: { scaleX: 0 },
   built: { scaleX: 1, transition: { duration: 0.7, ease: [0.7, 0, 0.2, 1] } },
   gone: { scaleX: 0, transition: { duration: 0.35, ease: 'easeIn' } },
 };
 
-const Title = ({ words }: { words: string }) => {
+export const Title = ({ words }: { words: string }) => {
   const { text, style, marker } = editableText(words);
   let position = 0;
   return (

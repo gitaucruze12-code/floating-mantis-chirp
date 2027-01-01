@@ -1,4 +1,5 @@
 import { withAdminListings } from '@/cms/content';
+import { convertPrices } from '@/lib/money';
 import type { Listing } from '@/components/site/ListingCard';
 export type PropertyPurpose = 'Rent' | 'Sale';
 export type PropertyType = 'Villa' | 'Apartment' | 'Airbnb' | 'Studio';
@@ -121,7 +122,7 @@ export const toPropertyCard = (item: PropertyListing): Listing => ({
   title: item.name,
   label: item.purpose === 'Rent' ? `${item.type} to rent` : `${item.type} for sale`,
   detail: [budgetNames[item.priceRange ?? 'Mid'], item.bedrooms ? rooms(item.bedrooms) : '', item.pool && 'Pool', item.seaView && 'Sea view'].filter(Boolean).join(' · '),
-  note: (hasOffer(item) && item.offerText) || item.price,
+  note: convertPrices((hasOffer(item) && item.offerText) || item.price),
   image: (item.photos[0] ?? '').replace(/w=\d+/, 'w=640'),
   path: `/category/accommodation/${item.id}`,
   badges: [hasOffer(item) ? 'On offer' : '', statusLabel(item)].filter(Boolean),

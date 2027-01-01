@@ -33,6 +33,8 @@ export interface SiteContent {
   images: Record<string, string>;
   styles: Record<string, TextStyle>;
   theme: Theme;
+  // Where the admin has pointed a button. Keys are the button's original wording.
+  links: Record<string, string>;
   listings: Partial<Record<SectionId, ListingChanges>>;
   // The online database. The key is the public one, so it is safe in this file.
   database: { url?: string; key?: string };
@@ -48,7 +50,7 @@ export interface Draft {
 
 export const CONTENT_PATH = 'public/content/site.json';
 
-export const emptyContent = (): SiteContent => ({ version: 1, text: {}, images: {}, styles: {}, theme: {}, listings: {}, database: {}, contact: {} });
+export const emptyContent = (): SiteContent => ({ version: 1, text: {}, images: {}, styles: {}, theme: {}, links: {}, listings: {}, database: {}, contact: {} });
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -57,7 +59,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 export const normaliseContent = (value: unknown): SiteContent => {
   const content = emptyContent();
   if (!isObject(value)) return content;
-  for (const part of ['text', 'images', 'styles', 'theme', 'listings', 'database', 'contact'] as const) {
+  for (const part of ['text', 'images', 'styles', 'theme', 'links', 'listings', 'database', 'contact'] as const) {
     if (isObject(value[part])) (content as unknown as Record<string, unknown>)[part] = value[part];
   }
   return content;
@@ -132,6 +134,7 @@ const lookup = <T,>(table: Record<string, T>, key: string): T | undefined => {
 
 export const replacementImage = (src: string) => lookup(getContent().images, imageKey(src));
 export const replacementText = (original: string) => lookup(getContent().text, original);
+export const linkFor = (original: string) => lookup(getContent().links ?? {}, original);
 export const styleFor = (original: string) => lookup(getContent().styles, original);
 
 const baseListings: Partial<Record<SectionId, { idKey: string; items: ListingRecord[] }>> = {};

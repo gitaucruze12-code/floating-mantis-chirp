@@ -1,5 +1,7 @@
 // Real photographs from Wikimedia Commons, resized. The licences ask for the credit to be shown.
 const credits = {
+  'safari-jeep': {"title":"Masai Mara","by":"hktang","licence":"CC BY 2.0","licenceUrl":"https://creativecommons.org/licenses/by/2.0/","source":"https://www.flickr.com/photos/32054117@N02/4156751061"},
+  'greengrocer': {"title":"Nairobi, Kenya","by":"Ninara","licence":"CC BY 2.0","licenceUrl":"https://creativecommons.org/licenses/by/2.0/","source":"https://www.flickr.com/photos/37583176@N00/52558695502"},
   'dance': {"title":"Mijikenda Cultural Dance During Pre-Wedding Blessing","by":"Victor.ngonzo","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Mijikenda_Cultural_Dance_During_Pre-Wedding_Blessing.jpg"},
   'wedding': {"title":"Mijikenda Wedding Blessing Ceremony","by":"Victor.ngonzo","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Mijikenda_Wedding_Blessing_Ceremony.jpg"},
   'hando': {"title":"Hando","by":"Mweri Mayenge","licence":"CC BY-SA 4.0","licenceUrl":"https://creativecommons.org/licenses/by-sa/4.0/","source":"https://commons.wikimedia.org/wiki/File:Hando.JPG"},

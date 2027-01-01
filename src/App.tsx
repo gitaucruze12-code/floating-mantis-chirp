@@ -15,8 +15,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import BottomNav from "./components/BottomNav";
+import ScrollHint from "./components/ScrollHint";
 import PrimaryNavigation from "./components/PrimaryNavigation";
 import { usePageTransition } from "./hooks/usePageTransition";
+import { useScrollToHash } from "./hooks/useScrollToHash";
 import { useBackToLanding } from "./hooks/useBackToLanding";
 import SiteLayout from "./components/SiteLayout";
 import Index from "./pages/Index";
@@ -49,8 +51,10 @@ const queryClient = new QueryClient();
 
 const Pages = () => {
   useBackToLanding();
+  const location = usePageTransition();
+  useScrollToHash(location);
   return (
-    <Routes location={usePageTransition()}>
+    <Routes location={location}>
       <Route path="/auth" element={<Navigate to="/admin" replace />} />
       <Route path="/" element={<LandingPage />} />
       <Route path="/home" element={<HomePage />} />
@@ -106,6 +110,7 @@ const App = () => (
         <Pages />
         <PrimaryNavigation />
         <BottomNav />
+        <ScrollHint />
         <DemoBanner />
         <CookieNotice />
       </BrowserRouter>

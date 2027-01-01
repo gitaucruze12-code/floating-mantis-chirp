@@ -27,7 +27,7 @@ const entries: SearchEntry[] = [
   entry('Vibe', 'Page', '/category/bars', 'bars nightlife music'),
   entry('Tasty', 'Page', '/category/restaurants', 'restaurants food dining'),
   entry('Shop Local', 'Page', '/category/shops', 'market crafts services'),
-  entry('Heart', 'Page', '/category/local', 'community culture heritage people history giriama swahili bajuni welfare'),
+  entry('Heart & Culture', 'Page', '/category/local', 'community culture heritage people history giriama swahili bajuni welfare'),
   entry('Saved places', 'Page', '/dashboard', 'favourites hearts trip'),
   entry('Directory', 'Page', '/directory', 'emergency tide map'),
   ...propertyListings.map((item) => entry(item.name, 'Property', `/category/accommodation/${item.id}`, item.type, item.area, item.description)),

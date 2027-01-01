@@ -25,6 +25,7 @@ export const requestTypes = {
     label: 'Stay', choice: 'Rent a home', action: 'Request this stay',
     questions: [{ label: 'Arriving', kind: 'date', required: true }, { label: 'Leaving', kind: 'date', required: true }, guests, homeBudget, more],
   },
+  availability: { label: 'Availability check', choice: 'Check availability', action: 'Check availability', askPlace: 'Which home?', questions: [{ label: 'Arriving', kind: 'date', required: true }, { label: 'Leaving', kind: 'date' }, more] },
   viewing: { label: 'Viewing', choice: 'Book a viewing', action: 'Request a viewing', askPlace: 'Which home?', questions: [{ label: 'Best day', kind: 'date' }, more] },
   'buy-home': {
     label: 'Buy a home', choice: 'Buy a home', action: 'Send request',
@@ -53,6 +54,8 @@ export const requestTypes = {
     label: 'Trip', choice: 'Plan a trip', action: 'Request this trip', askPlace: 'Where would you like to go?',
     questions: [{ label: 'Date', kind: 'date', required: true }, { label: 'People', kind: 'number', required: true }, { label: 'Staying at' }, { label: 'Budget' }, more],
   },
+  // The trip planner fills in the date, people, choices and estimate.
+  'safari-quote': { label: 'Safari quote', choice: 'Get a safari quote', action: 'Request my quote', questions: [{ label: 'Staying at' }, more] },
   table: {
     label: 'Table', choice: 'Book a table', action: 'Request a table', askPlace: 'Which place?',
     questions: [{ label: 'Date', kind: 'date', required: true }, { label: 'Time', options: ['Breakfast', 'Lunch', 'Sunset', 'Dinner', 'Late evening'], required: true }, guests, more],

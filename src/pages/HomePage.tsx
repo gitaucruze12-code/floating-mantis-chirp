@@ -30,7 +30,7 @@ const sections = [
   { title: 'Vibe', note: 'Bars and nightlife', image: vibeImage, path: '/category/bars' },
   { title: 'Tasty', note: 'Places to eat', image: tastyImage, path: '/category/restaurants' },
   { title: 'Shop Local', note: 'Crafts and services', image: shopImage, path: '/category/shops' },
-  { title: 'Heart', note: 'People and culture', image: smallPhotoUrl('hando'), path: '/category/local' },
+  { title: 'Heart & Culture', note: 'People and culture', image: smallPhotoUrl('hando'), path: '/category/local' },
 ];
 
 const stays: Listing[] = propertyListings.map(toPropertyCard);

@@ -28,17 +28,19 @@ export interface ShopListing {
 const image = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=82&w=1000`;
 
 export const shopCategories: ShopCategory[] = [
+  { name: 'Food & Groceries', description: 'Fresh fruit, vegetables and everyday groceries', kind: 'service' },
   { name: 'Art & Crafts', description: 'Handmade carvings, beadwork and coastal art', kind: 'product' },
   { name: 'Home & Repairs', description: 'Hardware, furniture and practical services', kind: 'service' },
   { name: 'Fashion', description: 'Clothing, footwear, bags and accessories', kind: 'product' },
   { name: 'Electronics', description: 'Phones, computers and everyday technology', kind: 'product' },
   { name: 'Beauty', description: 'Salons, grooming and personal care', kind: 'service' },
-  { name: 'Transport', description: 'Cabs, transfers and local mobility', kind: 'service' },
+  { name: 'Transport', description: 'Cabs, car rental, transfers and getting around', kind: 'service' },
   { name: 'Automotive', description: 'Repairs, parts and roadside help', kind: 'service' },
   { name: 'Logistics', description: 'Delivery, moving and courier providers', kind: 'service' },
 ];
 
 export const shopListings = withAdminListings<ShopListing>('shop', 'id', [
+  { id: 'mama-gitau', kind: 'service', name: 'Mama Gitau Green Grocery', seller: 'Mama Gitau Green Grocery', category: 'Food & Groceries', location: 'Watamu', description: 'Fruit, vegetables and greens from Mama Gitau. Send your list and we will confirm what is fresh today and the price.', image: '/photos/greengrocer.jpg', priceLabel: 'Ask for today’s prices' },
   { id: 'wooden-elephant', kind: 'product', name: 'Hand-carved wooden elephant', seller: 'Watamu Woodworks', category: 'Art & Crafts', location: 'Watamu', description: 'A handcrafted coastal-style elephant sculpture. Maker and dimensions can be confirmed by the seller.', image: elephant, price: 3200, demo: true },
   { id: 'maasai-collar', kind: 'product', name: 'Maasai beaded collar', seller: 'Coastal Craft Collective', category: 'Art & Crafts', location: 'Malindi', description: 'A colourful beaded statement collar made by a demonstration artisan collective.', image: collar, price: 1800, demo: true },
   { id: 'coastal-painting', kind: 'product', name: 'Coastal landscape painting', seller: 'Watamu Art Studio', category: 'Art & Crafts', location: 'Watamu', description: 'A framed artwork inspired by the Kenyan coast. Dimensions and framing should be confirmed by the seller.', image: painting, price: 8500, demo: true },
@@ -51,6 +53,7 @@ export const shopListings = withAdminListings<ShopListing>('shop', 'id', [
   { id: 'plumber', kind: 'service', name: 'Plumbing repair and inspection', seller: 'Mida Plumbing', category: 'Home & Repairs', location: 'Watamu and Mida Creek', description: 'Leak checks, repairs and maintenance quotations from a local demo provider.', image: image('photo-1607472586893-edb57bdc0e39'), priceLabel: 'Request a quote', demo: true },
   { id: 'mechanic', kind: 'service', name: 'Mobile mechanic', seller: 'Coast Motor Care', category: 'Automotive', location: 'Watamu and Kilifi', description: 'Vehicle diagnostics and basic roadside assistance. Availability and call-out terms vary.', image: image('photo-1487754180451-c456f719a1fc'), priceLabel: 'Request a quote', demo: true },
   { id: 'yoga', kind: 'service', name: 'Private yoga session', seller: 'Coast Wellness', category: 'Beauty', location: 'Watamu', description: 'Private and small-group movement sessions. Times and instructor details require confirmation.', image: image('photo-1506126613408-eca07ce68773'), priceLabel: 'From KES 2,000', demo: true },
+  { id: 'car-rental', kind: 'service', name: 'Car rental', seller: 'Coastal Car Rental', category: 'Transport', location: 'Watamu', description: 'Hire a 4x4, car or scooter. Tell us your dates and we will confirm the vehicle, price and what you need to bring.', image: image('photo-1533473359331-0135ef1b58bf'), priceLabel: 'Request a quote', demo: true },
   { id: 'airport-taxi', kind: 'service', name: 'Airport transfer', seller: 'Coastal Transfers', category: 'Transport', location: 'Watamu, Malindi and Mombasa', description: 'Private transfer enquiry for airport arrivals and local journeys.', image: image('photo-1449965408869-eaa3f722e40d'), priceLabel: 'Request a ride', demo: true },
   { id: 'courier', kind: 'service', name: 'Local parcel delivery', seller: 'Coast Courier', category: 'Logistics', location: 'Watamu and Kilifi', description: 'Small-parcel collection and local delivery requests. This is a courier provider, not a food outlet.', image: image('photo-1616401784845-180882ba9ba8'), priceLabel: 'Request delivery', demo: true },
 ]);

@@ -10,6 +10,7 @@ import RequestForm from '@/components/site/RequestForm';
 import Reviews from '@/components/site/Reviews';
 import SectionHeading from '@/components/site/SectionHeading';
 import SitePage from '@/components/site/SitePage';
+import TripPlanner from '@/components/site/TripPlanner';
 import { type PhotoName, photoUrl } from '@/data/photos';
 import { getSafariDestination, safariDestinations, type SafariDestination, type SafariDestinationType } from '@/data/safariDestinations';
 import { useSavedPlaces } from '@/hooks/useSavedPlaces';
@@ -162,6 +163,7 @@ const SafariPage = () => {
         <div className="py-6 text-center sm:py-10">
           <h1 className="font-display text-balance text-[42px] leading-[1.02] sm:text-6xl">Wild land, blue ocean</h1>
           <p className="mx-auto mt-3 max-w-xl text-lg leading-snug text-[#4F6670]">Elephants under Kilimanjaro or turtles on the reef. From Watamu you can have both.</p>
+          <a href="#planner" className="mt-5 inline-flex min-h-12 items-center rounded-full bg-gold px-8 font-bold text-ink">Build your safari and see the price</a>
         </div>
         <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
           {([
@@ -191,6 +193,8 @@ const SafariPage = () => {
         </section>
       )}
 
+      <TripPlanner />
+
       <section id="trips" className="scroll-mt-6 space-y-12">
         <FilterChips label="Kind of trip" options={filters} value={show} onChange={setShow} />
         {visible.map((type) => (
@@ -200,8 +204,6 @@ const SafariPage = () => {
           </div>
         ))}
       </section>
-
-      <RequestForm title="Let us plan your trip" text="Tell us where and when, and we’ll come back with guides, times and prices." types={['trip']} />
 
       <section className="rounded-2xl bg-panel p-5 sm:p-8">
         <SectionHeading title="What’s in season" text={`It’s ${months[thisMonth - 1]} now. Nature keeps its own calendar, so treat these as the likely months.`} />

@@ -7,6 +7,8 @@ export interface PageItem {
   alt?: string;
   shown?: string; // address of the picture as displayed
   size?: number;
+  link?: string; // a button that can be pointed elsewhere
+  to?: string; // where it goes unless changed
 }
 
 export type PreviewMessage =
@@ -19,6 +21,7 @@ const read = (element: Element): PageItem => {
   return {
     texts: texts ? JSON.parse(texts) as string[] : [],
     ...(image && { image, alt: element.getAttribute('data-cms-alt') ?? undefined, shown: (element as HTMLImageElement).src }),
+    ...(element.hasAttribute('data-cms-link') && { link: element.getAttribute('data-cms-link')!, to: element.getAttribute('data-cms-to')! }),
     ...(texts && { size: Math.round(parseFloat(getComputedStyle(element).fontSize)) }),
   };
 };
@@ -64,7 +67,7 @@ export const startPreview = (refresh: () => void) => {
     send({
       type: 'adventra:selected',
       page: currentPage(),
-      item: { ...(image && read(image)), texts: text ? read(text).texts : [], size: text ? read(text).size : undefined },
+      item: { ...(image && read(image)), texts: text ? read(text).texts : [], size: text ? read(text).size : undefined, link: text ? read(text).link : undefined, to: text ? read(text).to : undefined },
     });
   }, true);
   document.addEventListener('submit', stop, true);

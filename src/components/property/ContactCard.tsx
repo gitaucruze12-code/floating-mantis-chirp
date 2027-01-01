@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, MessageCircle, Phone } from 'lucide-react';
+import { CalendarCheck, Check, MessageCircle, Phone } from 'lucide-react';
 import { toast } from 'sonner';
 import Calendar from '@/components/property/Calendar';
 import { getContent } from '@/cms/content';
@@ -22,6 +22,7 @@ const ContactCard = ({ property, path }: { property: PropertyListing; path: stri
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [reference, setReference] = useState('');
+  const [checked, setChecked] = useState('');
   const contact = getContent().contact;
   const whatsapp = (contact.whatsapp ?? '').replace(/\D/g, '');
   const call = contact.phone ?? '';
@@ -29,6 +30,31 @@ const ContactCard = ({ property, path }: { property: PropertyListing; path: stri
   useEffect(() => {
     if (rent) takenDates(property.id).then(setTaken).catch(() => setTaken([]));
   }, [property.id, rent]);
+
+  // Tells the visitor what the calendar shows, and asks the owner to confirm.
+  const checkAvailability = async () => {
+    if (rent && !dates.from) { setError('Tap your arrival day, and your leaving day, on the calendar first.'); return; }
+    if (!name.trim()) { setError('Add your name.'); return; }
+    if (phone.replace(/\D/g, '').length < 9) { setError('Check the phone number. It looks too short.'); return; }
+    setBusy(true);
+    setError('');
+    const end = dates.to || dates.from;
+    const booked = property.status === 'Booked' || taken.some((item) => (dates.from < item.end_date && item.start_date < end) || (dates.from >= item.start_date && dates.from < item.end_date));
+    const shows = booked ? 'Marked as booked' : rent ? 'No booking on those dates' : 'Listed as available';
+    try {
+      const ref = await sendRequest({
+        type: 'availability', name: name.trim(), phone: phone.trim(), email: '', replyBy: 'WhatsApp',
+        answers: { Home: property.name, ...(dates.from && { Arriving: dates.from }), ...(dates.to && { Leaving: dates.to }), 'Calendar showed': shows }, about: { path, name: property.name },
+      });
+      const message = `${shows}. We’ll confirm on WhatsApp. Reference ${ref}.`;
+      setChecked(message);
+      toast.success('Availability check sent', { description: message, duration: 10000 });
+    } catch (problem) {
+      setError((problem as Error).message);
+      toast.error('Your availability check was not sent.');
+    }
+    setBusy(false);
+  };
 
   const send = async (byWhatsApp: boolean) => {
     if (!name.trim()) { setError('Add your name.'); return; }
@@ -61,7 +87,7 @@ const ContactCard = ({ property, path }: { property: PropertyListing; path: stri
 
   return (
     <div className="space-y-4">
-      {rent && <Calendar taken={taken} from={dates.from} to={dates.to} onPick={(from, to) => setDates({ from, to })} />}
+      {rent && <Calendar taken={taken} from={dates.from} to={dates.to} onPick={(from, to) => { setDates({ from, to }); setChecked(''); }} />}
       {dates.from && <p className="font-semibold">{dates.from}{dates.to ? ` → ${dates.to}` : ''}</p>}
       {reference ? (
         <p role="status" className="flex items-start gap-2 rounded-xl bg-ivory p-4 font-semibold"><Check className="shrink-0 text-[#7A5410]" />We have your request. Reference {reference}.</p>
@@ -69,6 +95,9 @@ const ContactCard = ({ property, path }: { property: PropertyListing; path: stri
         <form onSubmit={(event) => { event.preventDefault(); send(false); }} className="space-y-3">
           <label className="block font-semibold">Your name<input value={name} onChange={(event) => setName(event.target.value)} maxLength={80} autoComplete="name" className={field} /></label>
           <label className="block font-semibold">Phone number<input value={phone} onChange={(event) => setPhone(event.target.value)} type="tel" maxLength={40} autoComplete="tel" placeholder="+254" className={field} /></label>
+          {checked
+            ? <p role="status" className="flex items-start gap-2 rounded-xl bg-ivory p-4 font-semibold"><Check className="shrink-0 text-[#7A5410]" />{checked}</p>
+            : <button type="button" disabled={busy} onClick={checkAvailability} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-navy font-bold text-white disabled:opacity-60"><CalendarCheck size={18} />Check for availability</button>}
           <div className="grid grid-cols-2 gap-2">
             <button type="submit" disabled={busy} className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold font-bold text-ink disabled:opacity-60"><Phone size={18} />Contact me</button>
             {<button type="button" disabled={busy} onClick={() => send(true)} className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1F7A4D] font-bold text-white disabled:opacity-60"><MessageCircle size={18} />WhatsApp</button>}

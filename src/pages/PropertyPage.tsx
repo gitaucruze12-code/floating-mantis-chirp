@@ -15,6 +15,7 @@ import ContactCard from '@/components/property/ContactCard';
 import { amenityIcon } from '@/data/amenities';
 import type { RequestType } from '@/data/requestTypes';
 import { isUploaded } from '@/cms/content';
+import { convertPrices } from '@/lib/money';
 import { useSavedPlaces } from '@/hooks/useSavedPlaces';
 
 const PAGE = '/category/accommodation';
@@ -76,8 +77,8 @@ const PropertyDetail = ({ id }: { id: string }) => {
           </div>
           <aside id="contact" className="h-max space-y-4 rounded-2xl bg-sand p-5 sm:p-6">
             {offer && property.offerText
-              ? <><p className="text-[#4F6670] line-through">{property.price}</p><p className="font-display text-3xl">{property.offerText}</p></>
-              : <p className="font-display text-3xl">{property.price}</p>}
+              ? <><p className="text-[#4F6670] line-through">{convertPrices(property.price)}</p><p className="font-display text-3xl">{convertPrices(property.offerText)}</p></>
+              : <p className="font-display text-3xl">{convertPrices(property.price)}</p>}
             {property.status === 'Booked' && <p className="font-semibold">Booked at the moment. Ask about other dates.</p>}
             {sold
               ? <p className="font-semibold">This home has been sold.</p>
@@ -127,7 +128,7 @@ const PropertyPage = () => {
   return (
     <SitePage>
       <PageHero title="Own the view. Live the coast." text="Villas, apartments and studios in Watamu, to stay, rent or buy." image={heroImage} imageAlt="White villa beside a swimming pool" moreImages={heroPhotos} />
-      <section>
+      <section id="homes" className="scroll-mt-6">
         <SectionHeading title="Homes" text="Photos are examples until owners send their own" />
         <div className="mb-8 space-y-3">
           <FilterChips label="Rent or buy" options={purposes} value={purpose} onChange={(value) => setPurpose(value)} />
@@ -142,7 +143,7 @@ const PropertyPage = () => {
         </div>
         <ListingGrid listings={listings} empty="No home matches all of that yet." onClear={clear} />
       </section>
-      <section>
+      <section id="lands" className="scroll-mt-6">
         <SectionHeading title="LANDS" text="Sell your plot or find the right one" />
         <LandShowcase onAsk={setRequest} />
       </section>

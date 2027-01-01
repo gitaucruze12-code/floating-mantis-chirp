@@ -21,7 +21,7 @@ const Footer = () => {
           <Link to="/category/bars" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Vibe</Link>
           <Link to="/category/restaurants" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Tasty</Link>
           <Link to="/category/shops" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Shop Local</Link>
-          <Link to="/category/local" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Heart</Link>
+          <Link to="/category/local" className="flex min-h-11 items-center text-sm text-white/80 lg:min-h-0 hover:text-white">Heart & Culture</Link>
         </div>
 
         <div className="grid content-start lg:gap-3">

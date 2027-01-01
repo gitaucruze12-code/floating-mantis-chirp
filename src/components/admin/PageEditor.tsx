@@ -5,16 +5,17 @@ import type { PageItem, PreviewMessage } from '@/cms/preview';
 import { ColourInput, FontSelect, inputClass, PictureButton, quietButton } from '@/components/admin/controls';
 import SitePreview, { type Device } from '@/components/admin/SitePreview';
 import { useAdmin } from '@/components/admin/useAdmin';
+import { linkGroups, safeLink } from '@/data/linkTargets';
 
 const pages = [
   ['/', 'Landing page'], ['/home', 'Home'], ['/category/accommodation', 'Property & Stay'],
   ['/category/safari', 'Safari & Blue'], ['/category/bars', 'Vibe'], ['/category/restaurants', 'Tasty'],
-  ['/category/shops', 'Shop Local'], ['/category/local', 'Heart'], ['/blog', 'Blog'], ['/about', 'About us'],
+  ['/category/shops', 'Shop Local'], ['/category/local', 'Heart & Culture'], ['/blog', 'Blog'], ['/about', 'About us'],
   ['/directory', 'Directory'], ['/contact', 'Contact us'], ['/advertise', 'List your business'], ['/download', 'Partner downloads'],
   ['/dashboard', 'Saved places'], ['/profile', 'Profile'], ['/pulse', 'Pulse'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
 ];
 
-type Table = 'text' | 'images' | 'styles';
+type Table = 'text' | 'images' | 'styles' | 'links';
 const own = (table: object, key: string) => Object.prototype.hasOwnProperty.call(table, key);
 
 const ItemEditor = ({ item, page, onClose }: { item: PageItem; page: string; onClose: () => void }) => {
@@ -24,12 +25,14 @@ const ItemEditor = ({ item, page, onClose }: { item: PageItem; page: string; onC
   const keys: Array<[Table, string]> = [
     ...words.flatMap((text): Array<[Table, string]> => [['text', text], ['styles', text]]),
     ...(item.image ? [['images', item.image] as [Table, string]] : []),
+    ...(item.link ? [['links', item.link] as [Table, string]] : []),
   ];
-  const [onlyHere, setOnlyHere] = useState(() => keys.some(([table, key]) => own(content[table], pageKey(page, key))));
+  const [onlyHere, setOnlyHere] = useState(() => keys.some(([table, key]) => own(content[table] ?? {}, pageKey(page, key))));
   const at = (key: string) => (onlyHere ? pageKey(page, key) : key);
 
   const get = <T,>(table: Record<string, T>, key: string): T | undefined => table[pageKey(page, key)] ?? table[key];
   const set = (table: Table, key: string, value: unknown) => change((next) => {
+    next.links ??= {};
     const target = next[table] as Record<string, unknown>;
     if (value === undefined) { delete target[at(key)]; delete target[pageKey(page, key)]; } else target[at(key)] = value;
   });
@@ -37,6 +40,7 @@ const ItemEditor = ({ item, page, onClose }: { item: PageItem; page: string; onC
   const moveTo = (here: boolean) => {
     setOnlyHere(here);
     change((next: SiteContent) => {
+      next.links ??= {};
       for (const [table, key] of keys) {
         const target = next[table] as Record<string, unknown>;
         const [from, to] = here ? [key, pageKey(page, key)] : [pageKey(page, key), key];
@@ -51,7 +55,10 @@ const ItemEditor = ({ item, page, onClose }: { item: PageItem; page: string; onC
     const next = Object.fromEntries(Object.entries({ ...style, ...part }).filter(([, value]) => value !== undefined));
     set('styles', styleKey, Object.keys(next).length ? next : undefined);
   };
-  const changed = keys.some(([table, key]) => own(content[table], key) || own(content[table], pageKey(page, key)));
+  const changed = keys.some(([table, key]) => own(content[table] ?? {}, key) || own(content[table] ?? {}, pageKey(page, key)));
+  const link = item.link ? get(content.links ?? {}, item.link) : undefined;
+  const groups = item.link ? linkGroups(content) : [];
+  const listed = !link || groups.some((group) => group.options.some(([path]) => path === link));
   const replacement = item.image && get(content.images, item.image);
 
   return (
@@ -66,6 +73,23 @@ const ItemEditor = ({ item, page, onClose }: { item: PageItem; page: string; onC
           {item.alt && (
             <label className="block font-semibold">Description for blind visitors and Google
               <input className={`${inputClass} mt-1`} value={get(content.text, item.alt) ?? item.alt} onChange={(event) => set('text', item.alt!, event.target.value)} />
+            </label>
+          )}
+        </section>
+      )}
+
+      {item.link && (
+        <section className="space-y-3">
+          <h2 className="font-display text-2xl">Button goes to</h2>
+          <select aria-label="Button goes to" value={listed ? link ?? '' : 'other'} onChange={(event) => set('links', item.link!, event.target.value === 'other' ? 'https://' : event.target.value || undefined)} className={inputClass}>
+            <option value="">Same as it came ({item.to})</option>
+            {groups.map((group) => <optgroup key={group.label} label={group.label}>{group.options.map(([path, name]) => <option key={path} value={path}>{name}</option>)}</optgroup>)}
+            <option value="other">Another address</option>
+          </select>
+          {!listed && (
+            <label className="block font-semibold">Address
+              <input className={`${inputClass} mt-1`} value={link} onChange={(event) => set('links', item.link!, event.target.value)} />
+              {!safeLink(link) && <span className="text-sm text-[#A33D2C]">Start with / or https://, or the button keeps its usual page.</span>}
             </label>
           )}
         </section>
@@ -98,7 +122,7 @@ const ItemEditor = ({ item, page, onClose }: { item: PageItem; page: string; onC
 
       {changed && (
         <button type="button" className={quietButton} onClick={() => change((next) => {
-          for (const [table, key] of keys) { delete next[table][key]; delete next[table][pageKey(page, key)]; }
+          for (const [table, key] of keys) { delete next[table]?.[key]; delete next[table]?.[pageKey(page, key)]; }
         })}><RotateCcw size={18} aria-hidden="true" /> Back to the original</button>
       )}
     </div>
@@ -177,7 +201,7 @@ const PageEditor = () => {
       </div>
 
       <aside aria-label="Edit" className="rounded-xl bg-panel p-5 lg:overflow-y-auto">
-        {selected ? <ItemEditor key={`${current} ${selected.image} ${selected.texts.join()}`} item={selected} page={current} onClose={() => setSelected(null)} /> : (
+        {selected ? <ItemEditor key={`${current} ${selected.image} ${selected.link} ${selected.texts.join()}`} item={selected} page={current} onClose={() => setSelected(null)} /> : (
           <div className="space-y-6">
             <p className="flex gap-3 text-lg leading-snug"><MousePointerClick size={24} className="mt-0.5 shrink-0 text-[#7A5410]" aria-hidden="true" />{browsing ? 'Click links to move around the site. Switch to Edit to change things.' : 'Click any picture or words on the page to change them.'}</p>
             {pictures.length > 0 && (
@@ -196,7 +220,7 @@ const PageEditor = () => {
               <h2 className="font-display mb-3 text-2xl">Words on this page</h2>
               <input type="search" aria-label="Find words on this page" placeholder="Find words" value={search} onChange={(event) => setSearch(event.target.value)} className={inputClass} />
               <ul className="mt-2 divide-y divide-navy/15">
-                {wording.map(({ item, words }) => <li key={item.texts.join('\n')}><button type="button" onClick={() => setSelected({ texts: item.texts, size: item.size })} className="line-clamp-2 min-h-11 w-full py-2 text-left leading-snug hover:underline">{words}</button></li>)}
+                {wording.map(({ item, words }) => <li key={item.texts.join('\n')}><button type="button" onClick={() => setSelected({ texts: item.texts, size: item.size, link: item.link, to: item.to })} className="line-clamp-2 min-h-11 w-full py-2 text-left leading-snug hover:underline">{words}</button></li>)}
                 {items.length > 0 && wording.length === 0 && <li className="py-3">No words match “{search}”.</li>}
               </ul>
             </section>
